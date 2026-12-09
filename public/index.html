@@ -871,11 +871,11 @@ mark.pend,.pend-s{background:var(--rojo);color:var(--negro);font-family:var(--f)
 
 
 /* Accesos sociales: discretos, junto a COTIZA */
-.soc-top{position:fixed;z-index:120;top:calc(env(safe-area-inset-top,0px) + 18px);right:calc(var(--gutr) + 118px);display:flex;gap:6px;align-items:center;height:48px}
-.soc{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--negro);color:var(--blanco);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);transition:background-color 200ms ease,color 200ms ease,box-shadow 200ms ease,transform 160ms var(--ease-out)}
-.soc svg{width:17px;height:17px;fill:currentColor}
+.soc-top{position:fixed;z-index:120;top:calc(env(safe-area-inset-top,0px) + 18px);right:calc(var(--gutr) + 112px);display:flex;gap:2px;align-items:center;height:48px}
+.soc{width:40px;height:40px;display:grid;place-items:center;color:var(--blanco);background:none;transition:color 200ms ease,transform 160ms var(--ease-out),opacity 200ms ease}
+.soc svg{width:22px;height:22px;fill:currentColor}
 .soc:active{transform:scale(.94)}
-@media (hover:hover) and (pointer:fine){.soc:hover{background:var(--blanco);color:var(--negro);box-shadow:inset 0 0 0 1px var(--blanco)}}
+@media (hover:hover) and (pointer:fine){.soc:hover{color:var(--verde);transform:translateY(-2px)}}
 html.loading .soc-top{opacity:0}
 .soc-top{transition:opacity 900ms ease}
 @media (max-width:820px){.soc-top{display:none}.nav-soc{display:flex}}
@@ -1426,16 +1426,65 @@ const PROJECTS=[
   cover:'vi-botellas',preview:['vi-ilustracion','vi-botellas','vi-botella','vi-post-2'],
   gallery:[['vi-botellas','Botellas con la etiqueta rarámuri'],['vi-botella','Detalle de la etiqueta'],['vi-ilustracion','Ilustración rarámuri'],['vi-ilus-1','Ilustración, versión 1'],['vi-ilus-3','Ilustración, versión 3'],['vi-post-2','Post de la etiqueta'],['vi-post-3','Post de la etiqueta, detalle']]},
  {id:'bon-appetit',t:'Bon Appétit',client:'ISAD Jornadas · Lynko',cats:['Ilustración'],
-  desc:'Ilustración maximalista para las jornadas ISAD con Lynko, aplicada a gafetes y a una pieza vertical para historias.',
-  deliver:['Ilustración principal','Gafetes frente y vuelta','Historia vertical'],
-  cover:'bo-view2',preview:['bo-gafete','bo-view1','bo-par','bo-view4'],
-  gallery:[['bo-gafete','Gafete Bon Appétit'],['bo-par','Gafetes frente y vuelta'],['bo-story','Historia vertical Bon Appétit'],['bo-view1','Gafetes colgando'],['bo-view2','Gafetes, vista lateral'],['bo-view4','Gafete en perspectiva']]},
+  desc:'Ilustración maximalista para las jornadas ISAD con Lynko, aplicada a carteles, empaque, gafetes y una pieza vertical para historias.',
+  deliver:['Ilustración principal','Carteles','Gafetes frente y vuelta','Historia vertical'],
+  cover:'ba-01',preview:["ba-01", "ba-02", "ba-03", "bo-gafete"],
+  gallery:[["ba-01", "Cartel Bon Appétit"], ["ba-02", "Cartel Bon Appétit sobre negro"], ["ba-03", "Cartel Bon Appétit en papel"], ["ba-04", "Cartel Bon Appétit sobre magenta"], ["ba-05", "Carteles Bon Appétit"], ["ba-06", "Empaque Bon Appétit"], ["ba-07", "Detalle de la ilustración"], ["ba-08", "Detalle de la ilustración"],['bo-gafete','Gafete Bon Appétit'],['bo-par','Gafetes frente y vuelta'],['bo-story','Historia vertical Bon Appétit'],['bo-view1','Gafetes colgando'],['bo-view2','Gafetes, vista lateral'],['bo-view4','Gafete en perspectiva']]},
  {id:'bar-hopping',t:'Bar Hopping',client:'Chihuahua · ISAD · Lynko',cats:['Ilustración'],
   desc:'Cartel ilustrado y gafetes para el Bar Hopping de Chihuahua, en línea negra sobre amarillo.',
   deliver:['Cartel ilustrado','Gafetes'],
   cover:'bh-gafetes',preview:['bh-poster','bh-gafetes'],
   gallery:[['bh-poster','Cartel Bar Hopping Chihuahua'],['bh-gafetes','Gafetes de Bar Hopping']]},
+ {id:"mazapan",t:"Mazapán",client:"Mazapán · Mazapán artesanal",cats:["Packaging", "Branding", "Ilustración"],
+  desc:"Packaging para Mazapán artesanal: exhibidor de mostrador con personaje ilustrado, logotipo en script y un patrón de cacahuates en rojo, azul y crema.",
+  deliver:["Exhibidor de mostrador", "Logotipo", "Personaje ilustrado", "Patrón gráfico"],
+  cover:"mz-01",preview:["mz-01", "mz-02", "mz-03", "mz-04"],
+  gallery:[["mz-01", "Logotipo de Mazapán sobre patrón de cacahuates"], ["mz-02", "Exhibidor de Mazapán en rojo y azul"], ["mz-03", "Exhibidor de Mazapán abierto"], ["mz-04", "Exhibidor de Mazapán en perspectiva"], ["mz-05", "Exhibidor de Mazapán desde arriba"], ["mz-06", "Exhibidor de Mazapán, vista frontal"], ["mz-07", "Exhibidor de Mazapán, vista lateral"], ["mz-08", "Exhibidor de Mazapán en crema"], ["mz-09", "Personaje de Mazapán"]]},
+ {id:"bar-hopping-color",t:"Bar Hopping · Edición color",client:"Bar Hopping",cats:["Ilustración"],
+  desc:"Segunda pieza ilustrada para Bar Hopping: cartel a todo color con personaje central, cactus y detalles de fiesta, aplicado a póster enmarcado y gafete.",
+  deliver:["Cartel ilustrado", "Gafete", "Versión en línea"],
+  cover:"hc-01",preview:["hc-01", "hc-02", "hc-03", "hc-04"],
+  gallery:[["hc-01", "Cartel Bar Hopping a color"], ["hc-02", "Cartel Bar Hopping en pared"], ["hc-03", "Cartel Bar Hopping enmarcado"], ["hc-04", "Gafete Bar Hopping"], ["hc-05", "Detalle del personaje"], ["hc-06", "Detalle de la ilustración"], ["hc-07", "Detalle de la ilustración"], ["hc-08", "Cartel Bar Hopping en línea"]]},
+ {id:"vaquera",t:"Vaquera",client:"Vaquera",cats:["Ilustración", "Packaging"],
+  desc:"Ilustración de una vaquera con guitarra en verde, rojo y rosa, aplicada a caja, sobre, espectacular y caballete de calle.",
+  deliver:["Ilustración principal", "Caja y sobre", "Espectacular", "Caballete"],
+  cover:"vq-01",preview:["vq-01", "vq-02", "vq-03", "vq-04"],
+  gallery:[["vq-01", "Ilustración de la vaquera"], ["vq-02", "Caja con la ilustración"], ["vq-03", "Caja abierta con sobre"], ["vq-04", "Sobre ilustrado"], ["vq-05", "Espectacular"], ["vq-06", "Caballete de calle"]]},
+ {id:"manticora",t:"Manticora",client:"Manticora · Cafetería",cats:["Branding", "Packaging"],
+  desc:"Identidad para una cafetería: logotipo, isotipo de la mantícora y aplicaciones en vasos, portavasos, bolsa de papel y fachada.",
+  deliver:["Logotipo e isotipo", "Vasos y portavasos", "Bolsa de papel", "Fachada y letrero"],
+  cover:"mt-01",preview:["mt-01", "mt-02", "mt-03", "mt-04"],
+  gallery:[["mt-01", "Portavasos Manticora"], ["mt-02", "Fachada Manticora"], ["mt-03", "Vaso Manticora en mano"], ["mt-04", "Vaso Manticora"], ["mt-05", "Bolsa de papel Manticora"], ["mt-06", "Letrero circular Manticora"], ["mt-07", "Logotipo Manticora"], ["mt-08", "Isotipo de la mantícora"]]},
+ {id:"neoforma",t:"Neoforma",client:"Neoforma · Ciclo",cats:["Branding", "Ilustración"],
+  desc:"Identidad para Neoforma «Ciclo»: logotipo, alfabeto propio, iconografía pixelada y aplicaciones en playeras, empaques, posavasos y pantalla de evento.",
+  deliver:["Logotipo", "Alfabeto tipográfico", "Iconografía", "Merch y pantalla"],
+  cover:"nf-01",preview:["nf-01", "nf-02", "nf-03", "nf-04"],
+  gallery:[["nf-01", "Logotipo Neoforma"], ["nf-02", "Logotipo en pantalla de evento"], ["nf-03", "Playeras Neoforma"], ["nf-04", "Empaques Neoforma"], ["nf-05", "Posavasos Neoforma"], ["nf-06", "Alfabeto Neoforma"], ["nf-07", "Iconografía Neoforma"], ["nf-08", "Isotipo Neoforma"], ["nf-09", "Isotipo en trama"]]},
+ {id:"petlynk",t:"Petlynk",client:"Petlynk · Lynko ISAD",cats:["Ilustración", "Branding"],
+  desc:"Credencial de mascota para Lynko · ISAD: personajes ilustrados de perro, gato, tortuga, hámster y pez, y el diseño de la tarjeta de identificación.",
+  deliver:["Personajes ilustrados", "Credencial de mascota", "Mockups de uso"],
+  cover:"pk-01",preview:["pk-01", "pk-02", "pk-03", "pk-04"],
+  gallery:[["pk-01", "Perro con su credencial"], ["pk-02", "Credenciales de mascota"], ["pk-03", "Pez con su credencial"], ["pk-04", "Hámster con su credencial"], ["pk-05", "Gato con su credencial"], ["pk-06", "Tortuga con su credencial"], ["pk-07", "Credencial en mano"], ["pk-08", "Credencial en perspectiva"]]},
+ {id:"snord",t:"Snord",client:"Snord · Ropa hecha en México",cats:["Branding"],
+  desc:"Identidad para Snord, marca de ropa hecha en México: logotipo, imagotipo, retícula de construcción y aplicaciones en etiqueta, letrero, señalética y póster.",
+  deliver:["Logotipo e imagotipo", "Retícula", "Etiqueta colgante", "Señalética"],
+  cover:"sn-01",preview:["sn-01", "sn-02", "sn-03", "sn-04"],
+  gallery:[["sn-01", "Logotipo Snord"], ["sn-02", "Letrero con el imagotipo"], ["sn-03", "Logotipo en relieve"], ["sn-04", "Póster Snord"], ["sn-05", "Etiqueta colgante"], ["sn-06", "Imagotipo Snord en campaña"], ["sn-07", "Retícula del logotipo"]]},
+ {id:"tommy",t:"Tommy",client:"Tommy · Crazy Coco, Colima",cats:["Ilustración", "Packaging", "Branding"],
+  desc:"Identidad e ilustración para Tommy, bebida «Crazy Coco» de Colima: un cangrejo psicodélico aplicado a latas, espectaculares y pantallas.",
+  deliver:["Logotipo", "Ilustración del cangrejo", "Latas", "Espectaculares"],
+  cover:"tm-01",preview:["tm-01", "tm-02", "tm-03", "tm-04"],
+  gallery:[["tm-01", "Cartel Tommy con el cangrejo"], ["tm-02", "Latas Tommy"], ["tm-03", "Latas Tommy sobre amarillo"], ["tm-04", "Pantalla colgante Tommy"], ["tm-05", "Espectacular Tommy"], ["tm-06", "Cartel Tommy en negro"], ["tm-07", "Detalle del cangrejo"], ["tm-08", "Detalle del cangrejo"], ["tm-09", "Detalle de las tenazas"], ["tm-10", "Detalle de las patas"], ["tm-11", "Logotipo Tommy"], ["tm-12", "Ilustración en línea"]]},
+ {id:"yohama",t:"Yohama",client:"Yohama",cats:["Ilustración"],
+  desc:"Serie de personajes ilustrados en colores intensos, aplicados a cuadros, casco y piezas de exhibición.",
+  deliver:["Serie de personajes", "Casco", "Exhibición"],
+  cover:"yh-01",preview:["yh-01", "yh-02", "yh-03", "yh-04"],
+  gallery:[["yh-01", "Personaje Yohama"], ["yh-02", "Cuadros de la serie en exhibición"], ["yh-03", "Personaje Yohama"], ["yh-04", "Casco ilustrado"], ["yh-05", "Exhibición de la serie"], ["yh-06", "Personaje Yohama"], ["yh-07", "Personajes en línea"]]}
 ];
+/* Portasueños = los 7 destacados (en este orden); el resto vive en el índice de proyectos */
+const STORY_IDS=['mashaka','beltran','real-maestre','bar-hopping','tamalita','mazapan','vino-raramuri'], STORY_N=STORY_IDS.length;
+PROJECTS.sort((a,b)=>{ const ia=STORY_IDS.indexOf(a.id), ib=STORY_IDS.indexOf(b.id); return (ia<0?99:ia)-(ib<0?99:ib); });
+Object.assign(AR,{"mz-01": 0.8, "mz-02": 0.8, "mz-03": 0.8, "mz-04": 0.8, "mz-05": 0.8, "mz-06": 0.8, "mz-07": 0.8, "mz-08": 0.8, "mz-09": 0.8, "hc-01": 0.8, "hc-02": 0.8, "hc-03": 0.8, "hc-04": 0.8, "hc-05": 0.8, "hc-06": 0.8, "hc-07": 0.8, "hc-08": 0.8, "ba-01": 0.8, "ba-02": 0.8, "ba-03": 0.8, "ba-04": 0.8, "ba-05": 0.8, "ba-06": 0.8, "ba-07": 0.8, "ba-08": 0.8, "vq-01": 0.8, "vq-02": 0.8, "vq-03": 0.8, "vq-04": 0.8, "vq-05": 0.8, "vq-06": 0.8, "mt-01": 0.8, "mt-02": 0.8, "mt-03": 0.8, "mt-04": 0.8, "mt-05": 0.8, "mt-06": 0.8, "mt-07": 0.8, "mt-08": 0.8, "nf-01": 0.8, "nf-02": 0.8, "nf-03": 0.8, "nf-04": 0.8, "nf-05": 0.8, "nf-06": 0.8, "nf-07": 0.8, "nf-08": 0.8, "nf-09": 0.8, "pk-01": 0.8, "pk-02": 0.8, "pk-03": 0.8, "pk-04": 0.8, "pk-05": 0.8, "pk-06": 0.8, "pk-07": 0.8, "pk-08": 0.8, "sn-01": 0.8, "sn-02": 0.8, "sn-03": 0.8, "sn-04": 0.8, "sn-05": 0.8, "sn-06": 0.8, "sn-07": 0.8, "tm-01": 0.8, "tm-02": 0.8, "tm-03": 0.8, "tm-04": 0.8, "tm-05": 0.8, "tm-06": 0.8, "tm-07": 0.8, "tm-08": 0.8, "tm-09": 0.8, "tm-10": 0.8, "tm-11": 0.8, "tm-12": 0.8, "yh-01": 0.8, "yh-02": 0.8, "yh-03": 0.8, "yh-04": 0.8, "yh-05": 0.8, "yh-06": 0.8, "yh-07": 0.8}); Object.assign(LW,{"mz-01": 1600, "mz-02": 1600, "mz-03": 1600, "mz-04": 1600, "mz-05": 1600, "mz-06": 1600, "mz-07": 1600, "mz-08": 1600, "mz-09": 1600, "hc-01": 1600, "hc-02": 1600, "hc-03": 1600, "hc-04": 1600, "hc-05": 1600, "hc-06": 1600, "hc-07": 1600, "hc-08": 1600, "ba-01": 1600, "ba-02": 1600, "ba-03": 1600, "ba-04": 1600, "ba-05": 1600, "ba-06": 1600, "ba-07": 1600, "ba-08": 1600, "vq-01": 1600, "vq-02": 1600, "vq-03": 1600, "vq-04": 1600, "vq-05": 1600, "vq-06": 1600, "mt-01": 1600, "mt-02": 1600, "mt-03": 1600, "mt-04": 1600, "mt-05": 1600, "mt-06": 1600, "mt-07": 1600, "mt-08": 1600, "nf-01": 1600, "nf-02": 1600, "nf-03": 1600, "nf-04": 1600, "nf-05": 1600, "nf-06": 1600, "nf-07": 1600, "nf-08": 1600, "nf-09": 1600, "pk-01": 1600, "pk-02": 1600, "pk-03": 1600, "pk-04": 1600, "pk-05": 1600, "pk-06": 1600, "pk-07": 1600, "pk-08": 1600, "sn-01": 1600, "sn-02": 1600, "sn-03": 1600, "sn-04": 1600, "sn-05": 1600, "sn-06": 1600, "sn-07": 1600, "tm-01": 1600, "tm-02": 1600, "tm-03": 1600, "tm-04": 1600, "tm-05": 1600, "tm-06": 1600, "tm-07": 1600, "tm-08": 1600, "tm-09": 1600, "tm-10": 1600, "tm-11": 1600, "tm-12": 1600, "yh-01": 1600, "yh-02": 1600, "yh-03": 1600, "yh-04": 1600, "yh-05": 1600, "yh-06": 1600, "yh-07": 1600});
 const FEATURED=[{i:0,a:'rm-cajas',b:'rm-gato',cls:'f1'},{i:1,a:'ta-logo',b:'ta-playera',cls:'f2'},{i:2,a:'be-trio',b:'be-rojo',cls:'f3'}];
 const CATS=['Todo','Branding','Packaging','Ilustración','Contenido digital'];
 const SERVICES=[
@@ -1524,7 +1573,7 @@ const mq=$('#mq'); mq.innerHTML=mqSeq+mqSeq+mqSeq;
 /* PORTAFOLIO: recorrido editorial. El proyecto activo es el que cruza el centro de la pantalla */
 const stCards=$('#stCards'), storyEl=$('#story'), stTxt=$('#stTxt');
 const arOf=k=>AR[k]||1.333;
-stCards.innerHTML=PROJECTS.map((p,i)=>{ const cv=p.gallery.find(x=>x[0]===p.cover)||p.gallery[0]; const ar=clamp(arOf(cv[0]),.7,1.78); const mw=ar<1?'64%':ar<1.4?'84%':'100%';
+stCards.innerHTML=PROJECTS.slice(0,STORY_N).map((p,i)=>{ const cv=p.gallery.find(x=>x[0]===p.cover)||p.gallery[0]; const ar=clamp(arOf(cv[0]),.7,1.78); const mw=ar<1?'64%':ar<1.4?'84%':'100%';
   const subs=p.preview.filter(k=>k!==cv[0]).slice(0,2);
   return `<button class="sc" type="button" data-i="${i}" aria-label="${esc(p.t)}: ${esc(p.cats.join(', '))}. Ver proyecto">
     <span class="sc-cap"><span class="n label">${String(i+1).padStart(2,'0')}</span><b>${esc(p.t)}</b><span class="label">${p.cats.map(esc).join(' · ')}</span></span>
@@ -1532,12 +1581,12 @@ stCards.innerHTML=PROJECTS.map((p,i)=>{ const cv=p.gallery.find(x=>x[0]===p.cove
     ${subs.length?`<span class="sc-sub" aria-hidden="true">${subs.map((k,j)=>`<span class="rv-m" style="--f:${arOf(k).toFixed(3)};--i:${j+1}"><img src="${src(k)}" loading="lazy" decoding="async" alt=""></span>`).join('')}</span>`:''}
   </button>`; }).join('');
 const scs=[...stCards.children]; let stCur=-1, stT=null;
-$('#stT').textContent=String(PROJECTS.length).padStart(2,'0');
+$('#stT').textContent=String(STORY_N).padStart(2,'0');
 function stFill(i){ const p=PROJECTS[i]; $('#stCat').textContent=p.cats.join(' · '); $('#stName').textContent=p.t; $('#stDesc').textContent=p.desc; $('#stTags').innerHTML=p.deliver.slice(0,3).map(d=>`<span>${esc(d)}</span>`).join(''); $('#stN').textContent=String(i+1).padStart(2,'0'); }
 function stSet(i){ if(i===stCur) return; const first=stCur<0; stCur=i; scs.forEach((c,k)=>c.classList.toggle('on',k===i));
-  $('#stBar').style.transform=`scaleX(${((i+1)/PROJECTS.length).toFixed(3)})`;
+  $('#stBar').style.transform=`scaleX(${((i+1)/STORY_N).toFixed(3)})`;
   if(first||reduce){ stFill(i); } else { stTxt.classList.add('out'); clearTimeout(stT); stT=setTimeout(()=>{ stFill(i); stTxt.classList.add('pre'); stTxt.classList.remove('out'); void stTxt.offsetWidth; stTxt.classList.remove('pre'); },300); }
-  const nx=PROJECTS[(i+1)%PROJECTS.length]; [nx.cover,...nx.preview.slice(0,2)].forEach(k=>{ const im=new Image(); im.src=src(k); }); }
+  const nx=PROJECTS[(i+1)%STORY_N]; [nx.cover,...nx.preview.slice(0,2)].forEach(k=>{ const im=new Image(); im.src=src(k); }); }
 stFill(0);
 const stIO=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) stSet(+en.target.dataset.i); }),{rootMargin:'-46% 0px -46% 0px'});
 scs.forEach(c=>stIO.observe(c));
@@ -1546,14 +1595,14 @@ stCards.addEventListener('click',e=>{ const c=e.target.closest('.sc'); if(c) ope
 $('#stOpen').addEventListener('click',()=>{ const i=Math.max(0,stCur); openCase(i,scs[i].querySelector('.sc-main img')); });
 
 /* PORTAFOLIO: índice con vista previa dinámica */
-const plist=$('#plist'), filtersEl=$('#filters'); let cat='Todo';
-CATS.forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.className='chip'; b.dataset.cat=k; b.innerHTML=`${k}<sup>${k==='Todo'?PROJECTS.length:PROJECTS.filter(p=>p.cats.includes(k)).length}</sup>`; b.addEventListener('click',()=>{cat=k;renderFilter();}); filtersEl.appendChild(b); });
-plist.innerHTML=PROJECTS.map((p,i)=>`<li class="prow" data-i="${i}" data-cats="${p.cats.join('|')}">
-  <button class="prow-btn" type="button" aria-expanded="false" aria-controls="pb-${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${esc(p.t)}<span class="fill" aria-hidden="true">${esc(p.t)}</span></span><span class="c">${p.cats.map(esc).join(' · ')}</span><span class="pl" aria-hidden="true"></span></button>
+const plist=$('#plist'), filtersEl=$('#filters'); let cat='Todo'; const IDX=PROJECTS.slice(STORY_N);
+CATS.filter(k=>k==='Todo'||IDX.some(p=>p.cats.includes(k))).forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.className='chip'; b.dataset.cat=k; b.innerHTML=`${k}<sup>${k==='Todo'?IDX.length:IDX.filter(p=>p.cats.includes(k)).length}</sup>`; b.addEventListener('click',()=>{cat=k;renderFilter();}); filtersEl.appendChild(b); });
+plist.innerHTML=IDX.map((p,j)=>{ const i=j+STORY_N; return `<li class="prow" data-i="${i}" data-cats="${p.cats.join('|')}">
+  <button class="prow-btn" type="button" aria-expanded="false" aria-controls="pb-${i}"><span class="n">${String(j+1).padStart(2,'0')}</span><span class="t">${esc(p.t)}<span class="fill" aria-hidden="true">${esc(p.t)}</span></span><span class="c">${p.cats.map(esc).join(' · ')}</span><span class="pl" aria-hidden="true"></span></button>
   <div class="prow-body" id="pb-${i}"><div class="prow-in"><div class="prow-cont g12">
     <div class="prow-media">${p.preview.map((k,j)=>{const g=p.gallery.find(x=>x[0]===k);return img(k,g?g[1]:p.t,j===0?'on':'');}).join('')}</div>
     <div class="prow-text"><span class="label" style="color:var(--rojo)">${esc(p.client)}</span><p>${esc(p.desc)}</p><div class="prow-tags label">${p.deliver.slice(0,3).map(d=>`<span>${esc(d)}</span>`).join('')}</div><button class="btn btn-verde" type="button" data-open="${i}">Ver proyecto <svg aria-hidden="true"><use href="#arr-ne"/></svg></button></div>
-  </div></div></div></li>`).join('');
+  </div></div></div></li>`; }).join('');
 function renderFilter(){ $$('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat?'true':'false')); let v=0; $$('.prow').forEach(r=>{ const on=cat==='Todo'||r.dataset.cats.split('|').includes(cat); r.hidden=!on; if(on) v++; }); $('#empty').hidden=v>0; $('#idxCount').textContent=String(v).padStart(2,'0')+' proyectos'; }
 renderFilter();
 let rowTimer=null;
@@ -1676,12 +1725,12 @@ crewRun();
 
 /* SELECCIÓN: pestañas de proyectos */
 const SHOW=[
- {i:0,main:'rm-ventana',side:'rm-mandil',brief:'Identidad completa para un restaurante de pizza artesanal: del logotipo y el gato a la caja, el menú y la fachada.'},
- {i:1,main:'ta-patron',side:'ta-bolsa',brief:'Una familia de tamalitos ilustrados que vive en el menú, las redes, la bolsa, la playera y los peluches.'},
- {i:2,main:'be-mosaico',side:'be-dorso',brief:'Packaging para cuatro sabores de nueces garapiñadas, con personaje ilustrado y un color por variedad.'},
- {i:4,main:'vi-botellas',side:'vi-ilus-1',brief:'Ilustración inspirada en la cultura rarámuri, aplicada a una etiqueta de vino y a piezas para redes.'},
- {i:3,main:'ma-poster',side:'ma-cartel',brief:'Cartel de evento y aplicación de marca en gran formato, con rojo intenso y un personaje de perfil.'},
- {i:5,main:'bo-view2',side:'bo-story',brief:'Ilustración maximalista para las jornadas ISAD con Lynko, aplicada a gafetes y a una historia vertical.'},
+ {i:2,main:'rm-ventana',side:'rm-mandil',brief:'Identidad completa para un restaurante de pizza artesanal: del logotipo y el gato a la caja, el menú y la fachada.'},
+ {i:4,main:'ta-patron',side:'ta-bolsa',brief:'Una familia de tamalitos ilustrados que vive en el menú, las redes, la bolsa, la playera y los peluches.'},
+ {i:1,main:'be-mosaico',side:'be-dorso',brief:'Packaging para cuatro sabores de nueces garapiñadas, con personaje ilustrado y un color por variedad.'},
+ {i:6,main:'vi-botellas',side:'vi-ilus-1',brief:'Ilustración inspirada en la cultura rarámuri, aplicada a una etiqueta de vino y a piezas para redes.'},
+ {i:0,main:'ma-poster',side:'ma-cartel',brief:'Cartel de evento y aplicación de marca en gran formato, con rojo intenso y un personaje de perfil.'},
+ {i:7,main:'bo-view2',side:'bo-story',brief:'Ilustración maximalista para las jornadas ISAD con Lynko, aplicada a gafetes y a una historia vertical.'},
 ];
 const showEl=$('#seleccion'), showTabs=$('#showTabs'), showMain=$('#showMain'), showSide=$('#showSide'), showText=$('#showText');
 showTabs.innerHTML=SHOW.map((x,k)=>`<button class="stab" type="button" role="tab" id="stab-${k}" aria-controls="showText" aria-selected="${k===0}" tabindex="${k===0?0:-1}" style="transition-delay:${k*90}ms"><span class="row"><span class="n">${String(k+1).padStart(2,'0')}</span><span class="t">${esc(PROJECTS[x.i].t)}</span></span><span class="bar"><b></b></span></button>`).join('');
@@ -1828,7 +1877,9 @@ function onScroll(){ try{ onScrollBody(); }catch(e){ if(!onScroll._w){ onScroll.
 function onScrollBody(){
   const y=scrollY, vh=innerHeight;
   const hp=clamp(y/(hero.offsetHeight-vh),0,1);
-  if(heroIsoBox){ const io=lerp(1,.06,smooth(.18,.62,hp)).toFixed(3); heroIsoBox.style.opacity=io; if(heroFilm) heroFilm.style.opacity=io; }
+  if(heroIsoBox){ const io=lerp(1,.06,smooth(.18,.62,hp)).toFixed(3); heroIsoBox.style.opacity=io; if(heroFilm) heroFilm.style.opacity=io;
+    /* el isotipo sube y sale de cuadro mientras se avanza a la siguiente sección */
+    heroIsoBox.style.transform=reduce?'':`translate3d(0,${(-smooth(.04,.66,hp)*vh*.62).toFixed(1)}px,0) scale(${(1-smooth(.04,.66,hp)*.12).toFixed(3)})`; }
   const e=reduce?1:smooth(.32,.86,hp);
   if(HL&&HL.length&&!reduce){ /* SALIDA de «Soñemos en grande»: ligada al scroll, reversible */
     const x1=smooth(.15,.46,hp), x2=smooth(.19,.50,hp), x3=smooth(.23,.56,hp), xs=smooth(.13,.40,hp);
