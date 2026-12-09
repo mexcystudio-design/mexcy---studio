@@ -132,7 +132,8 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .cta-top{position:fixed;z-index:120;top:calc(env(safe-area-inset-top,0px) + 18px);right:var(--gutr);min-height:48px}
 
 /* HERO */
-.hero{position:relative;height:240vh}
+.hero{position:relative;height:400vh}
+@media (max-width:820px){.hero{height:330vh}}
 .hero-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid}
 .hero-grid{position:relative;z-index:2;width:100%;justify-self:stretch;align-self:end;padding-bottom:clamp(28px,4vh,56px);row-gap:clamp(14px,2vh,24px);align-items:end}
 .hero-kicker{grid-column:1 / span 7;display:flex;gap:var(--s2);font-size:11px}
@@ -821,14 +822,14 @@ mark.pend,.pend-s{background:var(--rojo);color:var(--negro);font-family:var(--f)
 #servicios .sh h2,#portasuenos .sh h2{font-size:clamp(32px,4.2vw,72px)}
 
 /* HERO · carrusel 3D de proyectos (exposición en anillo; sale volando con el scroll) */
-.hero-car{position:absolute;z-index:1;right:calc(var(--gutr) - 1vw);top:50%;width:min(36vw,580px);height:min(70svh,600px);transform:translateY(-46%);perspective:1500px;perspective-origin:50% 40%;pointer-events:none}
-.hc-ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
-.hc-card{position:absolute;left:0;top:0;height:var(--ch);aspect-ratio:var(--ar);border-radius:6px;overflow:hidden;background:var(--negro);backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+/* HERO · composición 3D de proyectos (v3.2): capa trasera (detrás del título) y delantera (delante), halo verde ambiental */
+.hc-layer{position:absolute;inset:0;perspective:1400px;perspective-origin:50% 46%;transform-style:preserve-3d;pointer-events:none}
+
+.hc-back{z-index:1}.hc-front{z-index:3}
+.hc-card{position:absolute;left:50%;top:50%;height:var(--ch);aspect-ratio:var(--ar);border-radius:5px;overflow:hidden;background:var(--negro);backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 30px 60px -30px rgba(0,0,0,.9)}
 .hc-card img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-car{opacity:0;transition:opacity 1200ms ease 700ms}
-.ready .hero-car{opacity:1}
-@media (max-width:820px){.hero-car{left:0;right:0;width:100%;top:calc(env(safe-area-inset-top,0px) + 70px);height:min(36svh,calc(100svh - 500px));min-height:150px;transform:none}}
-@media (prefers-reduced-motion:reduce){.hero-car{transition:none}}
+.hc-glow{position:absolute;left:50%;top:50%;z-index:0;width:min(110vmin,1100px);aspect-ratio:1;margin:calc(min(110vmin,1100px) / -2) 0 0 calc(min(110vmin,1100px) / -2);border-radius:50%;background:radial-gradient(closest-side,rgba(0,128,0,.62),rgba(0,128,0,.26) 42%,rgba(0,128,0,.08) 66%,rgba(0,128,0,0) 100%);opacity:0;pointer-events:none;will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){.hc-layer{transition:none}}
 
 
 /* Accesos sociales: discretos, junto a COTIZA */
@@ -904,7 +905,7 @@ img.fit{object-fit:contain!important;object-position:center}
 <main>
   <section class="hero" id="top" aria-label="Portada">
     <div class="hero-stage">
-      <div class="hero-car" id="heroCar" aria-hidden="true"><div class="hc-ring" id="hcRing"></div></div>
+      <div class="hc-glow" id="hcGlow" aria-hidden="true"></div><div class="hc-layer hc-back" id="hcBack" aria-hidden="true"></div><div class="hc-layer hc-front" id="hcFront" aria-hidden="true"></div>
       <div class="wrap hero-grid g12">
         <p class="hero-kicker label"><span><span class="nw">MEXCY</span> STUDIO · Estudio creativo</span></p>
         <h1 id="heroH" aria-label="Soñemos en grande"><span class="ln" aria-hidden="true"><span>Soñemos</span></span><span class="ln" aria-hidden="true"><span>en</span></span><span class="ln" aria-hidden="true"><span class="red">grande</span></span></h1>
@@ -1768,27 +1769,65 @@ const hero=$('.hero'), reel=$('#reel'), reelImg=reel.querySelector('img');
 const badge=$('#badge'), bttPrg=$('#bttPrg'), cbL=$$('.cb-l');
 var GW=[], SUBS=[], SCS=[]; var HL=[...document.querySelectorAll('#heroH .ln>span')].map(sp=>{ const x=document.createElement('span'); x.className='lx'; while(sp.firstChild) x.appendChild(sp.firstChild); sp.appendChild(x); return x; }); const heroSide=[$('.hero-kicker'),$('.hero-side')].filter(Boolean); setTimeout(()=>document.documentElement.classList.add('hero-scrolled'),4200); const DIRS=[[-1,1],[-1,-1],[1,1],[1,-1]]; const heroIsoBox=$('.hero-iso');
 let lastY=scrollY, vel=0, mqX=0;
-/* HERO · carrusel 3D: proyectos reales en anillo, giro suave; al bajar, cada tarjeta sale volando a su ritmo */
-const CAR=['ta-playera','ma-poster','bo-story','ta-patron','rm-gato','bh-poster','vi-ilustracion','ta-bolsa'];
-const carEl=$('#heroCar'), ring=$('#hcRing'); var carCards=[], carTheta=0, carLast=0, carOn=true, carR=0;
-function carBuild(){ if(!carEl) return; const mob=innerWidth<821, keys=mob?CAR.slice(0,6):CAR, n=keys.length;
-  const ch=mob?Math.max(110,Math.min(innerHeight*.26,innerHeight-610,240)):Math.min(innerHeight*.34,320), avgW=keys.reduce((t,k)=>t+(AR[k]||.8)*ch,0)/n;
-  carR=Math.round(avgW*n/(2*Math.PI)*1.12); ring.innerHTML=''; 
-  carCards=keys.map((k,i)=>{ const d=document.createElement('div'); d.className='hc-card'; d.style.setProperty('--ar',(AR[k]||.8).toFixed(3)); d.style.setProperty('--ch',ch+'px');
-    d.innerHTML=`<img src="assets/img/car/${k}-c.webp" alt="" decoding="async">`; ring.appendChild(d);
-    const a=i*360/n, ang=(i*137.5)%360*Math.PI/180; return {d,a,w:(AR[k]||.8)*ch,h:ch,sx:Math.cos(ang),sy:Math.sin(ang),k:i}; });
-  carPlace(0); }
-function carPlace(hp){ carCards.forEach((c,i)=>{ const e=reduce?0:smooth(.02+i*.035,.26+i*.035,hp);
-    c.d.style.transform=`translate(-50%,-50%) rotateY(${c.a}deg) translateZ(${carR}px) translate3d(${((Math.abs(c.sx)*.6+.4)*e*560).toFixed(1)}px,${(c.sy*e*-460-e*120).toFixed(1)}px,${(e*760).toFixed(1)}px) rotateX(${(c.sy*e*38).toFixed(2)}deg) rotateZ(${(c.sx*e*26).toFixed(2)}deg) scale(${(1+e*.18).toFixed(3)})`;
-    c.so=1-smooth(.35,1,e); }); carFace(); }
-function carFace(){ carCards.forEach(c=>{ const f=Math.cos((c.a+carTheta)*Math.PI/180), v=Math.max(0,Math.min(1,(f-.18)/.4)); c.d.style.opacity=(c.so*v).toFixed(3); c.d.style.visibility=v*c.so<.01?'hidden':'visible'; }); }
-function carScroll(hp){ if(!carCards||!carCards.length) return; carPlace(hp); carEl.style.visibility=hp>.75?'hidden':'visible'; }
-function carSpin(now){ if(!carLast) carLast=now; const dt=Math.min(64,now-carLast); carLast=now;
-  if(carOn&&!reduce&&!document.hidden){ carTheta=(carTheta+dt*.0085)%360; ring.style.transform=`rotateX(-7deg) rotateY(${carTheta.toFixed(2)}deg)`; carFace(); }
-  requestAnimationFrame(carSpin); }
-if(carEl){ carBuild(); ring.style.transform='rotateX(-7deg) rotateY(0deg)'; if(!reduce) requestAnimationFrame(carSpin);
-  new IntersectionObserver(es=>{ carOn=es[0].isIntersecting; },{threshold:0}).observe($('.hero-stage'));
-  let cw=innerWidth; addEventListener('resize',()=>{ if(Math.abs(innerWidth-cw)<60) return; cw=innerWidth; carBuild(); }); }
+/* HERO · COMPOSICIÓN 3D (lenguaje de movimiento inspirado en premotio.com, adaptado a MEXCY)
+   Fases ligadas al progreso real del scroll (suavizado):
+   A 0–.10 constelación en planos de profundidad, flotando · B .08–.38 barrido diagonal: unas se acercan, otras se alejan y cruzan el título
+   C .36–.60 se reúnen en un anillo central que gira con el scroll · D .70–.92 cada tarjeta sale hacia la cámara a su ritmo · el reel entra al final */
+const HC_D=[ // [x(vw), y(vh), z, rx, ry, rz, alto px @1440x900]
+ ['ma-poster',.29,-.17,90,8,-18,4,300],['ta-patron',.12,.19,-150,-6,22,-3,240],['bh-poster',.42,.27,-60,10,-25,6,210],['vi-ilustracion',.40,-.33,-280,-8,15,-5,175],
+ ['rm-gato',.17,-.37,-420,5,10,3,150],['ta-playera',-.02,.33,170,-12,28,-8,108],['bo-story',.085,-.15,230,14,-30,10,84],['be-rojo',.25,.39,-320,6,-8,2,150],
+ ['vi-botellas',.47,-.02,-520,-4,-20,-2,190],['ta-bolsa',-.19,-.41,-220,10,18,-6,96],['rm-cajas',.07,-.30,-650,-6,12,4,165],['ta-peluches',.34,.06,-720,4,-14,-3,250],
+ ['bo-gafete',.50,.40,-160,-10,-30,5,140],['rm-menu',-.10,.04,-840,6,16,-4,190],['be-trio',.22,-.04,330,-10,24,8,118],['rm-ventana',-.31,-.12,-920,8,-10,3,180]];
+const HC_M=[ // móvil, alto px @390x844
+ ['ma-poster',-.20,-.28,80,8,-18,4,150],['ta-patron',.22,-.33,-150,-6,22,-3,130],['bh-poster',.30,-.12,-60,10,-25,6,112],['vi-ilustracion',-.32,-.08,-280,-8,15,-5,100],
+ ['rm-gato',.02,-.41,-420,5,10,3,100],['bo-story',.06,-.15,170,-12,28,-8,92],['ta-bolsa',-.05,.07,-520,14,-30,10,110],['be-rojo',.36,.11,-320,6,-8,2,90],['rm-cajas',-.38,-.40,-200,10,18,-6,80]];
+const hcBack=$('#hcBack'), hcFront=$('#hcFront'), hcGlow=$('#hcGlow');
+var HC=[], hcSp=0, hcOn=true, hcT0=0, hcMob=false, hcK=1;
+const hash=i=>{ const x=Math.sin(i*127.1+311.7)*43758.5453; return x-Math.floor(x); };
+function hcBuild(){ if(!hcBack) return; hcMob=innerWidth<821; const set=hcMob?HC_M:HC_D, n=set.length, vw=innerWidth, vh=innerHeight;
+  hcK=hcMob?clamp(vw/390,.85,1.35)*clamp(vh/844,.8,1.1):clamp(Math.min(vw/1440,vh/900),.62,1.25);
+  hcBack.innerHTML=''; hcFront.innerHTML='';
+  const ringH=hcMob?Math.min(vw*.42,210):Math.min(vh*.3,280)*clamp(vw/1440,.75,1.15), R=hcMob?vw*.42:Math.min(vw*.27,440);
+  HC=set.map((d,i)=>{ const [k,x,y,z,rx,ry,rz,h]=d, ar=AR[k]||.8, r=hash(i), el=document.createElement('div'); el.className='hc-card';
+    const ch=h*hcK; el.style.setProperty('--ar',ar.toFixed(3)); el.style.setProperty('--ch',ch.toFixed(1)+'px');
+    el.innerHTML=`<img src="${src(k)}" alt="" decoding="async">`; (z>0?hcFront:hcBack).appendChild(el);
+    const lane=i%3, S0={x:x*vw,y:y*vh,z,rx,ry,rz};
+    const S1={x:S0.x+(lane===0?-(.30+.14*r)*vw:lane===1?-(.20+.1*r)*vw:.05*vw),y:S0.y+(lane===0?-(.12+.1*r)*vh:lane===1?(.14+.06*r)*vh:-.05*vh),
+      z:z+(i%2?-(360+200*r):(380+260*r)),rx:rx+(r-.5)*44,ry:ry+(i%2?-1:1)*34,rz:rz+(r-.5)*32};
+    const th=i/n*360-90, sc=ringH/ch; // anillo: ángulo base, escala para igualar alturas
+    return {el,i,r,ch,S0,S1,th,sc,R,lane,front:z>0,ph:r*6.283,amp:(hcMob?6:12)*(.5+r)}; });
+  hcPaint(true); }
+function hcPaint(force){ if(!HC.length) return; const vw=innerWidth, vh=innerHeight, p=reduce?0:hcSp, t=performance.now()/1000;
+  const ready=document.documentElement.classList.contains('ready'); if(ready&&!hcT0) hcT0=t;
+  const spin=smooth(.40,.80,p)*200+(reduce?0:Math.sin(t*.25)*6), n=HC.length;
+  const gW2=smooth(.32,.56,p), gEx=smooth(.74,.95,p);
+  HC.forEach(c=>{ const d=c.r*.06, w1=smooth(.08+d,.36+d,p), w2=smooth(.32+d*.6,.56+d*.6,p), w3=smooth(.70+c.i/n*.12,.84+c.i/n*.12,p);
+    const intro=reduce?1:(hcT0?smooth(0,1,(t-hcT0-c.i*.06)/1.4):0), fl=reduce?0:(1-w2)*(1-w1*.5);
+    const fx=Math.sin(t*.6+c.ph)*c.amp*fl, fy=Math.cos(t*.5+c.ph*1.3)*c.amp*fl, fr=Math.sin(t*.4+c.ph)*3*fl;
+    // A→B
+    let x=lerp(c.S0.x,c.S1.x,w1), y=lerp(c.S0.y,c.S1.y,w1), z=lerp(c.S0.z,c.S1.z,w1), rx=lerp(c.S0.rx,c.S1.rx,w1), ry=lerp(c.S0.ry,c.S1.ry,w1), rz=lerp(c.S0.rz,c.S1.rz,w1), s=1;
+    // B→C anillo
+    const a=(c.th+spin)*Math.PI/180, cy=(hcMob?-.06:-.02)*vh, rxR=Math.sin(a)*c.R, rzR=Math.cos(a)*c.R-c.R*.55, ryR=c.th+spin;
+    let ryT=ryR; while(ryT-ry>180) ryT-=360; while(ryT-ry<-180) ryT+=360;
+    x=lerp(x,rxR,w2); y=lerp(y,cy-rzR*.2,w2); z=lerp(z,rzR,w2); rx=lerp(rx,-11,w2); ry=lerp(ry,ryT,w2); rz=lerp(rz,0,w2); s=lerp(1,c.sc,w2);
+    // C→D salida hacia la cámara
+    if(w3>0){ const sx=Math.sign(x)||1; x+=w3*(x*1.4+sx*vw*.18); y+=w3*((c.i%2?-1:1)*vh*.22+y*.8); z+=w3*1500; rx+=w3*(c.r-.5)*70; ry+=w3*(c.i%2?50:-50); rz+=w3*(c.r-.5)*50; }
+    z-= (1-intro)*900; // entrada desde el fondo
+    // opacidad: entrada, caras de canto en el anillo, salida
+    const f=Math.cos(ry*Math.PI/180)*Math.cos(rx*Math.PI/180), face=clamp((f-.1)/.3,0,1), op=intro*face*(1-smooth(.55,1,w3));
+    c.el.style.transform=`translate(-50%,-50%) translate3d(${(x+fx).toFixed(1)}px,${(y+fy).toFixed(1)}px,${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${(rz+fr).toFixed(2)}deg) scale(${s.toFixed(3)})`;
+    c.el.style.opacity=op.toFixed(3); c.el.style.visibility=op<.01?'hidden':'visible';
+    // delante o detrás del título según su profundidad (con histéresis)
+    const want=c.front?z>-40:z>40; if(want!==c.front){ c.front=want; (want?hcFront:hcBack).appendChild(c.el); } });
+  if(hcGlow){ const gx=lerp(hcMob?0:.24*vw,0,gW2), gy=lerp(hcMob?-.18*vh:0,(hcMob?-.06:-.02)*vh,gW2);
+    const go=reduce?.32:(.30+.10*Math.sin(t*.5)*(1-gW2))*(hcT0?smooth(0,1,(t-hcT0)/2):0)+.42*gW2+.2*smooth(.70,.80,p)-.95*smooth(.84,.97,p);
+    hcGlow.style.transform=`translate3d(${gx.toFixed(1)}px,${gy.toFixed(1)}px,0) scale(${(.75+.35*gW2+.6*gEx).toFixed(3)})`; hcGlow.style.opacity=clamp(go,0,1).toFixed(3); } }
+function hcLoop(){ if(hcOn&&!document.hidden){ const tgt=clamp(scrollY/(hero.offsetHeight-innerHeight),0,1); hcSp+=(tgt-hcSp)*.12; if(Math.abs(tgt-hcSp)<.0004) hcSp=tgt; hcPaint(); } requestAnimationFrame(hcLoop); }
+if(hcBack){ hcBuild(); if(reduce){ hcPaint(true); } else requestAnimationFrame(hcLoop);
+  new IntersectionObserver(es=>{ hcOn=es[0].isIntersecting; },{threshold:0}).observe($('.hero-stage'));
+  let cw=innerWidth, chh=innerHeight; addEventListener('resize',()=>{ if(Math.abs(innerWidth-cw)<60&&Math.abs(innerHeight-chh)<120) return; cw=innerWidth; chh=innerHeight; hcBuild(); });
+  // precarga de las imágenes del anillo
+  (hcMob?HC_M:HC_D).forEach(d=>{ const im=new Image(); im.decoding='async'; im.src=src(d[0]); }); }
 
 const heroH=$('#heroH');
 function onScroll(){ try{ onScrollBody(); }catch(e){ if(!onScroll._w){ onScroll._w=1; console.error('onScroll',e); } } }
@@ -1796,10 +1835,9 @@ function onScrollBody(){
   const y=scrollY, vh=innerHeight;
   const hp=clamp(y/(hero.offsetHeight-vh),0,1);
   if(heroIsoBox) heroIsoBox.style.opacity=lerp(1,.06,smooth(.18,.62,hp)).toFixed(3);
-  carScroll(hp);
-  const e=reduce?1:smooth(.32,.86,hp);
+  const e=reduce?1:smooth(.80,.99,hp);
   if(HL&&HL.length&&!reduce){ /* SALIDA de «Soñemos en grande»: ligada al scroll, reversible */
-    const x1=smooth(.15,.46,hp), x2=smooth(.19,.50,hp), x3=smooth(.23,.56,hp), xs=smooth(.13,.40,hp);
+    const x1=smooth(.17,.38,hp), x2=smooth(.20,.41,hp), x3=smooth(.23,.45,hp), xs=smooth(.12,.32,hp);
     HL.forEach(l=>{ l.parentNode.parentNode.style.clipPath=(x1>0||x2>0||x3>0)?'none':''; });
     HL[0].style.transform=`translateY(${(-x1*55).toFixed(2)}%)`; HL[0].style.opacity=(1-x1).toFixed(3);
     HL[1].style.transform=`translateX(${(x2*36).toFixed(2)}%)`; HL[1].style.opacity=(1-x2).toFixed(3);
