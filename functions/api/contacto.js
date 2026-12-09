@@ -8,7 +8,7 @@ export const CONSENT_TXT = {
   privacidad: 'He leído el Aviso de Privacidad de MEXCY STUDIO y conozco el tratamiento que se dará a mis datos personales.',
   comunicaciones: 'Acepto recibir novedades y promociones de MEXCY STUDIO por correo electrónico o WhatsApp. Puedo retirar esta autorización en cualquier momento.'
 };
-const SERVICIOS = ['Branding','Diseño gráfico','Diseño editorial','Ilustración','Creación de personajes','Packaging','Diseño de producto','Cerámica','Modelado 3D','Animación 3D','Creación de contenido','Comunicación y publicidad','Fotografía','Naming'];
+const SERVICIOS = ['Branding','Estrategia de marca','Diseño gráfico','Diseño editorial','Ilustración','Creación de personajes','Packaging','Diseño de producto','Cerámica','Modelado 3D','Impresión 3D','Animación 3D','Creación de contenido','Comunicación y publicidad','Fotografía','Naming'];
 const PRESUPUESTOS = ['', 'Menos de $10,000 MXN', '$10,000 a $25,000 MXN', '$25,000 a $50,000 MXN', 'Más de $50,000 MXN'];
 const INICIOS = ['', 'Lo antes posible', 'En 1 mes', 'En 1 a 3 meses', 'En más de 3 meses'];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -20,7 +20,7 @@ export function validar(b) {
   const c = {}; const d = b && typeof b.datos === 'object' && b.datos ? b.datos : {};
   const out = {
     nombre: str(d.nombre, 80), correo: str(d.correo, 120).toLowerCase(), whatsapp: str(d.whatsapp, 20), marca: str(d.marca, 80), ubicacion: str(d.ubicacion, 80),
-    servicios: Array.isArray(d.servicios) ? d.servicios.filter(s => SERVICIOS.includes(s)).slice(0, 14) : [],
+    servicios: Array.isArray(d.servicios) ? d.servicios.filter(s => SERVICIOS.includes(s)).slice(0, 16) : [],
     descripcion: str(d.descripcion, 2000), objetivos: str(d.objetivos, 1000), presupuesto: str(d.presupuesto, 40), inicio: str(d.inicio, 40), referencias: str(d.referencias, 300)
   };
   if (out.nombre.length < 2) c.nombre = 'Escribe tu nombre completo.';

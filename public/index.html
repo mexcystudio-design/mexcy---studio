@@ -281,6 +281,17 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .prow-text p{font-size:var(--t-lead);line-height:1.3;max-width:34ch}
 .prow-tags{display:flex;flex-wrap:wrap;gap:6px 18px}
 .prow-text .btn{justify-self:start}
+/* Índice en 2 columnas (escritorio): cada proyecto se despliega dentro de su columna */
+@media (min-width:821px){
+  .plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);align-items:start}
+  .plist .prow-btn{grid-template-columns:40px minmax(0,1fr) 28px;row-gap:6px}
+  .plist .prow-btn .t{font-size:clamp(24px,2.6vw,46px)}
+  .plist .prow-btn .c{grid-column:2;grid-row:2;text-align:left;max-width:none}
+  .plist .prow-btn .pl{grid-row:1 / span 2;grid-column:3}
+  .plist .prow-cont{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+  .plist .prow-media,.plist .prow-text{grid-column:1 / -1}
+  .plist .prow-text p{max-width:none}
+}
 .preview{position:fixed;left:0;top:0;z-index:140;width:clamp(240px,22vw,360px);aspect-ratio:4/5;pointer-events:none;border-radius:var(--r);overflow:hidden;opacity:0;scale:.86;transition:opacity 260ms ease,scale 420ms var(--ease-out);background:var(--negro)}
 .preview.on{opacity:1;scale:1}
 .preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 420ms ease}
@@ -1508,6 +1519,7 @@ const FEATURED=[{i:0,a:'rm-cajas',b:'rm-gato',cls:'f1'},{i:1,a:'ta-logo',b:'ta-p
 const CATS=['Todo','Branding','Packaging','Ilustración','Modelado 3D','Contenido digital'];
 const SERVICES=[
  {t:'Branding e identidad visual',d:'Construimos identidades a partir de una investigación de tu negocio, tu público y tu competencia. Definimos concepto, logotipo, paleta, tipografía y lineamientos de uso para que tu marca se vea igual de sólida en cada punto de contacto y crezca contigo.',tags:['Investigación y concepto','Logotipo y variantes','Paleta y tipografía','Manual de marca'],media:[['rm-manual-12','Manual de marca de Real Maestre'],['ta-logo','Logotipo de Tamalita']]},
+ {t:'Estrategia de marca',d:'Definimos el rumbo de tu marca antes de diseñarla: analizamos tu mercado, tu competencia y a tu cliente ideal para construir posicionamiento, propuesta de valor, personalidad y tono de voz. El resultado es una guía estratégica que orienta cada decisión de diseño, contenido y comunicación.',tags:['Análisis de mercado','Posicionamiento','Propuesta de valor','Personalidad y tono'],media:[],g:'Estrategia de marca'},
  {t:'Diseño gráfico',d:'Diseñamos piezas impresas y digitales alineadas a tu identidad: papelería, carteles, materiales de punto de venta y gráficos para redes. Entregamos archivos listos para imprenta o publicación, con los formatos y medidas que cada medio requiere.',tags:['Papelería corporativa','Carteles y flyers','Punto de venta','Piezas digitales'],media:[['ta-tarjetas','Tarjetas de Tamalita'],['mk-05','Cartel «Invisibles» de Mashaka']]},
  {t:'Diseño editorial',d:'Estructuramos y diagramamos publicaciones con jerarquía clara y lectura cómoda: manuales, catálogos, menús, revistas y presentaciones. Cuidamos la retícula, la tipografía y la preparación de archivos para impresión o lectura en pantalla.',tags:['Manuales','Catálogos y menús','Revistas y folletos','Presentaciones'],media:[['rm-manual-16','Manual de marca de Real Maestre'],['ta-menu','Menú de Tamalita']]},
  {t:'Ilustración',d:'Creamos ilustración vectorial y digital con un estilo propio que se adapta a tu marca. Pensamos cada pieza para su aplicación final, de un mural o un empaque a una serie para redes, y entregamos archivos escalables y listos para producción.',tags:['Vectorial','Murales','Packaging','Series digitales'],media:[['vi-ilustracion','Ilustración rarámuri'],['bh-poster','Cartel Bar Hopping']]},
@@ -1516,6 +1528,7 @@ const SERVICES=[
  {t:'Diseño de producto',d:'Desarrollamos productos que conectan funcionalidad, estética y experiencia de uso. Analizamos la necesidad y el contexto, conceptualizamos y llevamos la idea a propuestas tangibles, con bocetos, modelos y presentación visual del producto.',tags:['Análisis de necesidad','Conceptualización','Diseño y modelos','Presentación visual'],media:[],g:'Diseño de producto'},
  {t:'Cerámica',d:'Diseñamos y desarrollamos piezas y objetos de cerámica que combinan expresión artística, materialidad y función, desde vajilla y objetos de marca hasta piezas de autor y ediciones especiales.',tags:['Piezas de autor','Objetos de marca','Materialidad','Ediciones especiales'],media:[],g:'Cerámica'},
  {t:'Modelado y renderizado 3D',d:'Modelamos y renderizamos en Blender objetos y personajes de tu marca: llaveros, sellos, servilleteros, estatuillas y coleccionables. Entregamos imágenes de alta calidad para presentación, catálogo o redes, y modelos preparados para impresión 3D cuando el proyecto lo requiere.',tags:['Modelado','Texturizado','Renderizado','Coleccionables'],media:[['lx-01','El Jaguar, luchador modelado en Blender'],['lx-04','La Ktrina, luchadora modelada en Blender']]},
+ {t:'Impresión 3D',d:'Llevamos tus diseños del modelo digital al objeto físico. Preparamos y optimizamos los archivos, imprimimos prototipos, piezas de marca, coleccionables y artículos promocionales, y cuidamos el acabado para que cada pieza salga lista para presentar o regalar.',tags:['Preparación de archivos','Prototipos','Piezas de marca','Acabados'],media:[],g:'Impresión 3D'},
  {t:'Animación 3D',d:'Damos movimiento y volumen a tu marca con animación 3D y motion graphics: logotipos animados, personajes, productos en movimiento y piezas para campañas, presentaciones y redes, en los formatos que cada plataforma requiere.',tags:['Animación 3D','Motion graphics','Logotipos animados','Personajes animados'],media:[],video:'assets/video/lucha.mp4',poster:'assets/video/lucha-poster.jpg',g:'Animación 3D'},
  {t:'Creación de contenido',d:'Planeamos, diseñamos y publicamos contenido para tus redes con una estrategia mensual: 5 posts y 2 reels a la semana, alineados a tu identidad visual. Incluye manejo de las cuentas y optimización de las publicaciones según su desempeño.',tags:['Calendario de contenido','Posts y reels','Manejo de redes','Optimización'],media:[['ta-menu','Post de Tamalita'],['vi-post-2','Post de la etiqueta de vino']]},
  {t:'Comunicación visual y publicidad',d:'Diseñamos campañas y piezas publicitarias que llevan tu mensaje al público correcto en medios físicos y digitales: anuncios, gran formato, rotulación de espacios y señalética, manteniendo la coherencia de tu identidad en cada aplicación.',tags:['Campañas','Publicidad digital','Gran formato','Señalética'],media:[['rm-ventana','Logotipo de Real Maestre en ventana'],['rm-poster2','Póster de Real Maestre']]},
@@ -1794,7 +1807,7 @@ document.addEventListener('visibilitychange',sSync);
 showSet(0);
 
 /* CONTACTO: formulario por etapas, consentimientos y envío real */
-const SRV=['Branding','Diseño gráfico','Diseño editorial','Ilustración','Creación de personajes','Packaging','Diseño de producto','Cerámica','Modelado 3D','Animación 3D','Creación de contenido','Comunicación y publicidad','Fotografía','Naming'];
+const SRV=['Branding','Estrategia de marca','Diseño gráfico','Diseño editorial','Ilustración','Creación de personajes','Packaging','Diseño de producto','Cerámica','Modelado 3D','Impresión 3D','Animación 3D','Creación de contenido','Comunicación y publicidad','Fotografía','Naming'];
 $('#srvChips').innerHTML=SRV.map((s,i)=>`<label><input type="checkbox" name="servicio" value="${s}" id="srv-${i}"><span>${s}</span></label>`).join('');
 const toastEl=$('#toast');
 function toast(m){ toastEl.textContent=m; toastEl.dataset.hide='false'; clearTimeout(toastEl._t); toastEl._t=setTimeout(()=>toastEl.dataset.hide='true',2600); }
