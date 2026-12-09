@@ -2,7 +2,7 @@
 // Valida la solicitud, registra la aceptación (inmutable) en Supabase y notifica por correo con Resend.
 // Variables de entorno (Cloudflare > Workers & Pages > tu proyecto > Settings > Variables and Secrets). NUNCA en el código del sitio:
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, RESEND_FROM, CONTACT_TO, IP_SALT, ALLOWED_ORIGINS (coma)
-const DOC_VER = { terminos: '1.1', privacidad: '1.1', cookies: '1.0', cancelaciones: '1.1' };
+const DOC_VER = { terminos: '1.2', privacidad: '1.2', cookies: '1.1', cancelaciones: '1.2' };
 export const CONSENT_TXT = {
   terminos: 'He leído y acepto los Términos y Condiciones de MEXCY STUDIO.',
   privacidad: 'He leído el Aviso de Privacidad de MEXCY STUDIO y conozco el tratamiento que se dará a mis datos personales.',

@@ -13,7 +13,7 @@ globalThis.fetch = async (url, init = {}) => {
 };
 const good = () => ({ formId: 'contacto-web-v1', requestId: '3f1c2b9e-1a2b-4c3d-8e9f-0a1b2c3d4e5f', hp: '', elapsedMs: 9000,
   datos: { nombre: 'Prueba Uno', correo: 'prueba@correo.com', whatsapp: '', marca: '', ubicacion: '', servicios: ['Branding'], descripcion: 'Necesito una identidad completa para mi cafetería.', objetivos: '', presupuesto: '', inicio: '', referencias: '' },
-  consentimiento: { terminos: { aceptado: true, version: '1.1', texto: CONSENT_TXT.terminos }, privacidad: { aceptado: true, version: '1.1', texto: CONSENT_TXT.privacidad }, comunicaciones: { aceptado: false, texto: CONSENT_TXT.comunicaciones } },
+  consentimiento: { terminos: { aceptado: true, version: '1.2', texto: CONSENT_TXT.terminos }, privacidad: { aceptado: true, version: '1.2', texto: CONSENT_TXT.privacidad }, comunicaciones: { aceptado: false, texto: CONSENT_TXT.comunicaciones } },
   cliente: { fecha: new Date().toISOString(), zona: 'America/Chihuahua', origen: '/' } });
 const call = (body, o = 'https://mexcy.test') => handle(new Request('https://mexcy.test/api/contacto', { method: 'POST', headers: { 'content-type': 'application/json', origin: o, 'user-agent': 'test' }, body: JSON.stringify(body) }), getEnv, '203.0.113.7');
 let pass = 0, fail = 0; const t = async (name, fn) => { calls = []; mode = {}; try { await fn(); pass++; console.log('✓', name); } catch (e) { fail++; console.log('✗', name, '—', e.message); } };
