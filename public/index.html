@@ -1,0 +1,1849 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MEXCY STUDIO</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="MEXCY STUDIO: estudio creativo en Chihuahua que convierte sueños en marcas sólidas, estratégicas y memorables. Branding, packaging, ilustración, diseño de producto, cerámica y más.">
+<meta property="og:title" content="MEXCY STUDIO — Soñemos en grande">
+<meta property="og:description" content="Transformamos ideas en experiencias visuales desde Chihuahua, México.">
+<meta property="og:image" content="assets/img/rm-poster-l.webp">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="assets/brand/isotipo.svg">
+<link rel="preload" href="assets/fonts/sora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="canonical" href="https://mexcy.com.mx/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MEXCY STUDIO","email":"mexcystudio@gmail.com","telephone":"+52 639 190 6547","address":{"@type":"PostalAddress","addressLocality":"Chihuahua","addressCountry":"MX"},"sameAs":["https://www.instagram.com/mexcystudio/"]}</script>
+<style>
+/* =====================================================================
+   MEXCY STUDIO · v2 "Soñemos en grande"
+   Layout: estructura en negro y blanco que alterna por sección, retícula de 12 columnas,
+   verde y rojo solo como acentos. Logotipo animado únicamente en la carga; el resto usa el
+   isotipo SVG oficial. Paleta estricta: #000 · #fff · #008000 · #ff0000.
+   Contraste (WCAG): texto pequeño = negro/blanco, rojo sobre negro, verde sobre blanco,
+   blanco sobre verde, negro sobre rojo. Verde sobre negro y rojo sobre blanco solo en tamaño grande.
+   ===================================================================== */
+/* BC Novatica CYR 400 (tipografía oficial): al recibir los archivos .woff2, declara aquí su @font-face y pon "BC Novatica CYR" al inicio de --f. */
+/* BC Novatica CYR 700 (tipografía oficial): al recibir los archivos .woff2, declara aquí su @font-face y pon "BC Novatica CYR" al inicio de --f. */
+:root{
+  color-scheme: dark;
+  --negro:#000000;
+  --blanco:#ffffff;
+  --verde:#008000;
+  --rojo:#ff0000;
+  --f:"Sora",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --f-mono:var(--f);
+  --t-mega:clamp(64px,13vw,236px);
+  --t-display:clamp(48px,8.4vw,150px);
+  --t-h1:clamp(38px,5.4vw,92px);
+  --t-h2:clamp(30px,3.8vw,62px);
+  --t-h3:clamp(22px,2vw,32px);
+  --t-lead:clamp(18px,1.5vw,23px);
+  --t-body:clamp(15px,1.05vw,17px);
+  --t-small:14px;
+  --t-label:12px;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:40px;--s6:48px;--s8:64px;--s10:80px;
+  --sec:clamp(96px,11vw,176px);
+  --head-gap:clamp(40px,5vw,80px);
+  --gut:max(20px,env(safe-area-inset-left,0px),3vw);
+  --gutr:max(20px,env(safe-area-inset-right,0px),3vw);
+  --gap:clamp(12px,1.4vw,24px);
+  --r:4px;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-io:cubic-bezier(.77,0,.175,1);
+  --ease-drawer:cubic-bezier(.32,.72,0,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--negro);scroll-behavior:smooth}
+body{margin:0;background:var(--negro);color:var(--blanco);font-family:var(--f);font-size:var(--t-body);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:90;background:var(--negro)}
+h1,h2,h3,p,figure,blockquote,ul{margin:0}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+img{max-width:100%;display:block}
+::selection{background:var(--rojo);color:var(--negro)}
+:focus-visible{outline:2px solid var(--rojo);outline-offset:3px;border-radius:2px}
+.on-light :focus-visible{outline-color:var(--verde)}
+.wrap{max-width:1640px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+.label{font-family:var(--f);font-weight:600;font-size:var(--t-label);letter-spacing:.08em;text-transform:uppercase;line-height:1.4}
+.nw{white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.on-light{background:var(--blanco);color:var(--negro);color-scheme:light}
+.on-light ::selection{background:var(--verde);color:var(--blanco)}
+
+.sh{row-gap:var(--s3);align-items:end;margin-bottom:var(--head-gap)}
+.sh .tag{grid-column:1 / -1;display:flex;gap:var(--s2);align-items:center;padding-bottom:var(--s2);border-bottom:1px solid currentColor}
+.sh .tag b{color:var(--rojo);font-weight:500}
+.on-light .sh .tag b{color:var(--verde)}
+.sh h2{grid-column:1 / span 8;font-size:var(--t-h1);text-transform:uppercase;padding-top:var(--s4)}
+.sh p{grid-column:9 / span 4;max-width:34ch;font-size:var(--t-body)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;border-radius:999px;padding:15px 24px;font-weight:700;font-size:var(--t-small);letter-spacing:.04em;text-transform:uppercase;line-height:1;white-space:nowrap;transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease,box-shadow 200ms ease}
+.btn:active{transform:scale(.97)}
+.btn svg{width:14px;height:14px;transition:transform 200ms var(--ease-out)}
+.btn-verde{background:var(--verde);color:var(--blanco)}
+.btn-linea{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn-negro{background:var(--negro);color:var(--blanco)}
+@media (hover:hover) and (pointer:fine){
+  .btn-verde:hover{background:var(--blanco);color:var(--negro)}
+  .on-light .btn-verde:hover{background:var(--negro);color:var(--blanco)}
+  .btn-linea:hover{background:var(--blanco);color:var(--negro);box-shadow:inset 0 0 0 1.5px var(--blanco)}
+  .on-light .btn-linea:hover{background:var(--negro);color:var(--blanco);box-shadow:inset 0 0 0 1.5px var(--negro)}
+  .btn-negro:hover{background:var(--verde)}
+  .btn:hover svg{transform:translateX(3px)}
+}
+
+/* CARGA: negro absoluto y solo el logotipo animado */
+html.loading,html.loading body{overflow:hidden}
+main,.nav,.cta-top,footer{transition:opacity 900ms ease}
+html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{opacity:0}
+.loader{position:fixed;inset:0;z-index:300;background:var(--negro);display:grid;place-items:center;opacity:1;transition:opacity 700ms ease,visibility 0s 700ms;animation:ldFailsafe 1ms 9s forwards}
+.loader.out{opacity:0;visibility:hidden}
+@keyframes ldFailsafe{to{opacity:0;visibility:hidden}}
+.ld-in{display:grid;justify-items:center;gap:clamp(20px,3vh,32px);transition:opacity 450ms ease}
+.loader.fade .ld-in{opacity:0}
+.ld-bar{width:min(42vw,260px);height:2px;background:var(--negro);box-shadow:inset 0 0 0 1px var(--blanco);overflow:hidden}
+.ld-bar i{display:block;height:100%;background:var(--blanco);transform:scaleX(0);transform-origin:left;transition:transform 380ms var(--ease-out)}
+#ldIso{display:block;width:min(62vw,560px);aspect-ratio:520/438;height:auto;object-fit:contain;background:var(--negro);opacity:0;transform:scale(.97);transition:opacity 500ms ease,transform 1000ms var(--ease-out);pointer-events:none}
+#ldIso::-webkit-media-controls,#ldIso::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+#ldIso.on{opacity:1;transform:none}
+
+/* NAVEGACIÓN */
+.nav{position:fixed;z-index:120;top:calc(env(safe-area-inset-top,0px) + 18px);left:var(--gut);width:clamp(190px,15vw,232px);border-radius:var(--r);background:var(--negro);color:var(--blanco);box-shadow:inset 0 0 0 1px var(--blanco)}
+.nav-head{width:100%;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:none;border:0;cursor:pointer;min-height:48px}
+.nav-head .logo{display:block;height:22px;width:auto;aspect-ratio:1596/272;flex:none;fill:var(--blanco);transition:fill 200ms ease}
+@media (hover:hover) and (pointer:fine){.nav-head:hover .logo{fill:var(--rojo)}}
+.nav-burger{display:grid;gap:5px;padding:6px}
+.nav-burger i{display:block;width:18px;height:1.5px;background:var(--blanco);transition:transform 300ms var(--ease-out)}
+.nav[data-open="true"] .nav-burger i:first-child{transform:translateY(3.25px) rotate(45deg)}
+.nav[data-open="true"] .nav-burger i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+.nav-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows 440ms var(--ease-io)}
+.nav[data-open="true"] .nav-body{grid-template-rows:1fr}
+.nav-in{overflow:hidden}
+.nav ul{list-style:none;padding:6px 12px 0;display:grid;border-top:1px solid var(--blanco)}
+.nav ul a{display:flex;justify-content:space-between;align-items:center;min-height:34px;font-size:clamp(17px,1.3vw,20px);transition:color 160ms ease}
+.nav ul a span{font-family:var(--f);font-size:12px}
+@media (hover:hover) and (pointer:fine){.nav ul a:hover{color:var(--rojo)}}
+.nav-foot{display:flex;justify-content:space-between;padding:16px 12px 12px}
+.cta-top{position:fixed;z-index:120;top:calc(env(safe-area-inset-top,0px) + 18px);right:var(--gutr);min-height:48px}
+
+/* HERO */
+.hero{position:relative;height:240vh}
+.hero-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid}
+.hero-grid{position:relative;z-index:2;width:100%;justify-self:stretch;align-self:end;padding-bottom:clamp(28px,4vh,56px);row-gap:var(--s4);align-items:end}
+.hero-kicker{grid-column:1 / span 6;display:flex;gap:var(--s2)}
+.hero h1{grid-column:1 / span 9;container-type:inline-size;font-size:var(--t-mega);text-transform:uppercase;line-height:.9;letter-spacing:-.05em}
+.hero h1 .ln{display:block;font-size:min(var(--t-mega),17.4cqi,19svh);clip-path:inset(-.5em -.3em -.2em -.3em);white-space:nowrap}
+.hero h1 .ln>span{display:block}
+.hero h1 .lx{display:block;will-change:transform}
+/* ENTRADA · línea 1 sube desde la máscara, «EN» entra de lado, «GRANDE» se revela con un barrido */
+.hero h1 .ln:nth-child(1)>span{transform:translateY(118%);transition:transform 1100ms var(--ease-out) 80ms}
+.hero h1 .ln:nth-child(2)>span{transform:translateX(-106%);transition:transform 1000ms var(--ease-io) 320ms}
+.hero h1 .ln:nth-child(3)>span{clip-path:inset(-.3em 102% -.3em -.2em);transform:translateX(-3%);transition:clip-path 1200ms var(--ease-io) 520ms,transform 1400ms var(--ease-out) 520ms}
+.ready .hero h1 .ln>span{transform:none}
+.ready .hero h1 .ln:nth-child(3)>span{clip-path:inset(-.3em -.2em -.3em -.2em)}
+.hero-kicker,.hero-side{opacity:0;transform:translateY(16px);transition:opacity 800ms ease 900ms,transform 1000ms var(--ease-out) 900ms}
+.ready .hero-kicker,.ready .hero-side{opacity:1;transform:none}
+.hero-scrolled .hero-kicker,.hero-scrolled .hero-side{transition:none}
+.hero h1 .red{color:var(--rojo)}
+.hero-side{grid-column:10 / span 3;display:grid;gap:var(--s3);align-content:end}
+.hero-side p{font-size:var(--t-lead);line-height:1.3;max-width:28ch}
+.hero-btns{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.hero-iso{position:absolute;z-index:2;opacity:1;will-change:opacity;right:var(--gutr);top:calc(env(safe-area-inset-top,0px) + 110px);width:min(27vw,40vh,480px);aspect-ratio:750/515;pointer-events:none}
+.hero-iso svg{width:100%;height:100%;overflow:visible}
+.hero-iso path{fill:var(--blanco)}
+.hero-reel{position:absolute;inset:clamp(10px,1.2vw,18px);z-index:5;border-radius:var(--r);overflow:hidden;clip-path:inset(100% 30% 0 30% round 4px);will-change:clip-path;background:var(--negro)}
+.hero-reel img{width:100%;height:100%;object-fit:cover;transform:scale(1.2);will-change:transform}
+.hero-reel .cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:var(--s2);padding:12px clamp(14px,1.6vw,24px);background:var(--negro);color:var(--blanco);transform:translateY(101%);transition:transform 500ms var(--ease-out)}
+.hero-reel.full .cap{transform:none}
+
+/* MARQUESINA */
+.marquee{background:var(--verde);color:var(--blanco);overflow:hidden;position:relative;z-index:2;box-shadow:inset 0 1px 0 var(--negro),inset 0 -1px 0 var(--negro);animation:mqColor 16s linear infinite}
+@keyframes mqColor{0%,19%{background:var(--verde);color:var(--blanco)}25%,44%{background:var(--rojo);color:var(--blanco)}50%,69%{background:var(--negro);color:var(--blanco)}72%{color:var(--blanco)}75%,94%{background:var(--blanco);color:var(--negro)}97%{color:var(--negro)}100%{background:var(--verde);color:var(--blanco)}}
+@media (prefers-reduced-motion:reduce){.marquee{animation:none}}
+.marquee .track{display:flex;width:max-content;will-change:transform}
+.marquee span{display:flex;align-items:center;gap:clamp(18px,2vw,32px);padding:clamp(14px,1.3vw,20px) clamp(9px,1vw,16px);font-weight:700;font-size:clamp(22px,2.5vw,40px);text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap}
+.marquee span::after{content:"/";font-weight:400;opacity:1}
+
+/* NOSOTROS */
+.about{padding-block:var(--sec)}
+.about-statement{grid-column:1 / span 11;font-size:var(--t-h1);text-transform:uppercase;line-height:1.04}
+.about-statement .w{display:inline-block;vertical-align:top;clip-path:inset(-.45em -.2em -.25em -.2em)}
+.about-statement .w>span{display:inline-block;transform:translateY(135%);transition:transform 800ms var(--ease-out)}
+.about-statement.in .w>span{transform:none}
+.about-statement .red{color:var(--rojo)}
+.about-grid{margin-top:var(--head-gap);row-gap:var(--s6);align-items:start}
+.triad{grid-column:1 / span 6;aspect-ratio:16/9;max-width:100%}
+.triad svg{width:100%;height:100%;overflow:visible}
+.triad .ln{stroke:var(--negro);stroke-width:1.5;fill:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1500ms var(--ease-io)}
+.triad.in .ln{stroke-dashoffset:0}
+.triad .ln.acc{stroke:var(--verde);stroke-width:2.5}
+.triad text{font-family:var(--f);font-size:28px;fill:var(--negro)}
+.triad .center{fill:var(--verde);font-weight:700;font-size:18px}
+.about-text{grid-column:8 / span 5;display:grid;gap:var(--s3)}
+.about-text p{max-width:42ch}
+.about-text p:first-child{font-size:var(--t-lead);line-height:1.3}
+
+/* PORTAFOLIO */
+.work{padding-block:var(--sec);position:relative;z-index:2}
+.filters{display:flex;flex-wrap:wrap;gap:var(--s1);margin-bottom:var(--s6)}
+.chip{border:0;cursor:pointer;border-radius:999px;padding:11px 18px;font-size:var(--t-small);font-weight:600;background:transparent;color:var(--blanco);box-shadow:inset 0 0 0 1px var(--blanco);transition:background-color 200ms ease,color 200ms ease,transform 160ms var(--ease-out);min-height:44px}
+.chip:active{transform:scale(.96)}
+.chip sup{font-family:var(--f);font-size:11px;margin-left:5px}
+.chip[aria-pressed="true"]{background:var(--blanco);color:var(--negro)}
+@media (hover:hover) and (pointer:fine){.chip:not([aria-pressed="true"]):hover{background:var(--verde);box-shadow:inset 0 0 0 1px var(--verde)}}
+.feat{row-gap:var(--gap);margin-bottom:clamp(80px,10vw,160px);align-items:start}
+.tile{position:relative;display:block;width:100%;padding:0;border:0;background:var(--negro);cursor:pointer;overflow:hidden;border-radius:var(--r);color:var(--blanco);text-align:left}
+.tile .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 700ms ease,transform 1200ms var(--ease-out)}
+.tile .im.b{opacity:0;transform:scale(1.06)}
+.tile .info{position:absolute;left:0;right:0;bottom:0;background:var(--negro);padding:14px 16px;display:grid;gap:6px;transform:translateY(calc(100% - 52px));transition:transform 520ms var(--ease-out)}
+.tile .info .row{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);min-height:24px}
+.tile .info h3{font-size:clamp(20px,1.8vw,28px);text-transform:uppercase;white-space:nowrap}
+.tile .info p{font-size:var(--t-small);max-width:44ch;opacity:0;transition:opacity 300ms ease}
+.tile .info .label{color:var(--rojo)}
+.tile.on .im.a{opacity:0;transform:scale(1.04)}
+.tile.on .im.b{opacity:1;transform:none}
+.tile.on .info{transform:none}
+.tile.on .info p{opacity:1;transition-delay:120ms}
+.f1{grid-column:1 / span 7;aspect-ratio:4/3}
+.f2{grid-column:9 / span 4;aspect-ratio:4/5;margin-top:clamp(60px,9vw,160px)}
+.f3{grid-column:3 / span 6;aspect-ratio:16/10;margin-top:calc(var(--gap) * 2)}
+.reveal{clip-path:inset(14% 0 0 0);opacity:0;transition:clip-path 1100ms var(--ease-io),opacity 600ms ease}
+.reveal.in{clip-path:inset(0 0 0 0);opacity:1}
+.index-head{display:flex;justify-content:space-between;align-items:end;gap:var(--s2);padding-bottom:var(--s2);border-bottom:1px solid var(--blanco)}
+.plist{list-style:none;padding:0}
+.prow{border-bottom:1px solid var(--blanco)}
+.prow[hidden]{display:none!important}
+.prow-btn{width:100%;display:grid;grid-template-columns:64px minmax(0,1fr) auto 40px;align-items:center;gap:var(--gap);padding:clamp(16px,1.8vw,28px) 0;background:none;border:0;cursor:pointer;text-align:left;color:var(--blanco)}
+.prow-btn .n{font-family:var(--f);font-size:var(--t-label);align-self:start;padding-top:.6em}
+.prow-btn .t{font-size:clamp(30px,4.4vw,80px);font-weight:700;text-transform:uppercase;letter-spacing:-.04em;line-height:.96;text-wrap:balance;position:relative;display:block;padding-top:.12em}
+.prow-btn .t .fill{position:absolute;inset:0;padding-top:.12em;color:var(--verde);clip-path:inset(-.4em 100% -.4em 0);transition:clip-path 600ms var(--ease-io)}
+.prow-btn .c{font-family:var(--f);font-size:var(--t-label);letter-spacing:.08em;text-transform:uppercase;text-align:right;max-width:22ch}
+.prow-btn .pl{width:22px;height:22px;position:relative;justify-self:end}
+.prow-btn .pl::before,.prow-btn .pl::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:var(--blanco);transition:transform 320ms var(--ease-out)}
+.prow-btn .pl::after{transform:rotate(90deg)}
+.prow.open .pl::after{transform:rotate(0)}
+.prow.open .t .fill{clip-path:inset(-.4em 0 -.4em 0)}
+@media (hover:hover) and (pointer:fine){.prow-btn:hover .t .fill{clip-path:inset(-.4em 0 -.4em 0)}}
+.prow-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows 560ms var(--ease-io)}
+.prow.open .prow-body{grid-template-rows:1fr}
+.prow-in{overflow:hidden}
+.prow-cont{padding:0 0 clamp(20px,2.4vw,36px);row-gap:var(--s3);align-items:start}
+.prow-media{grid-column:2 / span 5;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r)}
+.prow-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 700ms ease}
+.prow-media img.on{z-index:1}
+.prow-media img.on{opacity:1}
+.prow-text{grid-column:8 / span 5;display:grid;gap:var(--s3);align-content:start}
+.prow-text p{font-size:var(--t-lead);line-height:1.3;max-width:34ch}
+.prow-tags{display:flex;flex-wrap:wrap;gap:6px 18px}
+.prow-text .btn{justify-self:start}
+.preview{position:fixed;left:0;top:0;z-index:140;width:clamp(240px,22vw,360px);aspect-ratio:4/5;pointer-events:none;border-radius:var(--r);overflow:hidden;opacity:0;scale:.86;transition:opacity 260ms ease,scale 420ms var(--ease-out);background:var(--negro)}
+.preview.on{opacity:1;scale:1}
+.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 420ms ease}
+.preview img.on{opacity:1}
+.preview .pv-tag{position:absolute;left:10px;top:10px;background:var(--negro);color:var(--blanco);padding:6px 9px;border-radius:999px;z-index:2}
+@media not ((hover:hover) and (pointer:fine)){.preview{display:none}}
+.empty{padding:var(--s5) 0}
+
+/* SERVICIOS */
+.services{padding-block:var(--sec)}
+.svc{border-bottom:1px solid var(--negro)}
+.svc:first-child{border-top:1px solid var(--negro)}
+.svc-btn{width:100%;background:none;border:0;padding:0;text-align:left;cursor:pointer;align-items:center;min-height:clamp(64px,5.4vw,88px);color:var(--negro)}
+.svc-btn .n{grid-column:1;font-family:var(--f);font-size:var(--t-label)}
+.svc-btn .t{grid-column:2 / span 8;font-size:clamp(23px,2.6vw,42px);font-weight:700;letter-spacing:-.035em;text-transform:uppercase;line-height:1;transition:transform 400ms var(--ease-out),color 200ms ease}
+.svc.open .svc-btn .t{color:var(--verde)}
+@media (hover:hover) and (pointer:fine){.svc-btn:hover .t{transform:translateX(12px)}}
+.svc-btn .new{grid-column:10 / span 2;justify-self:end}
+.svc-btn .new span{display:inline-block;background:var(--rojo);color:var(--negro);border-radius:999px;padding:5px 10px}
+.svc-btn .pl{grid-column:12;justify-self:end;width:20px;height:20px;position:relative}
+.svc-btn .pl::before,.svc-btn .pl::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:var(--negro);transition:transform 320ms var(--ease-out)}
+.svc-btn .pl::after{transform:rotate(90deg)}
+.svc.open .svc-btn .pl::after{transform:rotate(0)}
+.svc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows 560ms var(--ease-io)}
+.svc.open .svc-body{grid-template-rows:1fr}
+.svc-in{overflow:hidden}
+.svc-cont{padding-bottom:clamp(24px,2.6vw,40px);align-items:stretch;row-gap:var(--s3)}
+.svc-text{grid-column:2 / span 5;display:grid;gap:var(--s3);align-content:space-between}
+.svc-text p{font-size:var(--t-lead);line-height:1.3;max-width:34ch}
+.svc-tags{display:flex;flex-wrap:wrap;gap:6px 18px}
+.svc-vis{grid-column:8 / span 5;aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;background:var(--negro);position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.svc-vis img{width:100%;height:100%;object-fit:cover}
+.svc-vis img:only-child{grid-column:1 / -1}
+.svc-vis.graphic{display:grid;place-items:center;grid-template-columns:1fr}
+.svc-vis.graphic svg{width:46%;height:auto;fill:var(--blanco)}
+.svc-vis.graphic svg path:nth-child(even){fill:var(--verde)}
+.svc-vis.graphic .gl{position:absolute;left:16px;bottom:14px;color:var(--blanco)}
+
+/* PROCESO */
+.process{position:relative}
+.process-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;padding-block:clamp(90px,11vh,120px) clamp(28px,4vh,48px)}
+.process .sh{margin-bottom:var(--s4)}
+.process .sh h2{font-size:var(--t-h2)}
+.track{display:flex;gap:var(--gap);align-items:stretch;align-self:center;padding-left:var(--gut);will-change:transform}
+.step{flex:none;width:clamp(270px,25vw,390px);background:var(--blanco);color:var(--negro);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-height:clamp(300px,44vh,420px)}
+.step-h{background:var(--rojo);color:var(--negro);padding:12px 16px;display:flex;justify-content:space-between}
+.step-b{padding:clamp(20px,1.8vw,28px);display:flex;flex-direction:column;gap:var(--s2);flex:1}
+.step-b h3{font-size:var(--t-h3);text-transform:uppercase}
+.step-f{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:var(--s2);border-top:1px solid var(--negro)}
+.step.end{background:var(--verde);color:var(--blanco)}
+.step.end .step-h{background:var(--negro);color:var(--blanco)}
+.step.end .step-f{border-color:var(--blanco)}
+.phases{display:flex;gap:var(--gap);padding-inline:var(--gut) var(--gutr)}
+.phase{flex:1;border-top:3px solid var(--rojo);padding-top:10px;display:flex;justify-content:space-between}
+.phase svg{width:12px;height:12px;fill:var(--rojo)}
+
+/* TESTIMONIOS */
+.quotes{padding-block:var(--sec);overflow:hidden}
+.q-stage{row-gap:var(--s5);align-items:start}
+.q-mark{grid-column:1 / span 2;font-size:clamp(120px,14vw,260px);line-height:.7;color:var(--rojo);font-weight:700;user-select:none}
+.q-wrap{grid-column:3 / span 10;position:relative;display:grid}
+.q{grid-area:1 / 1;display:grid;gap:var(--s5);align-content:start;visibility:hidden}
+.q.on{visibility:visible}
+.q blockquote{font-size:clamp(26px,3.2vw,54px);line-height:1.08;letter-spacing:-.025em}
+.q .ln{display:block;clip-path:inset(-.45em -.2em -.2em -.2em)}
+.q .ln>span{display:block;transform:translateY(125%);transition:transform 750ms var(--ease-out)}
+.q.on .ln>span{transform:none}
+.q figcaption{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;padding-top:var(--s3);border-top:1px solid currentColor;opacity:0;transition:opacity 500ms ease 250ms}
+.q.on figcaption{opacity:1}
+.q figcaption b{font-size:var(--t-h3);text-transform:uppercase;letter-spacing:-.02em}
+.q figcaption .brand{background:var(--verde);color:var(--blanco);border-radius:999px;padding:6px 12px}
+.q-ctrl{grid-column:3 / span 10;display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.q-arrows{display:flex;gap:var(--s1)}
+.q-arr{width:56px;height:56px;border-radius:50%;border:0;background:var(--blanco);color:var(--negro);cursor:pointer;display:grid;place-items:center;transition:background-color 200ms ease,transform 160ms var(--ease-out)}
+.q-arr:active{transform:scale(.94)}
+.q-arr svg{width:18px;height:18px}
+@media (hover:hover) and (pointer:fine){.q-arr:hover{background:var(--verde);color:var(--blanco)}}
+.q-pos{font-family:var(--f);font-size:var(--t-small);font-variant-numeric:tabular-nums;min-width:64px}
+.q-bars{display:flex;gap:6px;flex:1;max-width:280px}
+.q-bars button{flex:1;padding:14px 0;background:none;border:0;cursor:pointer}
+.q-bars span{display:block;height:3px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px currentColor}
+.q-bars i{position:absolute;inset:0;background:var(--verde);transform:scaleX(0);transform-origin:left}
+
+/* EQUIPO: ambiente blanco y rojo */
+.team{padding-block:var(--sec);background:var(--blanco);color:var(--negro);color-scheme:light;position:relative;z-index:2;will-change:clip-path}
+.team .wrap{opacity:calc(.25 + var(--tk,1) * .75);transform:translateY(calc((1 - var(--tk,1)) * 40px))}
+.team.amb{background:var(--blanco);color:var(--negro);color-scheme:light}
+.team .sh .tag b{color:var(--rojo)}
+.crew{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:var(--s5);align-items:start}
+.crew-main{grid-column:1 / span 5;grid-row:1 / span 2}
+.crew-info{grid-column:7 / span 6;grid-row:1;display:grid;gap:var(--s3);align-content:start;min-height:clamp(300px,32vw,460px)}
+.crew-strip{grid-column:7 / span 6;grid-row:2;align-self:end;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap)}
+.ct{position:relative;display:block;width:100%;aspect-ratio:760/929;padding:0;border:0;border-radius:var(--r);overflow:hidden;background:var(--negro);cursor:pointer;text-align:left;color:var(--blanco)}
+.ct img{width:100%;height:100%;object-fit:cover;transition:transform 900ms var(--ease-out)}
+.ct-cap{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;white-space:nowrap;padding:6px 8px;background:var(--negro);color:var(--blanco);font-size:11px;line-height:1.35;transition:background-color 1000ms ease,color 1000ms ease}
+.ct-cap b{font-weight:500;color:var(--rojo);transition:color 1000ms ease}
+.amb .ct-cap{background:var(--rojo);color:var(--negro)}
+.amb .ct-cap b{color:var(--negro)}
+.crew-main .ct{cursor:default}
+.crew-main .ct-cap{opacity:0}
+.crew-strip .ct:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.crew-strip .ct:hover img{transform:scale(1.05)}}
+.crew-count{display:flex;align-items:center;gap:var(--s2)}
+.crew-count .now{color:var(--rojo)}
+.crew-prog{flex:1;max-width:220px;height:2px;box-shadow:inset 0 0 0 1px currentColor;overflow:hidden;position:relative}
+.crew-prog i{position:absolute;inset:0;background:var(--rojo);transform:scaleX(0);transform-origin:left}
+.crew-name{font-size:var(--t-h1);text-transform:uppercase;letter-spacing:-.035em;line-height:1.02;padding-top:.1em;transition:opacity 420ms ease}
+.crew-name span{display:block}
+.crew-role{color:var(--rojo);font-size:13px}
+.crew-text{font-size:var(--t-lead);line-height:1.35;max-width:36ch;transition:opacity 500ms ease 120ms}
+.crew-skills{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.crew-skills span{border-radius:999px;padding:8px 12px;box-shadow:inset 0 0 0 1px currentColor;transition:opacity 420ms ease,transform 520ms var(--ease-out),box-shadow 1000ms ease}
+.amb .crew-skills span{box-shadow:inset 0 0 0 1px var(--rojo)}
+.crew-info.out .crew-name{opacity:0;transition:opacity 240ms ease}
+.crew-info.out .crew-text{opacity:0;transition:opacity 200ms ease}
+.crew-info.out .crew-skills span{opacity:0;transition-duration:200ms;transition-delay:0ms!important}
+.crew-info.out .crew-role{opacity:0}
+.crew-role{transition:opacity 400ms ease 80ms}
+
+/* SELECCIÓN: pestañas de proyectos bajo el titular */
+.show{padding-block:clamp(72px,8vw,128px) var(--sec);position:relative;z-index:3;background:var(--negro)}
+.show-head{display:flex;justify-content:space-between;align-items:end;gap:var(--s2);flex-wrap:wrap;padding-bottom:var(--s2);border-bottom:1px solid var(--blanco)}
+.show-head h2{font-size:var(--t-h2);text-transform:uppercase;padding-top:.08em}
+.show-all{display:inline-flex;align-items:center;gap:8px;min-height:44px;transition:color 160ms ease}
+@media (hover:hover) and (pointer:fine){.show-all:hover{color:var(--verde)}}
+.show-tabs{display:flex;gap:clamp(18px,2.4vw,40px);overflow-x:auto;scrollbar-width:none;padding:var(--s3) 0 var(--s5);margin-bottom:var(--s1)}
+.show-tabs::-webkit-scrollbar{display:none}
+.stab{flex:none;display:grid;gap:10px;min-width:max-content;background:none;border:0;padding:6px 0;cursor:pointer;text-align:left;color:var(--blanco);opacity:0;transform:translateY(14px);transition:opacity 600ms ease,transform 700ms var(--ease-out)}
+.show.in .stab{opacity:1;transform:none}
+.stab .row{display:flex;gap:10px;align-items:baseline}
+.stab .n{font-family:var(--f);font-size:var(--t-label);transition:color 200ms ease}
+.stab .t{font-size:clamp(17px,1.5vw,22px);font-weight:400;letter-spacing:-.01em;line-height:1.3;transition:font-weight 0ms}
+.stab[aria-selected="true"] .t{font-weight:700}
+.stab[aria-selected="true"] .n{color:var(--rojo)}
+.stab .bar{display:block;height:1px;background:var(--blanco);position:relative}
+.stab .bar b{position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--blanco);transform:scaleX(0);transform-origin:left}
+@media (hover:hover) and (pointer:fine){.stab:not([aria-selected="true"]):hover .n{color:var(--verde)}}
+.show-stage{row-gap:var(--s4);align-items:start}
+.show-main{grid-column:1 / span 8;grid-row:1 / span 2;position:relative;aspect-ratio:3/2;border-radius:var(--r);overflow:hidden;background:var(--negro)}
+.show-side{grid-column:9 / span 4;position:relative;aspect-ratio:5/4;border-radius:var(--r);overflow:hidden;background:var(--negro)}
+.show-main img,.show-side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.show-text{grid-column:9 / span 4;display:grid;gap:var(--s2);align-content:start}
+.show-text .show-cat{color:var(--rojo)}
+.show-name{font-size:clamp(26px,3vw,48px);text-transform:uppercase;letter-spacing:-.035em;line-height:1;padding-top:.1em;clip-path:inset(-.5em -.3em -.15em -.3em)}
+.show-name span{display:block;transition:transform 760ms var(--ease-out)}
+.show-desc{max-width:36ch;transition:opacity 500ms ease 160ms}
+.show-text .btn{justify-self:start;margin-top:var(--s1)}
+.show-text .show-name,.show-text .show-desc,.show-text .show-cat{transition:opacity 420ms ease}
+.show-text.out .show-name,.show-text.out .show-desc,.show-text.out .show-cat{opacity:0;transition:opacity 240ms ease}
+.show-cat{transition:opacity 400ms ease 100ms}
+.show-idx{position:absolute;left:12px;top:12px;z-index:3;background:var(--negro);color:var(--blanco);padding:6px 9px;border-radius:999px}
+
+/* CONTACTO */
+.contact{padding-block:var(--sec);position:relative;overflow:hidden}
+.contact-big{font-size:clamp(64px,15vw,270px);text-transform:uppercase;line-height:.9;padding-top:.08em;letter-spacing:-.055em;position:relative;z-index:1}
+.contact-big .u{color:var(--rojo)}
+.contact-iso{position:absolute;right:var(--gutr);top:var(--sec);width:min(28vw,380px);aspect-ratio:750/515;pointer-events:none}
+.contact-iso svg{width:100%;height:100%;fill:var(--negro);overflow:visible}
+.contact-grid{margin-top:var(--head-gap);row-gap:var(--s6);align-items:start;position:relative;z-index:1}
+.contact-info{grid-column:1 / span 4;display:grid;gap:var(--s4)}
+.contact-info>p{font-size:var(--t-lead);line-height:1.3;max-width:28ch}
+.ci{display:grid;gap:6px;padding-top:var(--s2);border-top:1px solid var(--negro)}
+.ci a,.ci button{font-size:var(--t-lead);background:none;border:0;padding:0;text-align:left;cursor:pointer;justify-self:start;max-width:100%;overflow-wrap:anywhere;transition:color 160ms ease;min-height:32px}
+@media (hover:hover) and (pointer:fine){.ci a:hover,.ci button:hover{color:var(--verde)}}
+.wa{display:inline-flex!important;align-items:center;gap:10px}
+.wa svg{width:20px;height:20px;fill:var(--verde)}
+.form{grid-column:6 / span 7;display:grid;grid-template-columns:1fr 1fr;gap:var(--s4) var(--gap);background:var(--negro);color:var(--blanco);border-radius:var(--r);padding:clamp(24px,3vw,48px)}
+.form :focus-visible{outline-color:var(--rojo)}
+.field{display:grid;gap:10px}
+.field.full{grid-column:1 / -1}
+.field input,.field textarea{width:100%;background:transparent;border:0;border-bottom:1.5px solid var(--blanco);padding:10px 0;font-size:var(--t-lead);color:var(--blanco);border-radius:0;transition:border-color 200ms ease}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--verde);border-bottom-width:2px}
+.field textarea{min-height:110px;resize:vertical;line-height:1.35}
+.field [aria-invalid="true"]{border-color:var(--rojo)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:10px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--blanco);font-size:var(--t-small);font-weight:600;transition:background-color 180ms ease,color 180ms ease}
+.chips input:checked+span{background:var(--verde);box-shadow:inset 0 0 0 1px var(--verde)}
+.chips input:focus-visible+span{outline:2px solid var(--rojo);outline-offset:2px}
+.form-foot{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;justify-content:space-between}
+.form-msg{font-size:var(--t-small);max-width:40ch}
+.form-msg.err{color:var(--rojo)}
+.sent{grid-column:1 / -1;display:grid;gap:var(--s3)}
+.sent pre{white-space:pre-wrap;font-family:var(--f);font-size:13px;line-height:1.5;margin:0;padding:16px;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--blanco)}
+.sent .btns{display:flex;flex-wrap:wrap;gap:var(--s1)}
+
+/* FOOTER */
+.footer{padding-block:clamp(56px,6vw,96px) calc(env(safe-area-inset-bottom,0px) + 24px)}
+.f-top{row-gap:var(--s6);align-items:start}
+.f-brand{grid-column:1 / span 5;display:grid;gap:var(--s3);align-content:start}
+.f-brand svg{width:clamp(120px,12vw,190px);height:auto;fill:var(--blanco)}
+.f-brand p{max-width:28ch;font-size:var(--t-lead);line-height:1.3}
+.f-cols{grid-column:7 / span 6;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.f-col{display:grid;gap:8px;align-content:start}
+.f-col .label{color:var(--rojo);margin-bottom:6px}
+.f-col a,.f-col button{background:none;border:0;padding:0;text-align:left;cursor:pointer;justify-self:start;max-width:100%;overflow-wrap:anywhere;min-height:28px;transition:color 160ms ease}
+@media (hover:hover) and (pointer:fine){.f-col a:hover,.f-col button:hover{color:var(--verde)}}
+.f-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s2);margin-top:var(--s10);padding-top:var(--s2);border-top:1px solid var(--blanco)}
+
+.badge{position:fixed;z-index:110;right:var(--gutr);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:56px;height:56px;border:0;padding:13px 10px;border-radius:50%;background:var(--negro);box-shadow:inset 0 0 0 1px var(--blanco);cursor:pointer;opacity:0;transform:translateY(10px) scale(.9);pointer-events:none;transition:opacity 260ms ease,transform 300ms var(--ease-out),background-color 200ms ease}
+.badge.on{opacity:1;transform:none;pointer-events:auto}
+.badge.on:active{transform:scale(.92)}
+.badge svg{width:100%;height:100%;fill:var(--blanco);overflow:visible}
+@media (hover:hover) and (pointer:fine){.badge:hover{background:var(--verde)}}
+
+/* FICHA DE PROYECTO */
+.case{position:fixed;inset:0;z-index:160;background:var(--negro);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform 640ms var(--ease-drawer);visibility:hidden}
+.case.open{transform:none;visibility:visible}
+.case.closing{transition-duration:420ms}
+.case-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:calc(env(safe-area-inset-top,0px) + 14px) var(--gutr) 14px var(--gut);background:var(--negro);border-bottom:1px solid var(--blanco)}
+.case-bar svg.iso{width:40px;height:auto;fill:var(--blanco)}
+.case-close{width:48px;height:48px;border-radius:50%;border:0;background:var(--blanco);color:var(--negro);cursor:pointer;display:grid;place-items:center;transition:transform 160ms var(--ease-out),background-color 200ms ease}
+.case-close:active{transform:scale(.92)}
+.case-close svg{width:16px;height:16px}
+@media (hover:hover) and (pointer:fine){.case-close:hover{background:var(--rojo)}}
+.case-hero{padding-block:clamp(40px,5vw,80px) var(--s4)}
+.case-hero .label{color:var(--rojo);display:block;margin-bottom:var(--s3)}
+.case-hero h2{font-size:clamp(40px,6vw,104px);text-transform:uppercase;line-height:.96;letter-spacing:-.04em;padding-top:.1em}
+.case-cover{margin-top:var(--s5);border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;background:var(--negro)}
+.case-cover img{width:100%;height:100%;object-fit:cover}
+.case-info{padding-block:var(--s10);row-gap:var(--s5);align-items:start}
+.case-desc{grid-column:1 / span 6;font-size:var(--t-lead);line-height:1.35;max-width:40ch}
+.case-facts{grid-column:8 / span 5;display:grid;gap:var(--s2)}
+.fact{display:grid;grid-template-columns:130px 1fr;gap:var(--s2);padding-top:12px;border-top:1px solid var(--blanco)}
+.fact .label{color:var(--rojo);padding-top:4px}
+.case-quote{grid-column:1 / -1;background:var(--blanco);color:var(--negro);border-radius:var(--r);padding:clamp(24px,3vw,48px);display:grid;gap:var(--s3)}
+.case-quote blockquote{font-size:clamp(20px,2vw,32px);line-height:1.18;max-width:42ch}
+.case-quote blockquote::before{content:"“";color:var(--rojo);font-weight:700}
+.case-gallery{columns:2;column-gap:var(--gap);padding-bottom:var(--s10)}
+.case-gallery figure{break-inside:avoid;margin-bottom:var(--gap);border-radius:var(--r);overflow:hidden}
+.case-gallery img{width:100%;height:auto}
+.case-next{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding-block:var(--s6) calc(env(safe-area-inset-bottom,0px) + 48px);border-top:1px solid var(--blanco)}
+.case-next .label{color:var(--rojo)}
+.case-next button{all:unset;cursor:pointer;font-size:var(--t-h1);font-weight:700;text-transform:uppercase;letter-spacing:-.035em;line-height:1;text-align:right;transition:color 200ms ease}
+.case-next button:focus-visible{outline:2px solid var(--rojo);outline-offset:6px}
+@media (hover:hover) and (pointer:fine){.case-next button:hover{color:var(--verde)}}
+
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);z-index:200;background:var(--blanco);color:var(--negro);padding:12px 18px;border-radius:999px;font-weight:600;font-size:var(--t-small);transform:translate(-50%,0);transition:transform 400ms ease,opacity 300ms ease;box-shadow:inset 0 0 0 1px var(--negro)}
+.toast[data-hide="true"]{transform:translate(-50%,160%);opacity:0}
+
+/* RESPONSIVO */
+@media (max-width:1080px){
+  .show-main{grid-column:1 / span 7}.show-side,.show-text{grid-column:8 / span 5}
+  .crew-main{grid-column:1 / span 5}.crew-info,.crew-strip{grid-column:6 / span 7}
+  .hero h1{grid-column:1 / -1}
+  .hero-side{grid-column:1 / span 8}
+  .hero-iso{width:min(40vw,34vh)}
+}
+@media (max-width:820px){
+  .g12{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sh h2,.sh p,.about-statement,.triad,.about-text,.hero-kicker,.hero-side,.contact-info,.form,.case-desc,.case-facts,.f-brand,.f-cols,.prow-media,.prow-text,.svc-text,.svc-vis,.q-mark,.q-wrap,.q-ctrl{grid-column:1 / -1}
+  .hero-iso{top:calc(env(safe-area-inset-top,0px) + 100px);right:50%;transform:translateX(50%);width:min(72vw,36vh)}
+  .f1,.f2,.f3{grid-column:1 / -1;margin-top:0}
+  .f2{aspect-ratio:4/4.6}
+  .prow-btn{grid-template-columns:36px minmax(0,1fr) 28px;row-gap:8px}
+  .prow-btn .c{grid-column:2;grid-row:2;text-align:left}
+  .prow-btn .pl{grid-row:1 / span 2;grid-column:3}
+  .prow-btn .t{font-size:clamp(26px,8.2vw,44px)}
+  .svc-btn .n{grid-column:1}.svc-btn .t{grid-column:1 / span 3;grid-row:2;padding-bottom:6px}.svc-btn .new{grid-column:2 / span 2;justify-self:start}.svc-btn .pl{grid-column:4;grid-row:1 / span 2}
+  .svc-btn{padding-block:16px;row-gap:8px}
+  .q-mark{font-size:120px;height:70px}
+  .crew{grid-template-columns:minmax(0,1fr);row-gap:var(--s4)}
+  .crew-main,.crew-info,.crew-strip{grid-column:1;grid-row:auto}
+  .crew-main{max-width:440px;width:100%}
+  .crew-info{min-height:0}
+  .crew-strip{gap:8px}
+  .ct-cap{font-size:10px;padding:4px 6px}
+  .ct-cap .nm{display:none}
+  .show-main,.show-text{grid-column:1 / -1;grid-row:auto}
+  .show-side{display:none}
+  .show-text{margin-top:0}
+  .crew-name{font-size:clamp(34px,10vw,56px)}
+  .contact-iso{position:relative;top:auto;right:auto;width:30vw;margin-bottom:var(--s4)}
+  .form{grid-template-columns:1fr}
+  .f-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fact{grid-template-columns:100px 1fr}
+  .case-gallery{columns:1}
+  .case-hero h2{font-size:clamp(34px,10vw,64px)}
+  .case-next button{font-size:clamp(30px,9vw,60px)}
+}
+@media (max-width:820px),(prefers-reduced-motion:reduce){
+  .process-pin{position:relative;height:auto;display:block;padding-block:var(--sec)}
+  .process{height:auto!important}
+  .track{flex-direction:column;padding-inline:var(--gut) var(--gutr);transform:none!important}
+  .step{width:100%;min-height:0}
+  .phases{margin-top:var(--gap);flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:120ms!important}
+  html{scroll-behavior:auto}
+  .reveal{clip-path:none;opacity:1}
+  .hero h1 .ln>span,.about-statement .w>span,.q .ln>span{transform:none!important;clip-path:none!important}
+  .hero-kicker,.hero-side{opacity:1;transform:none}
+}
+
+/* =====================================================================
+   v2.3 · Tecnología, legal y consentimiento
+   ===================================================================== */
+@font-face{font-family:"Sora";font-weight:400;font-display:swap;src:url("assets/fonts/sora-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Sora";font-weight:500;font-display:swap;src:url("assets/fonts/sora-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Sora";font-weight:600;font-display:swap;src:url("assets/fonts/sora-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Sora";font-weight:700;font-display:swap;src:url("assets/fonts/sora-latin-700-normal.woff2") format("woff2")}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+
+/* Botones: entrada discreta al aparecer (el COTIZA conserva su posición fija) */
+.btn.cta-top{position:fixed}
+.btn[disabled]{cursor:progress;opacity:.75}
+
+/* Tipografía animada */
+.tx-p{opacity:0;transition:opacity 800ms ease}
+.tx-p.in{opacity:1}
+.cb-l{display:block}
+.show-name .wd{display:inline-block;white-space:nowrap}
+.show-name span#showName{display:block}
+
+/* Volver arriba */
+.badge{position:fixed;z-index:110;right:var(--gutr);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);width:60px;height:60px;border:0;padding:0;border-radius:16px;background:radial-gradient(60% 60% at 50% 100%,rgba(0,128,0,.35),rgba(0,128,0,0) 70%),var(--negro);color:var(--blanco);cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(16px) scale(.92);pointer-events:none;transition:opacity 320ms ease,transform 420ms var(--ease-out),box-shadow 300ms ease;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.badge.on{opacity:1;transform:none;pointer-events:auto}
+.badge.on:active{transform:scale(.94)}
+.badge .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.badge .ring rect{fill:none;stroke-width:2}
+.badge .ring .trk{stroke:rgba(255,255,255,.14)}
+.badge .ring .prg{stroke:var(--verde);stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(0,128,0,.9))}
+.badge .cn{position:absolute;width:9px;height:9px;border:1.5px solid var(--blanco);transition:transform 300ms var(--ease-out),border-color 300ms ease}
+.badge .cn.a{left:-5px;top:-5px;border-right:0;border-bottom:0}.badge .cn.b{right:-5px;top:-5px;border-left:0;border-bottom:0}
+.badge .cn.c{left:-5px;bottom:-5px;border-right:0;border-top:0}.badge .cn.d{right:-5px;bottom:-5px;border-left:0;border-top:0}
+.badge .ar{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform 300ms var(--ease-out)}
+.badge .bt{position:absolute;bottom:6px;font-family:var(--f);font-size:8px;letter-spacing:.14em;line-height:1}
+.badge .sc{position:absolute;left:8px;right:8px;top:8px;height:1px;background:var(--verde);opacity:0}
+@media (hover:hover) and (pointer:fine){
+  .badge:hover{box-shadow:inset 0 0 0 1px var(--verde),0 0 28px -4px rgba(0,128,0,.95)}
+  .badge:hover .cn{border-color:var(--verde)}
+  .badge:hover .cn.a{transform:translate(-3px,-3px)}.badge:hover .cn.b{transform:translate(3px,-3px)}.badge:hover .cn.c{transform:translate(-3px,3px)}.badge:hover .cn.d{transform:translate(3px,3px)}
+  .badge:hover .ar{transform:translateY(-3px)}
+  .badge:hover .sc{animation:bttScan 900ms var(--ease-io) infinite}
+}
+@keyframes bttScan{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(42px);opacity:0}}
+@media (max-width:820px){.badge{width:50px;height:50px;border-radius:14px}.badge .bt{display:none}}
+
+/* Contacto: tarjeta animada */
+.contact .cin{opacity:0;transform:translateY(18px);transition:opacity 800ms ease var(--d,0ms),transform 900ms var(--ease-out) var(--d,0ms)}
+.contact.c-in .cin{opacity:1;transform:none}
+.form{position:relative;grid-template-columns:1fr}
+.steps{display:flex;gap:var(--s2);flex-wrap:wrap;padding-bottom:var(--s2);border-bottom:1px solid rgba(255,255,255,.35)}
+.steps .st{font-family:var(--f);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:flex;gap:8px;align-items:center;transition:color 300ms ease}
+.steps .st b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--blanco);font-weight:500;transition:background-color 300ms ease,box-shadow 300ms ease}
+.steps .st.on b{background:var(--verde);box-shadow:inset 0 0 0 1px var(--verde)}
+.steps .st.done b{background:var(--blanco);color:var(--negro)}
+.fs{border:0;margin:0;padding:0;min-width:0;display:none;grid-template-columns:1fr 1fr;gap:var(--s4) var(--gap)}
+.fs.on{display:grid;animation:fsIn 520ms var(--ease-out)}
+@keyframes fsIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.field{position:relative}
+.field .ul{height:2px;background:var(--verde);transform:scaleX(0);transform-origin:left;transition:transform 420ms var(--ease-out);margin-top:-12px}
+.field:focus-within .ul{transform:scaleX(1)}
+.field.err .ul{background:var(--rojo);transform:scaleX(1)}
+.field .opt{font-family:var(--f);font-size:11px;letter-spacing:.06em;margin-left:6px}
+.field.ok>.label::after{content:"✓";margin-left:8px;color:var(--verde)}
+.field select{width:100%;background:var(--negro);border:0;border-bottom:1.5px solid var(--blanco);padding:10px 0;font-size:var(--t-lead);color:var(--blanco);border-radius:0;font:inherit;font-size:var(--t-body)}
+.field select:focus{outline:none;border-color:var(--verde)}
+.fe{color:var(--rojo);font-size:13px;min-height:0;margin:0}
+.fe:empty{display:none}
+.on-light .fe,.legal .fe{color:var(--rojo)}
+.fs-nav{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;justify-content:space-between}
+.fs-nav .r{display:flex;gap:var(--s1);flex-wrap:wrap}
+.sum{grid-column:1 / -1;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:var(--t-small);padding:var(--s2);border-radius:var(--r);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.sum dt{font-family:var(--f);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
+.sum dd{margin:0;overflow-wrap:anywhere}
+.chk{grid-column:1 / -1;display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;cursor:pointer;font-size:var(--t-small);line-height:1.45}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.chk .box{width:22px;height:22px;border-radius:5px;box-shadow:inset 0 0 0 1.5px var(--blanco);display:grid;place-items:center;transition:background-color 200ms ease,box-shadow 200ms ease;margin-top:1px}
+.chk .box::after{content:"";width:10px;height:6px;border-left:2px solid var(--blanco);border-bottom:2px solid var(--blanco);transform:rotate(-45deg) scale(0);transition:transform 220ms var(--ease-out);margin-top:-3px}
+.chk input:checked+.box{background:var(--verde);box-shadow:inset 0 0 0 1.5px var(--verde)}
+.chk input:checked+.box::after{transform:rotate(-45deg) scale(1)}
+.chk input:focus-visible+.box{outline:2px solid var(--rojo);outline-offset:2px}
+.chk a{text-decoration:underline;text-underline-offset:3px}
+.chk.err input:not(:checked)+.box{box-shadow:inset 0 0 0 1.5px var(--rojo)}
+.chk-note{grid-column:1 / -1;margin:-8px 0 0 36px;font-size:12px;line-height:1.5}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.f-status{grid-column:1 / -1;font-size:var(--t-small)}
+.f-status:empty{display:none}
+.f-status.err{color:var(--rojo)}
+.f-done{grid-column:1 / -1;display:grid;gap:var(--s3);justify-items:start}
+.f-done .ok{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--verde);box-shadow:0 0 40px -6px rgba(0,128,0,1)}
+.f-done .ok svg{width:30px;height:30px;stroke:var(--blanco);stroke-width:3;fill:none;stroke-dasharray:40;stroke-dashoffset:40;animation:okDraw 700ms 200ms var(--ease-out) forwards}
+@keyframes okDraw{to{stroke-dashoffset:0}}
+.f-done h3{font-size:var(--t-h3);text-transform:uppercase;line-height:1.05;padding-top:.08em}
+.f-done code{font-family:var(--f);font-size:12px}
+.f-prev{grid-column:1 / -1;display:grid;gap:var(--s2);padding:var(--s3);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--rojo)}
+.f-prev .btns{display:flex;flex-wrap:wrap;gap:var(--s1)}
+
+/* Footer legal */
+.f-cols{grid-template-columns:repeat(4,minmax(0,1fr))}
+.f-col .lg-btn{font-size:inherit}
+.f-col.legal-col{grid-column:auto}
+
+/* Banner y centro de preferencias de cookies */
+.ck{position:fixed;z-index:188;left:var(--gut);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);width:min(440px,calc(100vw - 40px));background:var(--negro);color:var(--blanco);border-radius:var(--r);box-shadow:0 0 0 1px var(--blanco);padding:20px;display:grid;gap:14px;font-size:var(--t-small);transform:translateY(20px);opacity:0;transition:opacity 400ms ease,transform 500ms var(--ease-out)}
+.ck.on{opacity:1;transform:none}
+.ck .label{color:var(--verde)}
+.ck-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ck-b .btn{padding:12px 16px;font-size:12px}
+.ck-link{background:none;border:0;padding:6px 2px;color:var(--blanco);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px}
+.ckm{position:fixed;inset:0;z-index:196;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:20px;opacity:0;transition:opacity 300ms ease}
+.ckm.on{opacity:1}
+.ckm-in{width:min(620px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--blanco);color:var(--negro);border-radius:var(--r);padding:clamp(20px,3vw,36px);display:grid;gap:18px;transform:translateY(16px);transition:transform 400ms var(--ease-out);color-scheme:light}
+.ckm.on .ckm-in{transform:none}
+.ckm-in h2{font-size:var(--t-h3);text-transform:uppercase;line-height:1.05;padding-top:.08em}
+.ck-row{display:grid;grid-template-columns:1fr auto;gap:6px 18px;padding:14px 0;border-top:1px solid var(--negro)}
+.ck-row b{font-size:var(--t-body)}
+.ck-row p{grid-column:1;font-size:13px;margin:0}
+.sw{position:relative;width:46px;height:26px;grid-row:1 / span 2;grid-column:2;align-self:center}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sw span{position:absolute;inset:0;border-radius:999px;background:var(--blanco);box-shadow:inset 0 0 0 1.5px var(--negro);transition:background-color 200ms ease;pointer-events:none}
+.sw span::after{content:"";position:absolute;left:4px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--negro);transition:transform 220ms var(--ease-out),background-color 200ms ease}
+.sw input:checked+span{background:var(--verde);box-shadow:inset 0 0 0 1.5px var(--verde)}
+.sw input:checked+span::after{transform:translateX(20px);background:var(--blanco)}
+.sw input:disabled{cursor:not-allowed}
+.sw input:focus-visible+span{outline:2px solid var(--rojo);outline-offset:2px}
+.ckm-b{display:flex;flex-wrap:wrap;gap:8px}
+.ckm-x{justify-self:end;background:none;border:0;font-size:24px;line-height:1;cursor:pointer;width:40px;height:40px}
+
+/* Páginas legales */
+.legal{position:fixed;inset:0;z-index:185;background:var(--blanco);color:var(--negro);overflow-y:auto;overscroll-behavior:contain;color-scheme:light;transform:translateY(100%);visibility:hidden;transition:transform 600ms var(--ease-drawer)}
+.legal.open{transform:none;visibility:visible}
+.lg-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:var(--s2);padding:calc(env(safe-area-inset-top,0px) + 12px) var(--gutr) 12px var(--gut);background:var(--negro);color:var(--blanco);overflow-x:auto;scrollbar-width:none}
+.lg-bar::-webkit-scrollbar{display:none}
+.lg-bar .logo{height:18px;width:auto;fill:var(--blanco);flex:none}
+.lg-tabs{display:flex;gap:6px;margin-left:auto;flex:none}
+.lg-tabs a{font-family:var(--f);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;border-radius:999px;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);transition:background-color 200ms ease,color 200ms ease}
+.lg-tabs a[aria-current="page"]{background:var(--verde);box-shadow:inset 0 0 0 1px var(--verde)}
+.lg-close{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--blanco);color:var(--negro);cursor:pointer;display:grid;place-items:center}
+.lg-close svg{width:16px;height:16px}
+.lg-wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(32px,5vw,96px);padding-block:clamp(40px,6vw,96px) 96px}
+.lg-toc{position:sticky;top:96px;align-self:start;display:grid;gap:6px;font-size:13px}
+.lg-toc .label{color:var(--verde);margin-bottom:6px}
+.lg-toc button{all:unset;cursor:pointer;padding:6px 0 6px 12px;border-left:2px solid rgba(0,0,0,.15);line-height:1.35;transition:border-color 200ms ease,color 200ms ease}
+.lg-toc button[aria-current="true"]{border-color:var(--verde);font-weight:700}
+.lg-toc button:focus-visible{outline:2px solid var(--verde)}
+.lg-doc{max-width:74ch;counter-reset:lg}
+.lg-head{display:grid;gap:14px;padding-bottom:var(--s5);margin-bottom:var(--s5);border-bottom:1px solid var(--negro)}
+.lg-kick{color:var(--verde)}
+.lg-title{font-size:var(--t-h1);text-transform:uppercase;line-height:1;letter-spacing:-.035em;padding-top:.1em}
+.lg-meta{color:var(--negro)}
+.lg-note{border-left:3px solid var(--verde);padding:10px 0 10px 16px;font-size:14px;line-height:1.55}
+.lg-doc section{padding-block:var(--s3);scroll-margin-top:90px}
+.lg-doc h2{counter-increment:lg;font-size:var(--t-h3);text-transform:uppercase;letter-spacing:-.02em;line-height:1.1;padding-top:.1em;margin-bottom:var(--s2);display:flex;gap:14px;align-items:baseline}
+.lg-doc h2::before{content:counter(lg,decimal-leading-zero);font-family:var(--f);font-size:12px;letter-spacing:.06em;color:var(--verde);font-weight:500;flex:none}
+.lg-doc h3{font-size:var(--t-body);font-weight:700;letter-spacing:0;text-transform:none;line-height:1.3;margin:var(--s3) 0 8px}
+.lg-doc p,.lg-doc li{font-size:16px;line-height:1.65}
+.lg-doc p+p{margin-top:10px}
+.lg-doc ul,.lg-doc ol{padding-left:1.3em;margin:8px 0;display:grid;gap:6px}
+.lg-doc a{color:var(--negro);text-decoration:underline;text-decoration-color:var(--verde);text-decoration-thickness:2px;text-underline-offset:3px}
+.lg-data{list-style:none;padding:0!important}
+.lg-data li{display:grid;grid-template-columns:160px 1fr;gap:12px;padding:8px 0;border-top:1px solid rgba(0,0,0,.15)}
+.lg-data li span{font-family:var(--f);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-top:3px}
+mark.pend,.pend-s{background:var(--rojo);color:var(--negro);font-family:var(--f);font-size:.8em;letter-spacing:.03em;padding:2px 6px;border-radius:3px;line-height:1.7;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lg-table{overflow-x:auto;margin:12px 0;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--negro)}
+.lg-table table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+.lg-table th,.lg-table td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid rgba(0,0,0,.15);line-height:1.5}
+.lg-table th{font-family:var(--f);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--negro);color:var(--blanco)}
+.lg-table code{font-family:var(--f);font-size:12px}
+.lg-linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--negro);text-decoration:underline;text-decoration-color:var(--verde);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
+@media (max-width:820px){
+  .lg-wrap{grid-template-columns:minmax(0,1fr)}
+  .lg-toc{position:static;border-bottom:1px solid var(--negro);padding-bottom:var(--s3)}
+  .lg-data li{grid-template-columns:1fr;gap:2px}
+  .ck{left:12px;right:12px;width:auto}
+  .f-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fs{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .tx-p,.contact .cin{transform:none!important;opacity:1!important}
+}
+
+
+/* =====================================================================
+   v2.7 · SISTEMA DE MOVIMIENTO MEXCY (inspirado en la profundidad y la tipografía cinética de la referencia)
+   Tiempos: rápido 240ms · base 700ms · lento 1100ms · paso 45–70ms. Curvas: --ease-out (entradas), --ease-io (recorridos).
+   Tipos: rv-w (palabras con máscara) · rv-u (subida + fundido) · rv-m (imagen con revelado) · gw (palabra gigante ligada al scroll)
+   ===================================================================== */
+:root{--m-fast:240ms;--m-base:700ms;--m-slow:1100ms}
+.rv-w .w{display:inline-block;vertical-align:top;clip-path:inset(-.45em -.25em -.3em -.25em)}
+.rv-w .w>span{display:inline-block;transform:translateY(118%);transition:transform var(--m-slow) var(--ease-out);transition-delay:calc(var(--i,0) * 55ms)}
+.rv-w.in .w>span{transform:none}
+.rv-u{opacity:0;transform:translateY(26px);transition:opacity 900ms ease,transform var(--m-slow) var(--ease-out);transition-delay:calc(var(--i,0) * 70ms)}
+.rv-u.in{opacity:1;transform:none}
+.rv-m{clip-path:inset(14% 0 0 0 round 4px);opacity:.001;transition:clip-path 1200ms var(--ease-io),opacity 600ms ease;transition-delay:calc(var(--i,0) * 90ms)}
+.rv-m img{transform:scale(1.14);transition:transform 1600ms var(--ease-out)}
+.rv-m.in{clip-path:inset(0 0 0 0 round 4px);opacity:1}
+.rv-m.in img{transform:none}
+/* Palabra gigante: cada letra sube y se asienta según el desplazamiento (sin máscara, la Ñ nunca se corta) */
+.gw{display:block;container-type:inline-size;padding-top:.06em}
+.gw-in{display:flex;align-items:flex-end;justify-content:flex-start;font-weight:700;text-transform:uppercase;letter-spacing:-.05em;line-height:.9;font-size:min(8.6cqi,190px);white-space:nowrap;padding-top:.22em}
+.gl{display:inline-block;transform-origin:50% 100%;will-change:transform,opacity}
+.gw-wrap{margin:calc(var(--head-gap) * -.4) 0 var(--head-gap)}
+/* Menú: entradas escalonadas */
+.nav ul li{opacity:0;transform:translateY(10px);transition:opacity 260ms ease,transform 400ms var(--ease-out)}
+.nav[data-open="true"] ul li{opacity:1;transform:none;transition-delay:calc(var(--i,0) * 45ms + 140ms)}
+/* Selección: nombre con máscara sincronizado con categoría y descripción */
+.show-name span{transition:transform 760ms var(--ease-out),opacity 420ms ease}
+.show-text.out .show-name span{transform:translateY(-106%);opacity:0;transition:transform 300ms var(--ease-io),opacity 200ms ease}
+.show-text.pre .show-name span,.show-text.pre .show-desc,.show-text.pre .show-cat{transition:none!important}
+.show-text.pre .show-name span{transform:translateY(106%);opacity:0}
+.show-text.out .show-name{opacity:1}
+
+/* PORTAFOLIO · Recorrido editorial: texto fijo a la izquierda, proyectos que pasan a la derecha */
+.story{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-bottom:clamp(96px,12vw,180px);align-items:start}
+.story-side{grid-column:1 / span 4;align-self:stretch}
+.story-sticky{position:sticky;top:clamp(110px,22vh,200px);display:grid;gap:var(--s3);padding-bottom:var(--s5)}
+.story-n{display:flex;align-items:center;gap:var(--s2)}
+.story-n b{color:var(--rojo);font-weight:600}
+.story-prog{flex:1;max-width:200px;height:2px;box-shadow:inset 0 0 0 1px currentColor;position:relative;overflow:hidden}
+.story-prog i{position:absolute;inset:0;background:var(--rojo);transform-origin:left;transform:scaleX(0);transition:transform 700ms var(--ease-out)}
+.st-cat{color:var(--rojo)}
+.st-name{font-size:clamp(32px,3.6vw,60px);text-transform:uppercase;letter-spacing:-.04em;line-height:1;padding-top:.12em;clip-path:inset(-.5em -.3em -.22em -.3em)}
+.st-name span{display:block;transition:transform 760ms var(--ease-out),opacity 420ms ease}
+.st-desc{font-size:var(--t-lead);line-height:1.3;max-width:32ch}
+.st-tags{display:flex;flex-wrap:wrap;gap:6px 16px}
+.story-txt{display:grid;gap:var(--s3);justify-items:start}
+.story-txt .st-cat,.story-txt .st-desc,.story-txt .st-tags{transition:opacity 520ms ease 140ms,transform 640ms var(--ease-out) 140ms}
+.story-txt.out .st-name span{transform:translateY(-106%);opacity:0;transition:transform 300ms var(--ease-io),opacity 200ms ease}
+.story-txt.out .st-cat,.story-txt.out .st-desc,.story-txt.out .st-tags{opacity:0;transform:translateY(8px);transition:opacity 200ms ease,transform 200ms ease}
+.story-txt.pre .st-name span{transform:translateY(106%);opacity:0;transition:none}
+.story-txt.pre .st-cat,.story-txt.pre .st-desc,.story-txt.pre .st-tags{transition:none}
+.story-cards{grid-column:6 / span 7;display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:clamp(96px,16vh,180px);padding:4vh 0 6vh}
+.sc{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:var(--gap);padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;transition:opacity 700ms ease}
+.story.live .sc:not(.on){opacity:.34}
+.sc-main{position:relative;overflow:hidden;border-radius:var(--r);width:var(--mw,100%);aspect-ratio:var(--ar);background:var(--negro)}
+.sc:nth-child(even) .sc-main{justify-self:end}
+.sc-main img{width:100%;height:100%;object-fit:cover}
+.sc .sc-main img{transform:translateX(var(--px,0%)) scale(var(--ps,1.18));transition:transform 900ms var(--ease-out)}
+.sc .sc-main.in img{--ps:1.08}
+.work{overflow-x:clip}
+.sc-sub{display:flex;gap:var(--gap);width:64%;will-change:transform}
+.sc:nth-child(odd) .sc-sub{justify-self:end}
+.sc-sub>span{flex:var(--f) 1 0;aspect-ratio:var(--f);overflow:hidden;border-radius:var(--r);background:var(--negro)}
+.sc-sub img{width:100%;height:100%;object-fit:cover}
+.sc-tag{position:absolute;left:12px;bottom:12px;z-index:2;display:flex;gap:10px;align-items:center;background:var(--negro);color:var(--blanco);padding:9px 14px;border-radius:999px;opacity:0;transform:translateY(10px);transition:opacity var(--m-fast) ease,transform 420ms var(--ease-out)}
+.sc-tag svg{width:12px;height:12px}
+.sc-cap{display:none}
+.sc:focus-visible{outline:none}
+.sc:focus-visible .sc-main{outline:2px solid var(--rojo);outline-offset:4px}
+@media (hover:hover) and (pointer:fine){
+  .sc:hover .sc-main.in img{--ps:1.12}
+  .sc:hover .sc-tag,.sc:focus-visible .sc-tag{opacity:1;transform:none}
+}
+/* Transición al abrir un proyecto: la imagen viaja hasta la portada de la ficha */
+.flip-img{position:fixed;z-index:175;object-fit:cover;border-radius:4px;pointer-events:none;will-change:transform,width,height}
+.case.flip{transform:none;opacity:0;transition:opacity 420ms ease 420ms,visibility 0s}
+.case.flip.open{opacity:1}
+@media (max-width:820px){
+  .story-side{display:none}
+  .story-cards{grid-column:1 / -1;gap:72px;padding:0}
+  .story.live .sc:not(.on){opacity:1}
+  .sc-main{width:100%!important}
+  .sc-sub{width:100%}
+  .sc-tag{opacity:1;transform:none}
+  .sc-cap{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline}
+  .sc-cap .n{color:var(--rojo)}
+  .sc-cap b{font-size:clamp(24px,7vw,36px);text-transform:uppercase;letter-spacing:-.035em;line-height:1;padding-top:.1em}
+  .sc-cap .label:last-child{grid-column:2}
+  .gw-in{font-size:9.2cqi}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv-u,.rv-m,.rv-w .w>span,.rv-m img,.gl{opacity:1!important;transform:none!important;clip-path:none!important}
+  .nav ul li{opacity:1;transform:none}
+}
+
+#servicios .sh h2,#portasuenos .sh h2{font-size:clamp(32px,4.2vw,72px)}
+/* Encuadre de imágenes: cover por defecto; contain cuando la proporción no coincide con la caja */
+img.fit{object-fit:contain!important;object-position:center}
+.svc-vis img.fit{background:var(--negro)}
+.team .ct img{object-position:50% 30%}
+
+/* Servicios: las imágenes se reparten según su proporción real (sin recortes ni bandas) */
+.svc-vis.prop{display:flex;gap:0;grid-template-columns:none;align-self:start}
+.svc-vis.prop img{height:100%;min-width:0}
+.svc-vis.prop img+img{border-left:2px solid var(--blanco)}
+/* Footer: más aire para la columna legal */
+.f-brand{grid-column:1 / span 4}
+.f-cols{grid-column:5 / span 8}
+@media (max-width:820px){
+  .f-brand,.f-cols{grid-column:1 / -1}
+  .f-cols .f-col:nth-child(2),.f-cols .legal-col{grid-column:1 / -1}
+  .f-cols .f-col:nth-child(2){order:3}.f-cols .legal-col{order:4}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="arr-l" viewBox="0 0 16 16"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="arr-ne" viewBox="0 0 16 16"><path d="M4 12L12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ico-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></symbol>
+  </defs>
+</svg>
+<script>(function(){var d=document.documentElement;d.classList.add('loading');function rescue(){if(!d.classList.contains('loading'))return;d.classList.remove('loading');d.classList.add('ready');var l=document.getElementById('loader');if(l)l.style.display='none';}setTimeout(rescue,8000);window.addEventListener('error',function(e){if(e&&e.error)rescue();});})();</script>
+
+<noscript><style>.loader{display:none!important}.rv-u,.rv-m,.gl{opacity:1!important;transform:none!important;clip-path:none!important}.reveal,.tx-p,.contact .cin,.about-statement .w>span,.hero h1 .ln>span,.hero-kicker,.hero-side{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
+<div class="loader" id="loader" role="status" aria-live="polite"><span class="sr">Cargando MEXCY STUDIO</span><div class="ld-in"><video id="ldIso" muted playsinline autoplay preload="auto" disablepictureinpicture disableremoteplayback poster="assets/iso/iso-00.webp" aria-hidden="true" tabindex="-1"><source src="assets/video/isotipo.webm" type="video/webm"><source src="assets/video/isotipo.mp4" type="video/mp4"></video><div class="ld-bar" role="progressbar" aria-label="Cargando" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ldProg"><i id="ldBar"></i></div></div></div>
+
+<div class="nav" id="nav" data-open="false">
+  <button class="nav-head" id="navBtn" type="button" aria-expanded="false" aria-controls="navBody">
+    <svg class="logo" viewBox="66 404 1596 272" aria-hidden="true"><path d="M419.62,409.56l-.36.36,1.45,257.26-69.830.36-.72-116.87-57.53,116.51h-69.83l-56.08-113.61.72,113.61-70.2.36-1.45-257.620v-.36h75.98l85.75,174.76,86.12-174.76h75.98Z"/><path d="M538.3,409.56v.36h153.05v57.53h-164.27v34.37h133.88v57.89h-133.88v49.93h164.27v57.53h-238.45v-257.62h85.39Z"/><path d="M968.88,409.56h91.91l-128.45,128.81v.36l128.09,128.45h-91.9l-82.14-82.5-82.130,82.5h-91.91l128.09-128.45v-.36l-128.45-128.81h91.54l82.86,82.86,82.5-82.86Z"/><path d="M1214.2,614.35c13.99,0,27.14-2.65,39.44-7.96,12.3-5.3,22.67-12.54,31.12-21.71l56.08,35.82c-14.72,16.41-33.17,29.37-55.36,38.9-22.2,9.53-45.950,14.29-71.28,14.29-28.95,0-55.67-6.03-80.15-18.09-24.49-12.06-43.84-28.46-58.07-49.21-14.24-20.74-21.35-43.36-21.350-67.84s7.11-47.16,21.35-68.02c14.23-20.86,33.59-37.33,58.07-49.39,24.48-12.06,51.2-18.09,80.15-18.09,25.33,0,49.08,4.77,71.28,14.29,22.19,9.53,40.64,22.61,55.36,39.26l-56.08,35.46c-8.45-9.16-18.82-16.34-31.12-21.53-12.3-5.18-25.45-7.78-39.44-7.78-24.85,0-46.01,7.42-63.5,22.25-17.49,14.83-26.23,32.69-26.23,53.55s8.74,38.72,26.23,53.55c17.49,14.84,38.65,22.25,63.5,22.25Z"/><path d="M1567.34,409.19h89.01l-118.68,128.45-9.05,10.13v119.04h-70.2v-118.68l-9.41-10.49-118.68-128.45h89.01l74.18,80.33,73.81-80.33Z"/></svg><span class="sr">Menú de MEXCY STUDIO</span>
+    <span class="nav-burger" aria-hidden="true"><i></i><i></i></span>
+  </button>
+  <div class="nav-body" id="navBody"><div class="nav-in">
+    <nav aria-label="Principal"><ul>
+      <li><a href="#servicios">Servicios <span>01</span></a></li>
+      <li><a href="#portasuenos">Portasueños <span>02</span></a></li>
+      <li><a href="#nosotros">Nosotros <span>03</span></a></li>
+      <li><a href="#proceso">Proceso <span>04</span></a></li>
+      <li><a href="#equipo">Equipo <span>05</span></a></li>
+      <li><a href="#contacto">Contacto <span>06</span></a></li>
+    </ul></nav>
+    <div class="nav-foot label"><span>Chihuahua, MX</span><span class="yr">2026</span></div>
+  </div></div>
+</div>
+<a class="btn btn-verde cta-top" href="#contacto">Cotiza</a>
+
+<main>
+  <section class="hero" id="top" aria-label="Portada">
+    <div class="hero-stage">
+      <div class="hero-iso" aria-hidden="true"><svg viewBox="165 290 750 515" id="heroIso" data-iso></svg></div>
+      <div class="wrap hero-grid g12">
+        <p class="hero-kicker label"><span><span class="nw">MEXCY</span> STUDIO · Estudio creativo</span></p>
+        <h1 id="heroH" aria-label="Soñemos en grande"><span class="ln" aria-hidden="true"><span>Soñemos</span></span><span class="ln" aria-hidden="true"><span>en</span></span><span class="ln" aria-hidden="true"><span class="red">grande</span></span></h1>
+        <div class="hero-side">
+          <p>Transformamos ideas en experiencias visuales: marcas sólidas, estratégicas y memorables.</p>
+          <div class="hero-btns"><a class="btn btn-verde" href="#portasuenos">Ver portasueños <svg aria-hidden="true"><use href="#arr"/></svg></a><a class="btn btn-linea" href="#contacto">Contacto</a></div>
+        </div>
+      </div>
+      <div class="hero-reel" id="reel">
+        <img src="assets/img/rm-poster-l.webp" srcset="assets/img/rm-poster-s.webp 820w, assets/img/rm-poster-l.webp 2400w" sizes="100vw" width="2400" height="1800" fetchpriority="high" alt="Real Maestre: pósters de la identidad en una pared de azulejo">
+        <div class="cap label"><span>Proyecto destacado — Real Maestre</span><span>© <span class="yr">2026</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="show" id="seleccion" aria-label="Selección de proyectos">
+    <div class="wrap">
+      <div class="show-head"><h2>Selección <span class="nw">MEXCY</span></h2><a class="show-all label" href="#portasuenos">Ver portafolio completo <svg aria-hidden="true" width="14" height="14"><use href="#arr-ne"/></svg></a></div>
+      <div class="show-tabs" role="tablist" aria-label="Proyectos seleccionados" id="showTabs"></div>
+      <div class="show-stage g12" id="showStage">
+        <div class="show-main" id="showMain"><span class="show-idx label" id="showIdx">01 / 06</span></div>
+        <div class="show-side" id="showSide"></div>
+        <div class="show-text" id="showText" role="tabpanel" aria-live="polite">
+          <p class="show-cat label" id="showCat"></p>
+          <h3 class="show-name"><span id="showName"></span></h3>
+          <p class="show-desc" id="showDesc"></p>
+          <button class="btn btn-linea" type="button" id="showOpen">Ver proyecto <svg aria-hidden="true"><use href="#arr-ne"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+  <section class="services on-light" id="servicios">
+    <div class="wrap">
+      <div class="sh g12"><p class="tag label"><b>01</b> Servicios</p><h2>¿Qué incluye tu sueño?</h2><p>Un servicio de alta calidad para empresas, marcas y negocios que buscan destacar y evolucionar. Cotizamos en MXN o USD.</p></div>
+      <div id="svcList"></div>
+    </div>
+  </section>
+
+  <section class="work" id="portasuenos">
+    <div class="wrap">
+      <div class="sh g12"><p class="tag label"><b>02</b> Portasueños</p><h2>Sueños hechos marca</h2><p>Branding, packaging, ilustración y contenido digital. Recorre cada proyecto con el scroll y ábrelo para ver la ficha completa.</p></div>
+      <div class="gw-wrap" aria-hidden="true"><div class="gw" id="gwPorta"><div class="gw-in" data-gw>Portasueños</div></div></div>
+      <div class="story" id="story">
+        <div class="story-side"><div class="story-sticky">
+          <div class="story-n label"><span><b id="stN">01</b> / <span id="stT">07</span></span><span class="story-prog" aria-hidden="true"><i id="stBar"></i></span></div>
+          <div class="story-txt" id="stTxt" aria-live="polite"><p class="st-cat label" id="stCat"></p><h3 class="st-name"><span id="stName"></span></h3><p class="st-desc" id="stDesc"></p><div class="st-tags label" id="stTags"></div><button class="btn btn-verde" type="button" id="stOpen">Ver proyecto <svg aria-hidden="true"><use href="#arr-ne"/></svg></button></div>
+        </div></div>
+        <div class="story-cards" id="stCards"></div>
+      </div>
+      <div class="index-head"><span class="label">Índice de proyectos</span><span class="label" id="idxCount"></span></div>
+      <div class="filters" role="toolbar" aria-label="Filtrar proyectos por disciplina" id="filters" style="margin-top:var(--s3)"></div>
+      <ul class="plist" id="plist"></ul>
+      <p class="empty" id="empty" hidden>No hay proyectos en esta disciplina todavía.</p>
+    </div>
+    <div class="preview" id="preview" aria-hidden="true"><span class="pv-tag label" id="pvTag"></span></div>
+  </section>
+
+  <section class="about on-light" id="nosotros">
+    <div class="wrap">
+      <div class="sh g12"><p class="tag label"><b>03</b> Nosotros</p></div>
+      <div class="g12"><h2 class="about-statement" id="aboutS">Todo comenzó con un <span class="red">sueño.</span> Hoy llevamos cada idea al límite para convertirla en una marca que perdure.</h2></div>
+      <div class="about-grid g12">
+        <div class="triad" id="triad" role="img" aria-label="Diagrama: la agencia y el diseñador trabajan juntos alrededor de tu marca">
+          <svg viewBox="0 0 640 360" aria-hidden="true">
+            <path class="ln" pathLength="1" d="M190 40 L450 180 L190 320 Z"/>
+            <path class="ln" pathLength="1" d="M450 40 L190 180 L450 320 Z"/>
+            <path class="ln acc" pathLength="1" d="M265 180 L320 150 L375 180 L320 210 Z"/>
+            <text x="20" y="190">Agencia</text><text x="470" y="190">Diseñador</text><text class="center" x="320" y="186" text-anchor="middle">Tu marca</text>
+          </svg>
+        </div>
+        <div class="about-text">
+          <p>En <span class="nw">MEXCY</span> nos mueve hacer crecer y convertir en realidad los sueños. Integramos distintos talentos y habilidades para dar vida a ideas con propósito.</p>
+          <p>Trabajamos de manera estratégica y creativa para desarrollar una marca que no solo represente tu sueño, sino que impulse el crecimiento y la proyección de tu negocio. Mantenemos una comunicación continua durante todo el proceso, con un enfoque meticuloso y orientado al detalle.</p>
+          <p>Contamos con años de experiencia materializando sueños para marcas locales e internacionales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="proceso">
+    <div class="process-pin">
+      <div class="wrap"><div class="sh g12"><p class="tag label"><b>04</b> Proceso <span style="margin-left:auto">Entrega: de 3 a 6 semanas</span></p><h2>El proceso de tu sueño</h2></div></div>
+      <div class="track" id="track"></div>
+      <div class="phases label" aria-hidden="true"><span class="phase" style="flex:3">Entendimiento <svg viewBox="0 0 10 10"><path d="M0 0l10 5-10 5z"/></svg></span><span class="phase" style="flex:3">Desarrollo <svg viewBox="0 0 10 10"><path d="M0 0l10 5-10 5z"/></svg></span></div>
+    </div>
+  </section>
+
+  <section class="team amb" id="equipo">
+    <div class="wrap">
+      <div class="sh g12"><p class="tag label"><b>05</b> Equipo <span class="nw">MEXCY</span></p><h2>Quienes hacen realidad tu sueño</h2><p>Seis disciplinas, un mismo estudio. Los perfiles se alternan solos; toca cualquier retrato para conocer su especialidad.</p></div>
+      <div class="crew" id="crew">
+        <div class="crew-main" id="crewMain"></div>
+        <div class="crew-info" id="crewInfo" aria-live="polite">
+          <div class="crew-count label"><span><span class="now" id="crewN">01</span> / 06</span><span class="crew-prog" aria-hidden="true"><i id="crewBar"></i></span></div>
+          <h3 class="crew-name"><span id="crewName"></span></h3>
+          <p class="crew-role label" id="crewRole"></p>
+          <p class="crew-text" id="crewText"></p>
+          <div class="crew-skills label" id="crewSkills"></div>
+        </div>
+        <div class="crew-strip" id="crewStrip" aria-label="Integrantes de MEXCY"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quotes" id="testimonios" aria-roledescription="carrusel" aria-label="Opiniones de clientes">
+    <div class="wrap">
+      <div class="sh g12"><p class="tag label"><b>—</b> Opiniones de clientes</p></div>
+      <div class="q-stage g12">
+        <div class="q-mark" aria-hidden="true">“</div>
+        <div class="q-wrap" id="qWrap" aria-live="polite"></div>
+        <div class="q-ctrl">
+          <div class="q-arrows"><button class="q-arr" id="qPrev" type="button" aria-label="Opinión anterior"><svg><use href="#arr-l"/></svg></button><button class="q-arr" id="qNext" type="button" aria-label="Opinión siguiente"><svg><use href="#arr"/></svg></button></div>
+          <span class="q-pos" id="qPos">01 / 03</span>
+          <div class="q-bars" id="qBars"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact on-light" id="contacto">
+    <div class="wrap">
+      <div class="contact-iso" aria-hidden="true"><svg viewBox="165 290 750 515" id="contactIso" data-iso></svg></div>
+      <h2 class="contact-big" aria-label="Sueña ahora"><span class="cb-l" aria-hidden="true">Sueña</span><span class="cb-l" aria-hidden="true">ahora<span class="u">_</span></span></h2>
+      <div class="contact-grid g12" id="cGrid">
+        <div class="contact-info">
+          <p class="cin" style="--d:80ms">Cuéntanos tu idea y la convertimos en una marca sólida, estratégica y memorable.</p>
+          <div class="ci cin" style="--d:180ms"><span class="label">Correo</span><button type="button" data-copy="mexcystudio@gmail.com" aria-label="Copiar correo mexcystudio@gmail.com">mexcystudio@gmail.com</button></div>
+          <div class="ci cin" style="--d:260ms"><span class="label">WhatsApp</span><a class="wa" href="https://wa.me/526391906547" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ico-wa"/></svg>+52 639 190 6547</a></div>
+          <div class="ci cin" style="--d:340ms"><span class="label">Instagram</span><a href="https://www.instagram.com/mexcystudio/" target="_blank" rel="noopener">@mexcystudio</a></div>
+        </div>
+        <form class="form cin" id="form" novalidate style="--d:200ms" aria-describedby="fReq">
+          <div class="steps" aria-hidden="true"><span class="st on" data-s="1"><b>01</b>Tú</span><span class="st" data-s="2"><b>02</b>Proyecto</span><span class="st" data-s="3"><b>03</b>Confirmación</span></div>
+          <fieldset class="fs on" data-step="1"><legend class="sr">Paso 1 de 3: tus datos</legend>
+            <div class="field"><label class="label" for="f-name">Nombre completo *</label><input id="f-name" name="nombre" autocomplete="name" maxlength="80" required><span class="ul"></span><p class="fe" id="e-nombre"></p></div>
+            <div class="field"><label class="label" for="f-mail">Correo electrónico *</label><input id="f-mail" name="correo" type="email" autocomplete="email" maxlength="120" required><span class="ul"></span><p class="fe" id="e-correo"></p></div>
+            <div class="field"><label class="label" for="f-wa">WhatsApp <span class="opt">(opcional)</span></label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" maxlength="20" inputmode="tel"><span class="ul"></span><p class="fe" id="e-whatsapp"></p></div>
+            <div class="field"><label class="label" for="f-brand">Marca o empresa <span class="opt">(opcional)</span></label><input id="f-brand" name="marca" autocomplete="organization" maxlength="80"><span class="ul"></span><p class="fe" id="e-marca"></p></div>
+            <div class="field full"><label class="label" for="f-loc">Ciudad y país <span class="opt">(opcional)</span></label><input id="f-loc" name="ubicacion" autocomplete="address-level2" maxlength="80"><span class="ul"></span><p class="fe" id="e-ubicacion"></p></div>
+            <div class="fs-nav"><p class="form-msg" id="fReq">* Campos obligatorios. Solo pedimos lo necesario para responderte.</p><button class="btn btn-verde" type="button" data-next="2">Continuar <svg aria-hidden="true"><use href="#arr"/></svg></button></div>
+          </fieldset>
+          <fieldset class="fs" data-step="2"><legend class="sr">Paso 2 de 3: tu proyecto</legend>
+            <div class="field full"><span class="label" id="f-srv">Servicio de interés *</span><div class="chips" role="group" aria-labelledby="f-srv" id="srvChips"></div><p class="fe" id="e-servicios"></p></div>
+            <div class="field full"><label class="label" for="f-msg">Cuéntanos tu proyecto *</label><textarea id="f-msg" name="descripcion" maxlength="2000" required placeholder=""></textarea><span class="ul"></span><p class="fe" id="e-descripcion"></p></div>
+            <div class="field full"><label class="label" for="f-obj">Objetivos y necesidades <span class="opt">(opcional)</span></label><textarea id="f-obj" name="objetivos" maxlength="1000" style="min-height:80px"></textarea><span class="ul"></span><p class="fe" id="e-objetivos"></p></div>
+            <div class="field"><label class="label" for="f-bud">Presupuesto estimado <span class="opt">(opcional)</span></label><select id="f-bud" name="presupuesto"><option value="">Prefiero no decir</option><option>Menos de $10,000 MXN</option><option>$10,000 a $25,000 MXN</option><option>$25,000 a $50,000 MXN</option><option>Más de $50,000 MXN</option></select></div>
+            <div class="field"><label class="label" for="f-start">Inicio aproximado <span class="opt">(opcional)</span></label><select id="f-start" name="inicio"><option value="">Aún no lo sé</option><option>Lo antes posible</option><option>En 1 mes</option><option>En 1 a 3 meses</option><option>En más de 3 meses</option></select></div>
+            <div class="field full"><label class="label" for="f-ref">Enlace a referencias <span class="opt">(opcional · Drive, Pinterest, Dropbox)</span></label><input id="f-ref" name="referencias" type="url" inputmode="url" maxlength="300" placeholder=""><span class="ul"></span><p class="fe" id="e-referencias"></p></div>
+            <div class="fs-nav"><button class="btn btn-linea" type="button" data-prev="1">Atrás</button><button class="btn btn-verde" type="button" data-next="3">Continuar <svg aria-hidden="true"><use href="#arr"/></svg></button></div>
+          </fieldset>
+          <fieldset class="fs" data-step="3"><legend class="sr">Paso 3 de 3: confirmación</legend>
+            <dl class="sum" id="fSum"></dl>
+            <label class="chk" id="k-terms"><input type="checkbox" id="c-terms" name="acepta_terminos"><span class="box" aria-hidden="true"></span><span>He leído y acepto los <a href="#terminos">Términos y Condiciones</a> de <span class="nw">MEXCY</span> STUDIO. *</span></label>
+            <p class="fe chk-note" id="e-terms"></p>
+            <label class="chk" id="k-priv"><input type="checkbox" id="c-priv" name="conoce_privacidad"><span class="box" aria-hidden="true"></span><span>He leído el <a href="#privacidad">Aviso de Privacidad</a> de <span class="nw">MEXCY</span> STUDIO y conozco el tratamiento que se dará a mis datos personales. *</span></label>
+            <p class="chk-note">Esta casilla confirma que conoces el aviso. Tus datos se usarán solo para responder tu solicitud y, si contratas, prestar el servicio. Para cualquier otro uso te pedimos permiso por separado.</p>
+            <p class="fe chk-note" id="e-priv"></p>
+            <label class="chk" id="k-mkt"><input type="checkbox" id="c-mkt" name="acepta_comunicaciones"><span class="box" aria-hidden="true"></span><span><b>Opcional:</b> acepto recibir novedades y promociones de <span class="nw">MEXCY</span> STUDIO por correo electrónico o WhatsApp. Puedo retirar esta autorización en cualquier momento.</span></label>
+            <div class="hp" aria-hidden="true"><label for="f-hp">No llenar este campo</label><input id="f-hp" name="sitio_web" tabindex="-1" autocomplete="off"></div>
+            <div class="fs-nav"><button class="btn btn-linea" type="button" data-prev="2">Atrás</button><button class="btn btn-verde" type="submit" id="fSend">Enviar mi sueño <svg aria-hidden="true"><use href="#arr"/></svg></button></div>
+          </fieldset>
+          <div class="f-status" id="fStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="f-top g12">
+      <div class="f-brand"><svg viewBox="165 290 750 515" role="img" aria-label="Isotipo de MEXCY STUDIO" data-iso></svg><p>Soñemos en grande. Estudio creativo en Chihuahua, México.</p></div>
+      <div class="f-cols">
+        <nav class="f-col" aria-label="Secundaria"><span class="label">Estudio</span><a href="#seleccion">Selección</a><a href="#servicios">Servicios</a><a href="#portasuenos">Portasueños</a><a href="#nosotros">Nosotros</a><a href="#proceso">Proceso</a><a href="#equipo">Equipo</a></nav>
+        <div class="f-col"><span class="label">Contacto</span><button type="button" data-copy="mexcystudio@gmail.com">mexcystudio@gmail.com</button><a href="https://wa.me/526391906547" target="_blank" rel="noopener">+52 639 190 6547</a></div>
+        <div class="f-col"><span class="label">Social</span><a href="https://www.instagram.com/mexcystudio/" target="_blank" rel="noopener">Instagram</a></div>
+        <nav class="f-col legal-col" aria-label="Información legal"><span class="label">Información legal</span><a href="#terminos">Términos y Condiciones</a><a href="#privacidad">Aviso de Privacidad</a><a href="#cookies">Política de Cookies</a><a href="#cancelaciones">Cancelaciones y Reembolsos</a><button type="button" data-cookie-open>Configuración de cookies</button></nav>
+      </div>
+    </div>
+    <div class="f-bottom label"><span>© <span class="yr">2026</span> <span class="nw">MEXCY</span> STUDIO. Todos los derechos reservados.</span><span>Hecho en Chihuahua, México</span></div>
+  </div>
+</footer>
+
+<button class="badge" id="badge" type="button" aria-label="Volver al inicio"><svg class="ring" viewBox="0 0 60 60" aria-hidden="true"><rect class="trk" x="1" y="1" width="58" height="58" rx="15"/><rect class="prg" id="bttPrg" x="1" y="1" width="58" height="58" rx="15" pathLength="100"/></svg><i class="cn a"></i><i class="cn b"></i><i class="cn c"></i><i class="cn d"></i><i class="sc"></i><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg><span class="bt">TOP</span></button>
+
+<div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle" hidden>
+  <div class="case-bar"><svg class="iso" viewBox="165 290 750 515" aria-hidden="true" data-iso></svg><button class="case-close" id="caseClose" type="button" aria-label="Cerrar proyecto"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="wrap">
+    <div class="case-hero"><span class="label" id="caseKicker"></span><h2 id="caseTitle"></h2><div class="case-cover" id="caseCover"></div></div>
+    <div class="case-info g12" id="caseInfo"></div>
+    <div class="case-gallery" id="caseGallery"></div>
+    <div class="case-next"><span class="label">Siguiente proyecto</span><button type="button" id="caseNext"></button></div>
+  </div>
+</div>
+<div class="legal" id="legal" role="dialog" aria-modal="true" aria-labelledby="lgDocTitle" hidden>
+  <div class="lg-bar"><svg class="logo" viewBox="66 404 1596 272" aria-hidden="true"><path d="M419.62,409.56l-.36.36,1.45,257.26-69.830.36-.72-116.87-57.53,116.51h-69.83l-56.08-113.61.72,113.61-70.2.36-1.45-257.620v-.36h75.98l85.75,174.76,86.12-174.76h75.98Z"/><path d="M538.3,409.56v.36h153.05v57.53h-164.27v34.37h133.88v57.89h-133.88v49.93h164.27v57.53h-238.45v-257.62h85.39Z"/><path d="M968.88,409.56h91.91l-128.45,128.81v.36l128.09,128.45h-91.9l-82.14-82.5-82.130,82.5h-91.91l128.09-128.45v-.36l-128.45-128.81h91.54l82.86,82.86,82.5-82.86Z"/><path d="M1214.2,614.35c13.99,0,27.14-2.65,39.44-7.96,12.3-5.3,22.67-12.54,31.12-21.71l56.08,35.82c-14.72,16.41-33.17,29.37-55.36,38.9-22.2,9.53-45.950,14.29-71.28,14.29-28.95,0-55.67-6.03-80.15-18.09-24.49-12.06-43.84-28.46-58.07-49.21-14.24-20.74-21.35-43.36-21.350-67.84s7.11-47.16,21.35-68.02c14.23-20.86,33.59-37.33,58.07-49.39,24.48-12.06,51.2-18.09,80.15-18.09,25.33,0,49.08,4.77,71.28,14.29,22.19,9.53,40.64,22.61,55.36,39.26l-56.08,35.46c-8.45-9.16-18.82-16.34-31.12-21.53-12.3-5.18-25.45-7.78-39.44-7.78-24.85,0-46.01,7.42-63.5,22.25-17.49,14.83-26.23,32.69-26.23,53.55s8.74,38.72,26.23,53.55c17.49,14.84,38.65,22.25,63.5,22.25Z"/><path d="M1567.34,409.19h89.01l-118.68,128.45-9.05,10.13v119.04h-70.2v-118.68l-9.41-10.49-118.68-128.45h89.01l74.18,80.33,73.81-80.33Z"/></svg><span class="label">Información legal</span>
+    <nav class="lg-tabs" aria-label="Documentos legales"><a href="#terminos">Términos</a><a href="#privacidad">Privacidad</a><a href="#cookies">Cookies</a><a href="#cancelaciones">Cancelaciones</a></nav>
+    <button class="lg-close" id="lgClose" type="button" aria-label="Cerrar documento"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="wrap lg-wrap"><nav class="lg-toc" id="lgToc" aria-label="Índice del documento"></nav><article class="lg-doc" id="lgDoc"></article></div>
+</div>
+<div class="ck" id="ck" role="region" aria-label="Aviso de cookies" hidden>
+  <p class="label">Cookies y privacidad</p>
+  <p>Solo usamos almacenamiento estrictamente necesario para recordar esta elección. Hoy no usamos cookies analíticas ni publicitarias; si algún día las incorporamos, solo se activarán con tu permiso.</p>
+  <div class="ck-b"><button class="btn btn-linea" type="button" data-ck="all">Aceptar todas</button><button class="btn btn-linea" type="button" data-ck="none">Rechazar no esenciales</button><button class="ck-link" type="button" data-ck="cfg">Configurar</button><a class="ck-link" href="#cookies">Política de cookies</a></div>
+</div>
+<div class="ckm" id="ckm" role="dialog" aria-modal="true" aria-labelledby="ckmT" hidden>
+  <div class="ckm-in">
+    <button class="ckm-x" type="button" data-ck="close" aria-label="Cerrar configuración">×</button>
+    <h2 id="ckmT">Configuración de cookies</h2>
+    <p style="font-size:14px;margin:0">Elige qué categorías permites. Las casillas están desactivadas por defecto y puedes cambiar tu elección cuando quieras desde el pie de página.</p>
+    <div class="ck-row"><b>Estrictamente necesarias</b><p>Recuerdan tu elección sobre cookies. Siempre activas.</p><label class="sw"><input type="checkbox" checked disabled aria-label="Estrictamente necesarias (siempre activas)"><span></span></label></div>
+    <div class="ck-row"><b>Preferencias</b><p>Hoy no hay tecnologías instaladas en esta categoría.</p><label class="sw"><input type="checkbox" data-cat="preferencias" aria-label="Preferencias"><span></span></label></div>
+    <div class="ck-row"><b>Analíticas</b><p>Hoy no hay tecnologías instaladas en esta categoría.</p><label class="sw"><input type="checkbox" data-cat="analiticas" aria-label="Analíticas"><span></span></label></div>
+    <div class="ck-row"><b>Publicitarias</b><p>Hoy no hay tecnologías instaladas en esta categoría.</p><label class="sw"><input type="checkbox" data-cat="publicitarias" aria-label="Publicitarias"><span></span></label></div>
+    <div class="ckm-b"><button class="btn btn-negro" type="button" data-ck="save">Guardar selección</button><button class="btn btn-linea" type="button" data-ck="all">Aceptar todas</button><button class="btn btn-linea" type="button" data-ck="none">Rechazar no esenciales</button></div>
+    <button class="ck-link" type="button" data-ck="reset" style="color:var(--negro);justify-self:start">Retirar mi elección (vuelve a mostrar el aviso)</button>
+    <a class="ck-link" style="color:var(--negro)" href="#cookies" data-ck="close-link">Leer la Política de Cookies</a>
+  </div>
+</div>
+<template id="doc-terminos" data-title="Términos y Condiciones"><header class="lg-head"><p class="label lg-kick">Información legal · 01</p><h1 class="lg-title">Términos y Condiciones</h1>
+<p class="lg-meta label">Versión 1.1 · Última actualización: 8 de diciembre de 2026</p>
+<div class="lg-note"><b>Documento en revisión.</b> Contiene datos marcados como <span class="pend-s">PENDIENTE DE VALIDACIÓN</span> que MEXCY STUDIO debe proporcionar, y debe revisarlo una persona abogada antes de considerarse definitivo. Las secciones sin marca describen la forma real en que hoy funciona el sitio.</div></header>
+<section><h2>Qué regulan estos términos</h2>
+<p>Este documento tiene dos partes que conviene leer por separado:</p>
+<ul><li><b>Parte A · Uso del sitio web.</b> Aplica a cualquier persona que visita el sitio de MEXCY STUDIO.</li>
+<li><b>Parte B · Contratación de servicios.</b> Aplica cuando solicitas o contratas un servicio profesional (branding, diseño gráfico, ilustración, packaging, diseño de producto, cerámica, modelado e impresión 3D, animación, fotografía, naming, contenido digital y demás disciplinas que ofrecemos).</li></ul>
+<p>Estos términos son <b>generales</b>. No sustituyen la cotización, propuesta o contrato particular de cada proyecto. Si firmas un contrato individual, prevalecen sus condiciones particulares, siempre dentro de lo que permite la ley. Nada de lo que aquí se dice limita los derechos que la Ley Federal de Protección al Consumidor y demás leyes te reconocen.</p></section>
+
+<section><h2>Identificación del proveedor</h2><p><b>MEXCY STUDIO</b> es el nombre comercial del estudio creativo con sede en Chihuahua, México. Para efectos legales, el responsable es:</p>
+<ul class="lg-data">
+<li><span>Nombre o razón social</span>Emmanuel Sepulveda Rivera (persona física)</li>
+<li><span>RFC</span>SERE050524B51</li>
+<li><span>Domicilio</span><div>Calle Guerrero #18, Inf. Cielo Vita, Delicias, Chihuahua, México. <mark class="pend">PENDIENTE DE VALIDACIÓN · código postal</mark></div></li>
+<li><span>Correo</span>mexcystudio@gmail.com</li>
+<li><span>WhatsApp</span>+52 639 190 6547</li>
+<li><span>Sitio web</span>mexcy.com.mx</li>
+</ul></section>
+
+<section><h2>Parte A · Uso del sitio web</h2>
+<h3>A.1 Acceso</h3><p>El sitio es de acceso libre y gratuito. No necesitas crear una cuenta para consultarlo.</p>
+<h3>A.2 Contenido y portafolio</h3><p>Los proyectos mostrados se publican como muestra del trabajo de MEXCY STUDIO. Las marcas, logotipos, ilustraciones y empaques que aparecen pertenecen a sus respectivos titulares (nuestros clientes o MEXCY STUDIO, según corresponda). No está permitido descargarlos, reproducirlos ni usarlos con fines comerciales sin autorización de quien sea titular.</p>
+<h3>A.3 Uso adecuado</h3><p>Te pedimos no usar el sitio ni sus formularios para enviar información falsa, spam, código malicioso o contenido que vulnere derechos de terceros. Podemos bloquear envíos automatizados o abusivos para proteger el servicio.</p>
+<h3>A.4 Información orientativa</h3><p>Las descripciones de servicios, tiempos y procesos que aparecen en el sitio son orientativas. Las condiciones exactas (alcance, precio, calendario y entregables) son las que se fijen por escrito en tu cotización o contrato.</p>
+<h3>A.5 Enlaces externos</h3><p>El sitio enlaza a WhatsApp e Instagram. Al seguir esos enlaces sales del sitio y se aplican los términos y avisos de privacidad de esas plataformas.</p>
+<h3>A.6 Disponibilidad</h3><p>Procuramos que el sitio funcione de forma continua, pero puede haber interrupciones por mantenimiento o causas técnicas ajenas a nosotros.</p></section>
+
+<section><h2>Parte B · Contratación de servicios</h2>
+<h3>B.1 Servicios</h3><p>MEXCY STUDIO presta servicios profesionales de diseño y comunicación visual: branding de marca, diseño de producto, cerámica, packaging, ilustración, contenido digital, objetos de marca en 3D, fotografía, naming, tarjetas de presentación, animación y otros relacionados. El alcance de cada servicio se define en la cotización.</p>
+<h3>B.2 Proceso de solicitud y contratación</h3><ol>
+<li><b>Solicitud.</b> Nos escribes por el formulario, correo o WhatsApp. Enviar una solicitud no crea ninguna obligación de pago para ti.</li>
+<li><b>Cotización.</b> Te enviamos por escrito el alcance, entregables, número de revisiones, calendario estimado, precio total (con impuestos indicados) y forma de pago. Cotizamos en pesos mexicanos o en dólares estadounidenses; la moneda se indica en cada cotización.</li>
+<li><b>Aceptación.</b> El servicio queda contratado cuando aceptas la cotización por escrito (firma, correo electrónico o mensaje) y, en su caso, cubres el anticipo indicado. La aceptación por medios electrónicos es válida conforme al Código Civil Federal y al Código de Comercio.</li>
+<li><b>Inicio.</b> Iniciamos con el brief y la información que nos proporciones.</li></ol>
+<h3>B.3 Vigencia de las cotizaciones</h3><p>Cada cotización indica su vigencia. Si no la indica, se entenderá vigente por <mark class="pend">PENDIENTE DE VALIDACIÓN · número de días naturales propuesto: 15</mark>. Pasado ese plazo podemos actualizar precio y fechas.</p>
+<h3>B.4 Anticipos y formas de pago</h3><p>El porcentaje de anticipo y el calendario de pagos se indican en cada cotización. El anticipo va del 30&nbsp;% al 40&nbsp;% del total, según el tipo y el alcance del proyecto. La única forma de pago aceptada es la <b>transferencia bancaria</b>. Si decides cancelar, los pagos realizados no se reembolsan, salvo en los casos que prevén la <a href="#cancelaciones">Política de Cancelaciones y Reembolsos</a> y la ley. MEXCY STUDIO no solicita ni almacena datos de tarjetas en este sitio. El precio que aceptas es el precio total; no se agregarán cargos que no estén en la cotización.</p>
+<h3>B.5 Calendario de trabajo</h3><p>El calendario se acuerda en la cotización. Como referencia, un proyecto de branding completo toma de 3 a 6 semanas. Los plazos corren a partir de que recibimos el anticipo y la información necesaria, y pueden moverse si las aprobaciones o materiales del cliente se retrasan.</p>
+<h3>B.6 Entregables y entrega de archivos</h3><p>Los entregables se describen en la cotización. Entregamos los archivos finales por medios digitales (por ejemplo Dropbox o correo electrónico) en los formatos acordados. Los archivos editables o fuente se entregan solo si la cotización los incluye.</p>
+<h3>B.7 Revisiones y correcciones</h3><p>Cada cotización indica cuántas rondas de revisión incluye. Por ejemplo, en branding presentamos hasta dos propuestas de logotipo. Los cambios que salgan del alcance aprobado o rondas adicionales se cotizan aparte y solo se realizan si los aceptas.</p>
+<h3>B.8 Modificaciones de alcance</h3><p>Si el proyecto cambia (nuevas piezas, otro enfoque, más aplicaciones), te enviaremos por escrito el ajuste de precio y calendario antes de realizarlo. No se cobra ningún cambio que no hayas aceptado.</p>
+<h3>B.9 Responsabilidades del cliente</h3><ul>
+<li>Proporcionar información veraz, completa y a tiempo.</li>
+<li>Contar con los derechos sobre los textos, imágenes, logotipos y materiales que nos entregue.</li>
+<li>Revisar y aprobar o comentar las entregas en los plazos acordados.</li>
+<li>Verificar antes de imprimir o producir que la información final (datos, textos, medidas) sea correcta.</li></ul>
+<h3>B.10 Responsabilidades de MEXCY STUDIO</h3><ul>
+<li>Prestar el servicio con profesionalismo, en los términos, plazos y calidad pactados.</li>
+<li>Mantener comunicación durante el proceso e informar oportunamente cualquier retraso.</li>
+<li>Guardar confidencialidad sobre la información del proyecto.</li>
+<li>Entregar trabajos originales y no usar a sabiendas materiales que infrinjan derechos de terceros.</li></ul>
+<p>Si el servicio no se presta conforme a lo pactado, tienes derecho a que se corrija sin costo y, cuando proceda, a la devolución o bonificación que establece la Ley Federal de Protección al Consumidor.</p>
+<h3>B.11 Retrasos</h3><p>Si nos retrasamos por causas imputables a MEXCY STUDIO, te avisaremos y propondremos una nueva fecha; si el retraso afecta el objeto del contrato, puedes cancelar conforme a la Política de Cancelaciones y Reembolsos. Los retrasos causados por falta de información o aprobaciones del cliente recorren el calendario en la misma medida.</p>
+<h3>B.12 Propiedad intelectual y derechos de uso</h3><ul>
+<li><b>Obra por encargo.</b> Salvo pacto distinto en el contrato, una vez cubierto el pago total, el cliente es titular de los derechos patrimoniales sobre los entregables finales aprobados, conforme al artículo 83 de la Ley Federal del Derecho de Autor. El alcance, territorio y duración de la cesión o licencia se precisan por escrito en el contrato.</li>
+<li><b>Derechos morales.</b> Las personas autoras conservan sus derechos morales (por ejemplo, ser reconocidas como autoras), que la ley considera irrenunciables.</li>
+<li><b>Propuestas no seleccionadas.</b> Los bocetos y propuestas que no elijas siguen siendo de MEXCY STUDIO.</li>
+<li><b>Recursos de terceros.</b> Tipografías, imágenes de banco, modelos o licencias de terceros se rigen por sus propias licencias, que te informaremos y que, en su caso, se adquieren a nombre del cliente o se trasladan a él.</li>
+<li><b>Registro de marca.</b> El diseño de una marca no equivale a su registro. Registrar la marca ante el IMPI es responsabilidad del cliente; el servicio de naming incluye investigación, pero no garantiza que la marca sea registrable.</li>
+<li><b>Portafolio.</b> Podremos mostrar el proyecto terminado en nuestro portafolio y redes solo si lo autorizas en la cotización o contrato. Puedes negarte o pedir que esperemos hasta el lanzamiento.</li></ul>
+<h3>B.13 Cancelaciones</h3><p>Las cancelaciones y reembolsos se rigen por la <a href="#cancelaciones">Política de Cancelaciones y Reembolsos</a> y por la cotización o contrato de cada proyecto.</p>
+<h3>B.14 Confidencialidad y datos personales</h3><p>Tratamos tus datos conforme al <a href="#privacidad">Aviso de Privacidad</a>.</p></section>
+
+<section><h2>Atención al cliente y reclamaciones</h2>
+<p>Para dudas, aclaraciones o reclamaciones escríbenos a <b>mexcystudio@gmail.com</b> o por WhatsApp al <b>+52 639 190 6547</b>, indicando tu nombre, el proyecto y lo que necesitas. Confirmaremos la recepción en un máximo de <mark class="pend">PENDIENTE DE VALIDACIÓN · días hábiles para acuse; propuesta: 3</mark> y te daremos respuesta en un máximo de <mark class="pend">PENDIENTE DE VALIDACIÓN · días hábiles para respuesta; propuesta: 10</mark>.</p>
+<p>Si no quedas conforme, puedes acudir a la Procuraduría Federal del Consumidor (PROFECO), incluido su servicio de conciliación a distancia, sin que ello requiera agotar primero nuestro procedimiento.</p></section>
+
+<section><h2>Legislación aplicable</h2>
+<p>Estos términos se rigen por las leyes de los Estados Unidos Mexicanos, en particular la Ley Federal de Protección al Consumidor, el Código de Comercio, el Código Civil Federal y la legislación civil del Estado de Chihuahua, la Ley Federal del Derecho de Autor y la Ley Federal de Protección a la Propiedad Industrial. En lo relativo a consumidores, se respetará la competencia de PROFECO y de los tribunales que correspondan conforme a la ley. <mark class="pend">PENDIENTE DE VALIDACIÓN · tribunales competentes para contratos con clientes que no sean consumidores, a definir con asesoría jurídica</mark></p></section>
+
+<section><h2>Cambios a estos términos</h2><p>Si modificamos estos términos publicaremos la nueva versión con su fecha. Los proyectos ya contratados se rigen por la versión vigente al momento de su contratación, salvo que acordemos otra cosa por escrito.</p></section></template>
+<template id="doc-privacidad" data-title="Aviso de Privacidad"><header class="lg-head"><p class="label lg-kick">Información legal · 02</p><h1 class="lg-title">Aviso de Privacidad Integral</h1>
+<p class="lg-meta label">Versión 1.1 · Última actualización: 8 de diciembre de 2026</p>
+<div class="lg-note"><b>Documento en revisión.</b> Contiene datos marcados como <span class="pend-s">PENDIENTE DE VALIDACIÓN</span> que MEXCY STUDIO debe proporcionar, y debe revisarlo una persona abogada antes de considerarse definitivo. Las secciones sin marca describen la forma real en que hoy funciona el sitio.</div></header>
+<section><h2>Identidad y domicilio del responsable</h2><p><b>MEXCY STUDIO</b> es el nombre comercial del estudio creativo con sede en Chihuahua, México. Para efectos legales, el responsable es:</p>
+<ul class="lg-data">
+<li><span>Nombre o razón social</span>Emmanuel Sepulveda Rivera (persona física)</li>
+<li><span>RFC</span>SERE050524B51</li>
+<li><span>Domicilio</span><div>Calle Guerrero #18, Inf. Cielo Vita, Delicias, Chihuahua, México. <mark class="pend">PENDIENTE DE VALIDACIÓN · código postal</mark></div></li>
+<li><span>Correo</span>mexcystudio@gmail.com</li>
+<li><span>WhatsApp</span>+52 639 190 6547</li>
+<li><span>Sitio web</span>mexcy.com.mx</li>
+</ul>
+<p>Este aviso se emite conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares publicada en el Diario Oficial de la Federación el 20 de marzo de 2025 (artículos 14 a 16).</p></section>
+
+<section><h2>Datos personales que tratamos</h2>
+<h3>Cuando nos escribes (formulario, correo o WhatsApp)</h3>
+<ul><li><b>Identificación y contacto:</b> nombre, correo electrónico y, si decides darlo, teléfono o WhatsApp.</li>
+<li><b>Información de tu proyecto:</b> nombre de tu marca o empresa, ciudad y país (opcional), servicios de interés, descripción y objetivos del proyecto, rango de presupuesto (opcional), fecha estimada de inicio (opcional) y enlaces de referencia (opcional).</li>
+<li><b>Registro de aceptación:</b> fecha, hora y zona horaria del envío, versión de los documentos que aceptaste, el texto exacto de cada casilla y su estado, identificador de la solicitud y página desde la que la enviaste. Para seguridad y prevención de abuso también registramos una huella cifrada de tu dirección IP (no la dirección completa) y el tipo de navegador.</li></ul>
+<h3>Solo si contratas un servicio</h3>
+<ul><li><b>Datos fiscales</b> para emitir tu comprobante (CFDI): nombre o razón social, RFC, régimen fiscal, código postal y domicilio fiscal, y uso del CFDI.</li>
+<li><b>Datos de pago:</b> comprobantes de transferencia que nos envíes. Pueden contener datos financieros (banco, parte de una cuenta). No pedimos ni guardamos números de tarjeta, contraseñas ni claves bancarias.</li></ul>
+<h3>Datos que no pedimos</h3><p>No solicitamos datos personales <b>sensibles</b> (por ejemplo, salud, origen étnico, creencias religiosas o preferencias sexuales). Te pedimos no incluirlos en tus mensajes.</p>
+<h3>Clasificación</h3><ul><li><b>Ordinarios:</b> identificación, contacto, proyecto y registro técnico.</li><li><b>Patrimoniales o financieros:</b> los que puedan aparecer en comprobantes de pago. Se tratan solo para la relación contractual (artículos 7 y 9 de la ley).</li><li><b>Sensibles:</b> ninguno.</li></ul></section>
+
+<section><h2>Finalidades</h2>
+<h3>Finalidades necesarias (para atender tu solicitud y prestar el servicio)</h3>
+<ol><li>Responder tu solicitud de información o cotización.</li><li>Elaborar cotizaciones y, si contratas, prestar el servicio, entregar archivos y dar seguimiento.</li><li>Facturar y cumplir obligaciones fiscales y legales.</li><li>Conservar evidencia de la aceptación de los Términos y Condiciones y del conocimiento de este aviso.</li><li>Proteger el sitio contra spam, fraude y uso abusivo.</li></ol>
+<h3>Finalidades secundarias (solo si las autorizas)</h3>
+<ol><li>Enviarte novedades, promociones o contenido de MEXCY STUDIO por correo electrónico o WhatsApp.</li></ol>
+<p>Las finalidades secundarias requieren que marques la casilla opcional del formulario. No marcarla <b>no</b> afecta tu solicitud. Puedes retirar esa autorización en cualquier momento escribiendo a mexcystudio@gmail.com con el asunto “Baja de comunicaciones”, o respondiendo “BAJA” al mensaje recibido.</p>
+<p>No mostraremos tu nombre, opinión o proyecto en nuestro sitio o redes sin tu autorización expresa y por separado.</p></section>
+
+<section><h2>Con quién compartimos tus datos</h2>
+<h3>Transferencias</h3><p>No vendemos ni transferimos tus datos personales a terceros para sus propios fines. Solo los comunicaríamos a autoridades cuando una ley o una orden lo exija (artículo 36 de la ley).</p>
+<h3>Encargados (proveedores que tratan datos por cuenta nuestra)</h3>
+<p>Para operar usamos proveedores tecnológicos que tratan datos únicamente para prestarnos su servicio y bajo nuestras instrucciones:</p>
+<ul><li>Alojamiento del sitio y funciones de envío del formulario: <mark class="pend">PENDIENTE DE VALIDACIÓN · proveedor final; configuración prevista: Cloudflare, Inc. (Cloudflare Pages)</mark></li>
+<li>Base de datos para solicitudes y registros de aceptación: <mark class="pend">PENDIENTE DE VALIDACIÓN · proveedor final; configuración prevista: Supabase, Inc.</mark></li>
+<li>Envío del correo que nos notifica tu solicitud: <mark class="pend">PENDIENTE DE VALIDACIÓN · proveedor final; configuración prevista: Resend</mark></li>
+<li>Bandeja de correo del estudio: Google (Gmail), en la cuenta mexcystudio@gmail.com.</li>
+<li>Mensajería, si nos contactas por WhatsApp: WhatsApp (Meta).</li></ul>
+<p>Algunos de estos proveedores pueden almacenar información en servidores fuera de México. <mark class="pend">PENDIENTE DE VALIDACIÓN · confirmar ubicación de servidores de cada proveedor y contratos o términos de tratamiento de datos</mark></p></section>
+
+<section><h2>Cómo protegemos tus datos</h2>
+<p>Aplicamos medidas administrativas, técnicas y físicas (artículo 18 de la ley), entre ellas: conexión cifrada (HTTPS), base de datos sin acceso público y con acceso restringido al personal autorizado, registros de aceptación que no se pueden modificar ni borrar desde el sitio, claves de servicio guardadas fuera del código del sitio, recolección mínima de datos técnicos y copias de seguridad periódicas. Si ocurre una vulneración que afecte de forma significativa tus derechos, te lo informaremos de inmediato (artículo 19).</p></section>
+
+<section><h2>Conservación</h2><ul>
+<li>Solicitudes que no se convierten en proyecto: 1 mes después del último contacto; después se eliminan.</li>
+<li>Proyectos contratados y datos fiscales: durante la relación y por los plazos que exigen las leyes fiscales y mercantiles.</li>
+<li>Registros de aceptación: mientras sean necesarios para acreditar el cumplimiento y atender posibles reclamaciones, conforme a los plazos de prescripción aplicables. <mark class="pend">PENDIENTE DE VALIDACIÓN · plazo exacto con asesoría jurídica</mark></li></ul></section>
+
+<section><h2>Derechos ARCO y cómo ejercerlos</h2>
+<p>Tienes derecho a <b>Acceder</b> a tus datos, <b>Rectificarlos</b> si son inexactos, <b>Cancelarlos</b> y <b>Oponerte</b> a su tratamiento para fines específicos (artículos 21 a 34 de la ley). Ejercerlos es gratuito; solo podrían cobrarse gastos de envío o reproducción, si los hubiera.</p>
+<h3>Procedimiento</h3><ol>
+<li>Envía un correo a <b>mexcystudio@gmail.com</b> con el asunto “Derechos ARCO”.</li>
+<li>Incluye: tu nombre y un medio para responderte; un documento que acredite tu identidad (o la de tu representante y el documento que lo faculte); la descripción clara de los datos y del derecho que quieres ejercer; y cualquier dato que nos ayude a localizarlos. Para rectificación, indica la corrección y, si aplica, el documento que la respalde.</li>
+<li>Te responderemos en un máximo de <b>20 días</b>, plazo que podrá ampliarse una sola vez por un periodo igual cuando se justifique. Si procede, haremos efectivo el derecho dentro de los <b>15 días</b> siguientes a la respuesta.</li></ol>
+<p>Si no estás de acuerdo con la respuesta, puedes iniciar un procedimiento de protección de derechos ante la Secretaría Anticorrupción y Buen Gobierno, autoridad competente en materia de protección de datos personales.</p></section>
+
+<section><h2>Revocación del consentimiento y limitación del uso</h2>
+<p>Puedes revocar tu consentimiento en cualquier momento, sin efectos retroactivos, con el mismo procedimiento de derechos ARCO. Ten en cuenta que no podremos dejar de tratar los datos que sean necesarios para cumplir una obligación legal o un contrato vigente contigo.</p>
+<p>Para limitar el uso de tus datos con fines comerciales puedes: no marcar la casilla opcional; pedir tu baja en cualquier momento; e inscribirte en el Registro Público para Evitar Publicidad (REPEP) de PROFECO.</p></section>
+
+<section><h2>Cookies y tecnologías similares</h2><p>Este sitio no utiliza cookies de rastreo ni de publicidad. Consulta el detalle en la <a href="#cookies">Política de Cookies</a>.</p></section>
+
+<section><h2>Cambios a este aviso</h2><p>Cualquier cambio se publicará en esta página con su nueva versión y fecha. Si el cambio implica nuevas finalidades que requieran tu consentimiento, te lo pediremos antes de aplicarlas. Los registros de aceptación anteriores se conservan sin modificarse, con la versión que estaba vigente cuando los otorgaste.</p></section></template>
+<template id="doc-cookies" data-title="Política de Cookies"><header class="lg-head"><p class="label lg-kick">Información legal · 03</p><h1 class="lg-title">Política de Cookies</h1>
+<p class="lg-meta label">Versión 1.0 · Última actualización: 8 de diciembre de 2026</p>
+<div class="lg-note"><b>Documento en revisión.</b> Contiene datos marcados como <span class="pend-s">PENDIENTE DE VALIDACIÓN</span> que MEXCY STUDIO debe proporcionar, y debe revisarlo una persona abogada antes de considerarse definitivo. Las secciones sin marca describen la forma real en que hoy funciona el sitio.</div></header>
+<section><h2>Qué son las cookies y tecnologías similares</h2><p>Las cookies son pequeños archivos que un sitio guarda en tu navegador. Existen tecnologías parecidas, como el almacenamiento local (<i>localStorage</i>), los píxeles o las balizas web, que también pueden recordar información o rastrear la navegación.</p></section>
+
+<section><h2>Resultado de la auditoría técnica</h2>
+<p>Revisamos el código del sitio y las conexiones que realiza al cargarse (auditoría del 8 de diciembre de 2026). Este es el resultado real:</p>
+<div class="lg-table"><table><thead><tr><th>Tecnología</th><th>Tipo</th><th>Proveedor</th><th>Finalidad</th><th>Duración</th><th>Datos</th></tr></thead><tbody>
+<tr><td><code>mexcy-consent</code> (almacenamiento local)</td><td>Propia · estrictamente necesaria</td><td>MEXCY STUDIO</td><td>Recordar tu elección sobre cookies para no volver a preguntarte.</td><td>Hasta que la borres o cambie la versión de esta política (máximo 12 meses)</td><td>Tu elección por categoría, versión y fecha. No contiene datos de identificación.</td></tr>
+<tr><td>Tipografías del sitio</td><td>Propias (alojadas en nuestro servidor)</td><td>MEXCY STUDIO</td><td>Mostrar el texto con la tipografía del estudio.</td><td>No guarda nada</td><td>Ninguno. No hay conexión con servicios de terceros.</td></tr>
+</tbody></table></div>
+<p>No encontramos <b>cookies de terceros</b>, <b>cookies analíticas</b>, <b>cookies publicitarias</b>, <b>píxeles</b> ni <b>herramientas de seguimiento</b>. Los enlaces a WhatsApp e Instagram son enlaces normales: esas plataformas solo instalan sus propias cookies si decides visitarlas.</p>
+<p>El proveedor de alojamiento puede registrar datos técnicos de acceso (por ejemplo, la dirección IP y la fecha) en sus registros de servidor por razones de seguridad. <mark class="pend">PENDIENTE DE VALIDACIÓN · confirmar con el proveedor de alojamiento final si instala cookies propias</mark></p></section>
+
+<section><h2>Categorías y consentimiento</h2>
+<ul><li><b>Estrictamente necesarias.</b> Indispensables para que el sitio funcione o para recordar tu elección. Se usan sin pedir consentimiento, porque no se emplean para identificarte ni para fines secundarios; te informamos de ellas en esta política.</li>
+<li><b>Preferencias, analíticas y publicitarias.</b> Hoy no utilizamos ninguna. Si en el futuro incorporamos alguna, permanecerá <b>bloqueada</b> hasta que la actives en el panel de configuración; las casillas aparecen siempre desmarcadas.</li></ul>
+<p>Si alguna tecnología futura recopila datos personales, lo indicaremos en esta política y en el <a href="#privacidad">Aviso de Privacidad</a>, junto con la forma de desactivarla, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y a los Lineamientos del Aviso de Privacidad (DOF, 17 de enero de 2013).</p></section>
+
+<section><h2>Cómo cambiar o retirar tu elección</h2><p>En cualquier momento puedes abrir <button type="button" class="lg-linkbtn" data-cookie-open>Configuración de cookies</button>, que también está en el pie de página. Además puedes borrar el almacenamiento del sitio desde la configuración de tu navegador.</p></section>
+
+<section><h2>Cambios</h2><p>Actualizaremos esta política cuando cambien las tecnologías que usa el sitio. Si cambia su versión, volveremos a pedirte tu elección.</p></section></template>
+<template id="doc-cancelaciones" data-title="Cancelaciones y Reembolsos"><header class="lg-head"><p class="label lg-kick">Información legal · 04</p><h1 class="lg-title">Política de Cancelaciones y Reembolsos</h1>
+<p class="lg-meta label">Versión 1.1 · Última actualización: 8 de diciembre de 2026</p>
+<div class="lg-note"><b>Documento en revisión.</b> Contiene datos marcados como <span class="pend-s">PENDIENTE DE VALIDACIÓN</span> que MEXCY STUDIO debe proporcionar, y debe revisarlo una persona abogada antes de considerarse definitivo. Las secciones sin marca describen la forma real en que hoy funciona el sitio.</div></header>
+<section><h2>Principios</h2>
+<p>Los servicios de MEXCY STUDIO son creativos y personalizados: al contratarlos reservamos agenda para tu proyecto y comenzamos a trabajar en él. Por eso aplicamos estas reglas:</p>
+<ul><li><b>Los pagos realizados no son reembolsables cuando el cliente decide cancelar.</b> El anticipo (del 30&nbsp;% al 40&nbsp;% del total, según el proyecto) y los pagos posteriores cubren la reserva de agenda, el trabajo realizado y los gastos de terceros.</li>
+<li><b>Cancelar detiene el proyecto.</b> A partir de tu aviso no se generan cobros por etapas que no hayan iniciado.</li>
+<li><b>Recibes lo realizado.</b> Te entregamos los avances de las etapas cubiertas por tus pagos, en el estado en que se encuentren.</li>
+<li><b>Tus derechos legales prevalecen.</b> Esta política no limita los derechos de revocación, devolución o bonificación que te reconoce la Ley Federal de Protección al Consumidor. Los casos en que sí procede una devolución se explican más abajo.</li></ul></section>
+
+<section><h2>Qué pasa si cancelas</h2>
+<div class="lg-table"><table><thead><tr><th>Momento</th><th>Qué ocurre</th></tr></thead><tbody>
+<tr><td>Antes de iniciar el trabajo</td><td>El proyecto se cancela sin cobros adicionales. El anticipo no se reembolsa, salvo que ejerzas el derecho de revocación descrito abajo.</td></tr>
+<tr><td>Durante el proyecto</td><td>El trabajo se detiene. Lo pagado no se reembolsa, no se cobran las etapas que no hayan iniciado y recibes los avances de las etapas cubiertas por tus pagos.</td></tr>
+<tr><td>Después de la entrega final</td><td>El servicio ya está prestado, por lo que no aplica la cancelación. Conservas tu derecho a reclamar si algo no se entregó conforme a lo pactado.</td></tr>
+</tbody></table></div>
+<p>Los derechos sobre trabajo no pagado no se transmiten. Las propuestas no seleccionadas siguen siendo de MEXCY STUDIO.</p></section>
+
+<section><h2>Casos en que sí procede una devolución</h2>
+<ul><li><b>Revocación en contrataciones a distancia.</b> Si contrataste fuera de un establecimiento (por internet, correo o WhatsApp), la Ley Federal de Protección al Consumidor prevé que puedes revocar tu consentimiento dentro de los cinco días hábiles siguientes a la contratación, sin responsabilidad alguna (artículo 56). Avísanos por escrito dentro de ese plazo. <mark class="pend">PENDIENTE DE VALIDACIÓN · confirmar con asesoría jurídica los supuestos y montos en que aplica, conforme a los artículos 51 a 56 de la LFPC</mark></li>
+<li><b>Incumplimiento de MEXCY STUDIO.</b> Si la cancelación se debe a un incumplimiento o a un retraso grave imputable a nosotros, se devuelve lo pagado por la parte del servicio que no se prestó.</li>
+<li><b>Servicio no prestado conforme a lo pactado.</b> Lo corregimos sin costo y, si no es posible, aplicamos la devolución o bonificación que establece la ley.</li></ul></section>
+
+<section><h2>Particularidades por servicio</h2>
+<div class="lg-table"><table><thead><tr><th>Servicio</th><th>Qué recibes si cancelas</th></tr></thead><tbody>
+<tr><td>Branding, administración de marca, ilustración, creación de personajes, packaging, diseño de producto y animación</td><td>Los avances de las etapas cubiertas por tus pagos (brief, moodboard, bocetos, propuestas o archivos), en el estado en que se encuentren.</td></tr>
+<tr><td>Cerámica, objetos de marca 3D e impresión 3D</td><td>Las piezas o modelos realizados hasta el aviso. Los materiales y el tiempo de horno o de máquina ya utilizados no son recuperables.</td></tr>
+<tr><td>Contenido digital y redes sociales (servicio recurrente)</td><td>Puedes cancelar por el mismo medio en que contrataste. El periodo ya pagado no se reembolsa y no se generan cargos posteriores.</td></tr>
+</tbody></table></div></section>
+
+<section><h2>Cómo solicitar una cancelación</h2>
+<ol><li>Escribe a <b>mexcystudio@gmail.com</b> o por WhatsApp al <b>+52 639 190 6547</b>.</li>
+<li>Incluye tu nombre o el de tu empresa, el proyecto o cotización, la fecha de contratación y, si aplica, el motivo.</li>
+<li>Confirmaremos la recepción en un máximo de <mark class="pend">PENDIENTE DE VALIDACIÓN · días hábiles; propuesta: 3</mark> y te enviaremos el estado del proyecto y los archivos que te corresponden.</li>
+<li>Cuando proceda una devolución por los casos anteriores, se realizará por transferencia bancaria en un máximo de <mark class="pend">PENDIENTE DE VALIDACIÓN · días hábiles; propuesta: 15</mark>.</li></ol>
+<p>Estos plazos internos no reducen los plazos que establece la ley. Si no estás de acuerdo con el resultado, puedes acudir a la Procuraduría Federal del Consumidor (PROFECO).</p></section></template>
+<script>
+/* Respaldo independiente del aviso de cookies: no depende del script principal */
+(function(){ function has(){ try{ var v=JSON.parse(localStorage.getItem('mexcy-consent')||'null'); return !!(v&&v.v==='1.1'); }catch(e){ return false; } }
+  setTimeout(function(){ if(window.__mexcyCk||has()) return; var c=document.getElementById('ck'); if(!c) return; c.hidden=false; c.classList.add('on');
+    c.addEventListener('click',function(e){ var b=e.target.closest('[data-ck]'); if(!b||window.__mexcyCk) return; var a=b.getAttribute('data-ck');
+      if(a==='all'||a==='none'){ var v=a==='all'; try{ localStorage.setItem('mexcy-consent',JSON.stringify({v:'1.1',fecha:new Date().toISOString(),categorias:{preferencias:v,analiticas:v,publicitarias:v}})); }catch(_){} c.hidden=true; }
+      else if(a==='cfg'){ location.hash='cookies'; } }); },9000); })();
+</script>
+<div class="toast" id="toast" data-hide="true" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+"use strict";
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NS='http://www.w3.org/2000/svg';
+document.documentElement.lang='es';
+$$('.yr').forEach(e=>e.textContent=new Date().getFullYear());
+
+/* ISOTIPO OFICIAL: trazos del SVG original, sin alterar */
+const ISO_PATHS=["M389.64,646.04l-219.9,154.75v-270.65c12.6,20.27,28.31,38.96,47.03,55.3,44.92,39.22,102.45,60.84,162.02,60.84,3.62,0,7.23-.08,10.85-.24Z","M507.07,565.79c-77.63,60.1-189.38,58.98-266.11-8.05-76.73-67.05-92.87-177.63-43.76-262.62l89.97,78.59v156.43l99.18-69.81,120.72,105.46Z","M690.36,646.04l219.9,154.75v-270.65c-12.6,20.27-28.31,38.96-47.03,55.3-44.92,39.22-102.45,60.84-162.02,60.84-3.62,0-7.23-.08-10.85-.24Z","M572.93,565.79c77.63,60.1,189.38,58.98,266.11-8.05,76.73-67.05,92.87-177.63,43.76-262.62l-89.97,78.59v156.43s-99.18-69.81-99.18-69.81l-120.72,105.46Z"];
+$$('svg[data-iso]').forEach(svg=>{ ISO_PATHS.forEach((d,i)=>{ const p=document.createElementNS(NS,'path'); p.setAttribute('d',d); if(svg.dataset.acc && (i===1||i===3)) p.classList.add('acc'); svg.appendChild(p); }); });
+const isoSvg=()=>`<svg viewBox="165 290 750 515" aria-hidden="true">${ISO_PATHS.map(d=>`<path d="${d}"/>`).join('')}</svg>`;
+
+/* CONTENIDO (todo proviene de los archivos de MEXCY) */
+const IMG='assets/img/';
+const src=(k,s='s')=>`${IMG}${k}-${s}.webp`;
+const LW={"be-dorso":2400,"be-duo":2400,"be-rojo":2400,"be-trio":2400,"be-verde":2400,"bh-gafetes":2400,"bh-poster":1600,"bo-gafete":1600,"bo-par":1600,"bo-story":1600,"bo-view1":2400,"bo-view2":2400,"bo-view4":2400,"rm-cajas":2400,"rm-gato":1600,"rm-gorra":2400,"rm-mandil":2400,"rm-menu":2400,"rm-pizza":2400,"rm-poster":2400,"rm-poster2":2400,"rm-rm":2400,"rm-sello":2400,"rm-ventana":2400,"ta-bolsa":1600,"ta-cara":1600,"ta-logo":1600,"ta-menu":1600,"ta-patron":1600,"ta-peluches":1600,"ta-pines":1600,"ta-playera":1600,"ta-tarjetas":1600,"ta-tipos":1600,"vi-botella":1600,"vi-botellas":2400,"vi-ilus-1":1600,"vi-ilus-3":1600,"vi-ilustracion":1600,"vi-post-2":1600,"vi-post-3":1600,"ma-cartel":2400,"ma-poster":1600,"rm-manual-1":2400,"rm-manual-12":2400,"rm-manual-16":2400,"rm-manual-20":2400,"rm-manual-23":2400,"rm-manual-30":2400,"be-mosaico":1600,"ma-collage":1600};
+const AR={"vi-post-3":0.8,"bh-poster":0.7726,"rm-gato":0.6667,"vi-botellas":1.5,"ta-playera":0.8,"be-dorso":1.5,"bo-view4":1.5,"ta-bolsa":0.8,"rm-poster":1.3333,"vi-post-2":0.8,"ma-cartel":1.1294,"rm-cajas":1.3333,"rm-manual-16":1.4143,"bo-view2":1.5,"bo-view1":1.5,"bh-gafetes":1.5,"be-mosaico":1.7778,"bo-par":0.818,"rm-menu":1.3333,"rm-ventana":1.5219,"bo-gafete":0.818,"be-trio":1.3333,"rm-manual-12":1.4143,"rm-manual-30":1.4143,"vi-ilus-1":0.8,"ma-collage":1.7778,"ta-patron":0.8,"be-rojo":1.5,"rm-manual-23":1.4143,"rm-pizza":1.3333,"rm-poster2":1.3333,"vi-ilus-3":0.8,"ta-logo":0.8,"rm-sello":1.5,"vi-ilustracion":0.8,"rm-mandil":1.3333,"rm-gorra":1.5,"bo-story":0.5626,"ta-cara":0.8,"rm-manual-20":1.4143,"ma-poster":0.648,"be-verde":1.5,"rm-rm":1.5,"ta-peluches":0.8,"be-duo":1.3333,"vi-botella":0.8,"ta-tarjetas":0.8,"ta-tipos":0.8,"ta-pines":0.8,"rm-manual-1":1.4143,"ta-menu":0.8};
+const srcset=k=>`${src(k)} 820w, ${src(k,'l')} ${LW[k]||1600}w`;
+const img=(k,alt,cls='',sizes='(max-width:820px) 100vw, 50vw')=>`<img class="${cls}" src="${src(k)}" srcset="${srcset(k)}" sizes="${sizes}" loading="lazy" decoding="async" alt="${esc(alt)}">`;
+const PROJECTS=[
+ {id:'real-maestre',t:'Real Maestre',client:'Real Maestre · Restaurante (Est. 2026)',cats:['Branding','Packaging','Ilustración'],
+  desc:'Identidad completa para Real Maestre, restaurante de pizza artesanal: logotipo con variantes, isotipo del gato, manual de marca y un sistema de aplicaciones que va de la caja de pizza a la señalética.',
+  deliver:['Logotipo principal y 3 variantes','Isotipo del gato','Manual de marca (40 páginas)','Cajas de pizza, menú y sellos','Mandil, gorra, pósters y ventana'],
+  quote:{text:'Me gustó mucho la atención personalizada y la apertura para realizar las modificaciones que fui solicitando durante el proceso. Trabajar en una identidad propia hace una gran diferencia.',by:'Alberto Payán',brand:'Real Maestre'},
+  cover:'rm-poster',preview:['rm-cajas','rm-gato','rm-menu','rm-sello'],
+  gallery:[['rm-poster','Pósters de Real Maestre en una pared de azulejo'],['rm-cajas','Cajas de pizza en dos colores'],['rm-menu','Menú elegante sobre un plato'],['rm-mandil','Mandil con el logotipo'],['rm-gorra','Gorra con el isotipo del gato'],['rm-gato','Letrero del gato en fachada'],['rm-ventana','Logotipo en ventana'],['rm-rm','Monograma RM en relieve'],['rm-sello','Sello El toque artesanal'],['rm-pizza','Caja de pizza'],['rm-poster2','Póster en versión clara'],['rm-manual-1','Portada del manual de marca'],['rm-manual-12','Manual: aplicaciones de color'],['rm-manual-16','Manual: paleta'],['rm-manual-20','Manual: sellos'],['rm-manual-23','Manual: ilustración del gato'],['rm-manual-30','Manual: contenido para redes']]},
+ {id:'tamalita',t:'Tamalita',client:'Tamalita · Tamalitos mexas',cats:['Branding','Ilustración','Contenido digital'],
+  desc:'Identidad, personajes y sistema de contenido para Tamalita: una familia de tamalitos ilustrados que vive en el menú, las redes, las tarjetas de lealtad, la bolsa, la playera, los peluches y los pines.',
+  deliver:['Logotipo y personajes','Posts para Instagram','Menú y tarjetas de lealtad','Bolsa y playera','Peluches y pines'],
+  cover:'ta-patron',preview:['ta-logo','ta-playera','ta-patron','ta-peluches'],
+  gallery:[['ta-playera','Playera con personaje de Tamalita'],['ta-logo','Logotipo de Tamalita'],['ta-cara','Personaje en amarillo'],['ta-patron','Patrón de personajes'],['ta-menu','Menú de Tamalita'],['ta-tipos','Tipos de tamales y sus personajes'],['ta-tarjetas','Tarjetas de lealtad'],['ta-bolsa','Bolsa de Tamalita'],['ta-peluches','Peluches de personajes'],['ta-pines','Pines de Tamalita']]},
+ {id:'beltran',t:'Beltrán',client:'Beltrán · Nuez selecta',cats:['Packaging','Branding','Ilustración'],
+  desc:'Packaging para la línea de nueces garapiñadas de Beltrán: cuatro sabores (clásicas, bizcocho, especias y café) con personaje ilustrado y un sistema de color que distingue cada variedad.',
+  deliver:['Empaque por sabor','Personaje ilustrado','Sistema de color','Información nutrimental'],
+  cover:'be-mosaico',preview:['be-trio','be-rojo','be-duo','be-verde'],
+  gallery:[['be-mosaico','Empaques de Beltrán sobre fondos de color'],['be-trio','Tres sabores de Beltrán'],['be-duo','Clásicas y café'],['be-verde','Reverso del empaque'],['be-rojo','Empaque de bizcocho'],['be-dorso','Reverso de los empaques']]},
+ {id:'mashaka',t:'Mashaka',client:'Mashaka',cats:['Branding','Ilustración'],
+  desc:'Piezas de identidad para Mashaka: el cartel “Guía básica para rastrear seres extraterrestres” y la aplicación de la marca en gran formato, con rojo intenso y un personaje de perfil.',
+  deliver:['Cartel de evento','Aplicación de marca en gran formato'],
+  quote:{text:'Mexcy me hizo sentir acompañada desde el primer día, gracias a su excelente organización y atención. Aunque anteriormente había contratado servicios de branding, nada se compara con la calidad del servicio que ofrece Mexcy.',by:'Mizxy Kareli',brand:'Mashaka'},
+  cover:'ma-collage',preview:['ma-cartel','ma-poster','ma-collage'],
+  gallery:[['ma-collage','Piezas de Mashaka'],['ma-poster','Cartel Guía básica para rastrear seres extraterrestres'],['ma-cartel','Marca Mashaka en gran formato']]},
+ {id:'vino-raramuri',t:'Vino Rarámuri',client:'Etiqueta de vino',cats:['Ilustración','Packaging','Contenido digital'],
+  desc:'Ilustración inspirada en la cultura rarámuri, aplicada a una etiqueta de vino y a una serie de publicaciones para redes.',
+  deliver:['Ilustración principal','Etiqueta de vino','Serie de posts'],
+  cover:'vi-botellas',preview:['vi-ilustracion','vi-botellas','vi-botella','vi-post-2'],
+  gallery:[['vi-botellas','Botellas con la etiqueta rarámuri'],['vi-botella','Detalle de la etiqueta'],['vi-ilustracion','Ilustración rarámuri'],['vi-ilus-1','Ilustración, versión 1'],['vi-ilus-3','Ilustración, versión 3'],['vi-post-2','Post de la etiqueta'],['vi-post-3','Post de la etiqueta, detalle']]},
+ {id:'bon-appetit',t:'Bon Appétit',client:'ISAD Jornadas · Lynko',cats:['Ilustración'],
+  desc:'Ilustración maximalista para las jornadas ISAD con Lynko, aplicada a gafetes y a una pieza vertical para historias.',
+  deliver:['Ilustración principal','Gafetes frente y vuelta','Historia vertical'],
+  cover:'bo-view2',preview:['bo-gafete','bo-view1','bo-par','bo-view4'],
+  gallery:[['bo-gafete','Gafete Bon Appétit'],['bo-par','Gafetes frente y vuelta'],['bo-story','Historia vertical Bon Appétit'],['bo-view1','Gafetes colgando'],['bo-view2','Gafetes, vista lateral'],['bo-view4','Gafete en perspectiva']]},
+ {id:'bar-hopping',t:'Bar Hopping',client:'Chihuahua · ISAD · Lynko',cats:['Ilustración'],
+  desc:'Cartel ilustrado y gafetes para el Bar Hopping de Chihuahua, en línea negra sobre amarillo.',
+  deliver:['Cartel ilustrado','Gafetes'],
+  cover:'bh-gafetes',preview:['bh-poster','bh-gafetes'],
+  gallery:[['bh-poster','Cartel Bar Hopping Chihuahua'],['bh-gafetes','Gafetes de Bar Hopping']]},
+];
+const FEATURED=[{i:0,a:'rm-cajas',b:'rm-gato',cls:'f1'},{i:1,a:'ta-logo',b:'ta-playera',cls:'f2'},{i:2,a:'be-trio',b:'be-rojo',cls:'f3'}];
+const CATS=['Todo','Branding','Packaging','Ilustración','Contenido digital'];
+const SERVICES=[
+ {t:'Branding de marca',d:'Desarrollamos una marca nueva que no solo represente tu sueño, sino que impulse el crecimiento y la proyección de tu negocio.',tags:['Logotipo principal','Variantes','Moodboard','Manual de marca'],media:[['rm-manual-12','Manual de marca de Real Maestre'],['ta-logo','Logotipo de Tamalita']]},
+ {t:'Administración de marca',isNew:true,d:'Gestión estratégica y creativa de la identidad de una marca para mantenerla consistente y fortalecer su posicionamiento.',tags:['Comunicación visual','Consistencia gráfica','Dirección de contenido','Organización de recursos'],media:[],g:'Administración de marca'},
+ {t:'Diseño de producto',isNew:true,d:'Desarrollamos soluciones de diseño de producto que conectan funcionalidad, estética y experiencia de usuario. Transformamos ideas en propuestas tangibles mediante conceptualización, diseño, análisis y desarrollo visual.',tags:['Conceptualización','Diseño','Análisis','Desarrollo visual'],media:[],g:'Diseño de producto'},
+ {t:'Cerámica',isNew:true,d:'Exploramos las posibilidades creativas de la cerámica mediante el diseño y desarrollo de piezas, objetos y propuestas tridimensionales que combinan expresión artística, materialidad y funcionalidad.',tags:['Piezas','Objetos','Materialidad','Tridimensional'],media:[],g:'Cerámica'},
+ {t:'Packaging',d:'Creación de packaging para implementaciones como cajas, latas, impresiones en tela, merch y más.',tags:['Cajas','Latas','Etiquetas','Merch'],media:[['be-trio','Empaques de Beltrán'],['rm-cajas','Cajas de Real Maestre']]},
+ {t:'Ilustración',d:'Ilustración vectorial para diferentes implementaciones: murales, packaging, uso digital y más.',tags:['Vectorial','Murales','Packaging','Digital'],media:[['vi-ilustracion','Ilustración rarámuri'],['bh-poster','Cartel Bar Hopping']]},
+ {t:'Creación de personajes',isNew:true,d:'Desarrollo conceptual y visual de personajes para marcas, productos, proyectos creativos y experiencias digitales.',tags:['Personalidad','Construcción visual','Expresiones y poses','Universos gráficos'],media:[['ta-cara','Personaje de Tamalita'],['ta-tipos','Familia de personajes de Tamalita']]},
+ {t:'Contenido digital',d:'Creación de 5 posts y 2 reels a la semana, con manejo de redes y su optimización.',tags:['Posts','Reels','Manejo de redes'],media:[['ta-menu','Post de Tamalita'],['ta-tipos','Post de Tamalita']]},
+ {t:'Objetos de marca 3D',d:'Creación de objetos en 3D para el uso de la marca: llaveros, sellos, servilleteros, personajes, estatuillas y más. El costo varía según las piezas a imprimir.',tags:['Personajes','Llaveros','Sellos','Estatuillas'],media:[['ta-peluches','Peluches de Tamalita']]},
+ {t:'Impresión 3D',isNew:true,d:'Producción de objetos y piezas mediante impresión tridimensional, del modelo listo para imprimir al prototipo o producto físico.',tags:['Preparación de modelos','Optimización','Revisión de geometrías','Prototipos'],media:[],g:'Impresión 3D'},
+ {t:'Fotografía',d:'Toma y edición de 15 fotografías para implementaciones físicas o digitales. Sesión de producto, lugar o personal.',tags:['Producto','Lugar','Personal','Edición'],media:[],g:'Fotografía'},
+ {t:'Naming',d:'Investigación y selección de nombres legales para la comercialización de la marca, indagando y creando con la mejor opción.',tags:['Investigación','Selección','Registro'],media:[],g:'Naming'},
+ {t:'Tarjetas de presentación',d:'Creación de tarjetas de presentación para la marca.',tags:['Diseño','Impresión'],media:[['ta-tarjetas','Tarjetas de Tamalita']]},
+];
+const STEPS=[
+ {t:'Brief digital',d:'A partir del cuestionario compartido y la comunicación previa, desarrollamos un brief digital estructurado para analizar y definir los componentes gráficos de tu proyecto.',time:'2 horas'},
+ {t:'Limpieza',d:'Curaduría estratégica de la información para seleccionar los elementos clave de tu marca, junto con un análisis gráfico del diseñador a cargo.',time:'1 hora'},
+ {t:'Entrevista inicial',d:'Una entrevista con el diseñador a cargo para validar la información, hacer ajustes y profundizar con preguntas estratégicas.',time:'1 hora'},
+ {t:'Primeras propuestas',d:'Con la información recabada desarrollamos hasta dos propuestas de logotipo, la base para construir tu marca.',time:'1 semana'},
+ {t:'Manual de marca',d:'Desarrollamos tu manual de marca e identidad a partir del logotipo seleccionado, con lineamientos claros para su aplicación.',time:'1 semana'},
+ {t:'Entrega',d:'Entregamos el proyecto por Dropbox o correo: tu manual de marca en PDF y el moodboard con alternativas visuales.',time:'1 hora',end:true},
+];
+const QUOTES=[
+ {text:'Mexcy me hizo sentir acompañada desde el primer día, gracias a su excelente organización y atención. Me ayudaron a dar orden a todo el contenido que llevaba, brindándome orientación, paciencia y la tranquilidad necesaria para expresar mis ideas sin preocupaciones.',by:'Mizxy Kareli',brand:'Mashaka'},
+ {text:'No solo ellos diseñan, realmente se involucran en cada proyecto. En MEXCY se nota el compromiso por entender los sueños del cliente y transformarlos en marcas con impacto, cuidando cada detalle y trabajando en equipo para lograr resultados únicos.',by:'Fernando García',brand:'Archie’s'},
+ {text:'Me gustó mucho la atención personalizada y la apertura para realizar las modificaciones que fui solicitando durante el proceso. También considero un gran plus la orientación para poder administrar y utilizar correctamente la marca una vez terminado el proyecto.',by:'Alberto Payán',brand:'Real Maestre'},
+];
+const TEAM=[
+ {name:'Adrien Sepúlveda',role:'Director creativo y diseñador gráfico',skills:['Dirección creativa','Supervisión de proyectos','Diseño gráfico','Propuestas visuales'],text:'Dirige la visión creativa del estudio, supervisa los proyectos y desarrolla propuestas visuales, manteniendo la coherencia visual de MEXCY.'},
+ {name:'Katia Reyes',role:'Diseñadora gráfica',skills:['Branding','Ilustración','Conceptualización'],text:'Responsable del desarrollo de identidades visuales, la exploración conceptual y la construcción de lenguajes gráficos.'},
+ {name:'Sofía Monárrez',role:'Creación de contenido y branding',skills:['Creación de contenido','Análisis de mercado','Branding'],text:'Desarrolla estrategias de contenido, analiza oportunidades de mercado y participa en la construcción estratégica de marcas.'},
+ {name:'Lili Gómez',role:'Diseñadora gráfica',skills:['Branding','Ilustración','Creación de contenido','Motion graphics'],text:'Desarrolla propuestas gráficas, ilustraciones, contenido visual y recursos audiovisuales en movimiento.'},
+ {name:'Amelie Velo',role:'Diseñadora de producto',skills:['Diseño de producto','Análisis espacial','Identificación de problemas','Soluciones espaciales para marcas'],text:'Analiza necesidades espaciales y desarrolla propuestas de diseño que conectan los productos, las marcas y sus entornos.'},
+ {name:'Yazel',role:'Diseño e impresión 3D',skills:['Diseño 3D','Impresión 3D','Optimización de modelos','Análisis de marca aplicado al producto'],text:'Desarrolla propuestas tridimensionales, optimiza modelos y explora aplicaciones físicas de la identidad de marca.'},
+].map((m,i)=>({...m,img:`assets/team/tim-0${i+1}.webp`}));
+
+/* CARGA: intro con el isotipo animado, barra de progreso real y fundido negro */
+const skipLoader=false;
+/* Intro: video real del isotipo (WebM/MP4, muted + playsinline para autoplay en móvil).
+   Si el navegador bloquea la reproducción o el archivo falla, se muestra el póster estático
+   y la carga termina igual. Nunca se queda atascada: tope de 7 s + rescate del <head>. */
+const TOTAL=3; let loaded=0; const ldBar=$('#ldBar'), ldProg=$('#ldProg');
+let vidK=0; // fracción descargada del video
+function paint(){ if(!ldBar) return; const k=Math.min(1,(loaded+vidK)/TOTAL); ldBar.style.transform=`scaleX(${k.toFixed(3)})`; ldProg.setAttribute('aria-valuenow',Math.round(k*100)); }
+function bump(){ loaded=Math.min(TOTAL,loaded+1); paint(); }
+function ready(){ document.documentElement.classList.remove('loading'); document.documentElement.classList.add('ready'); onScroll(); setTimeout(()=>{ try{ initCookies(); }catch(e){ try{ showCk(); }catch(_){} } },400); }
+if(skipLoader){ const l=$('#loader'); if(l) l.remove(); }
+else{
+  document.documentElement.classList.add('loading');
+  const v=$('#ldIso'); let done=false, vidDone=false, vidCounted=false; const t0=performance.now();
+  const hardStop=setTimeout(finish,7000);
+  const vCount=()=>{ if(vidCounted) return; vidCounted=true; vidK=0; bump(); };
+  const vOver=()=>{ vCount(); vidDone=true; check(); };
+  const fallback=()=>{ if(vidDone) return; v.classList.add('on'); v.pause&&v.pause(); setTimeout(vOver,reduce?0:900); };
+  const heroImg=document.querySelector('#reel img'); if(!heroImg||heroImg.complete) bump(); else { heroImg.addEventListener('load',bump,{once:true}); heroImg.addEventListener('error',bump,{once:true}); }
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(bump,bump);
+  function check(){ if(done||!vidDone||loaded<TOTAL) return; setTimeout(finish,reduce?0:Math.max(0,700-(performance.now()-t0))); }
+  if(!v||typeof v.play!=='function'||reduce){ if(v){ v.removeAttribute('autoplay'); try{ v.pause(); }catch(_){} v.classList.add('on'); } vCount(); setTimeout(vOver,reduce?250:900); }
+  else{
+    v.addEventListener('progress',()=>{ try{ if(v.duration&&v.buffered.length){ vidK=Math.min(.99,v.buffered.end(v.buffered.length-1)/v.duration); paint(); } }catch(_){} });
+    v.addEventListener('canplaythrough',vCount,{once:true});
+    v.addEventListener('playing',()=>v.classList.add('on'),{once:true});
+    v.addEventListener('ended',vOver,{once:true});
+    v.addEventListener('error',fallback,true);           // capta errores de <source>
+    const last=v.querySelector('source:last-of-type'); if(last) last.addEventListener('error',fallback,{once:true});
+    const kick=()=>{ let p; try{ p=v.play(); }catch(_){ fallback(); return; } if(p&&p.catch) p.catch(fallback); };
+    if(v.readyState>=2) kick(); else { v.addEventListener('loadeddata',kick,{once:true}); setTimeout(()=>{ if(v.paused&&!vidDone) kick(); },600); }
+    setTimeout(()=>{ if(!vidDone&&(v.paused||v.readyState<2)) fallback(); },3200);   // video que no arranca
+  }
+  function finish(){ if(done) return; done=true; clearTimeout(hardStop); vidK=0; loaded=TOTAL; paint();
+    const L=$('#loader'); L.classList.add('fade'); setTimeout(()=>{ try{ initCookies(); }catch(_){ try{ showCk(); }catch(__){} } },reduce?0:260);
+    setTimeout(()=>{ L.classList.add('out'); ready(); setTimeout(()=>{ try{ v&&v.pause(); }catch(_){} L.remove(); },760); },reduce?0:520); }
+}
+
+/* MARQUESINA */
+const mqSeq=['Soñemos en grande','Branding','Diseño de producto','Packaging','Ilustración','Cerámica','Contenido digital','Objetos 3D'].map(w=>`<span>${w}</span>`).join('');
+const mq=$('#mq'); mq.innerHTML=mqSeq+mqSeq+mqSeq;
+
+/* NOSOTROS: revelado palabra por palabra */
+(function(el){ const out=[]; const walk=node=>{ [...node.childNodes].forEach(n=>{ if(n.nodeType===3){ const f=document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(t=>{ if(!t) return; if(/^\s+$/.test(t)) f.appendChild(document.createTextNode(t)); else { const w=document.createElement('span'); w.className='w'; const s=document.createElement('span'); s.textContent=t; w.appendChild(s); out.push(s); f.appendChild(w);} }); n.replaceWith(f);} else if(n.nodeType===1) walk(n); }); }; walk(el); out.forEach((s,k)=>s.style.transitionDelay=(k*22)+'ms'); })($('#aboutS'));
+
+/* PORTAFOLIO: recorrido editorial. El proyecto activo es el que cruza el centro de la pantalla */
+const stCards=$('#stCards'), storyEl=$('#story'), stTxt=$('#stTxt');
+const arOf=k=>AR[k]||1.333;
+stCards.innerHTML=PROJECTS.map((p,i)=>{ const cv=p.gallery.find(x=>x[0]===p.cover)||p.gallery[0]; const ar=clamp(arOf(cv[0]),.7,1.78); const mw=ar<1?'64%':ar<1.4?'84%':'100%';
+  const subs=p.preview.filter(k=>k!==cv[0]).slice(0,2);
+  return `<button class="sc" type="button" data-i="${i}" aria-label="${esc(p.t)}: ${esc(p.cats.join(', '))}. Ver proyecto">
+    <span class="sc-cap"><span class="n label">${String(i+1).padStart(2,'0')}</span><b>${esc(p.t)}</b><span class="label">${p.cats.map(esc).join(' · ')}</span></span>
+    <span class="sc-main rv-m" style="--ar:${ar.toFixed(3)};--mw:${mw}"><img src="${src(cv[0])}" srcset="${srcset(cv[0])}" sizes="(max-width:820px) 100vw, 56vw" loading="lazy" decoding="async" alt="${esc(cv[1])}"><span class="sc-tag label">Ver proyecto <svg aria-hidden="true"><use href="#arr-ne"/></svg></span></span>
+    ${subs.length?`<span class="sc-sub" aria-hidden="true">${subs.map((k,j)=>`<span class="rv-m" style="--f:${arOf(k).toFixed(3)};--i:${j+1}"><img src="${src(k)}" loading="lazy" decoding="async" alt=""></span>`).join('')}</span>`:''}
+  </button>`; }).join('');
+const scs=[...stCards.children]; let stCur=-1, stT=null;
+$('#stT').textContent=String(PROJECTS.length).padStart(2,'0');
+function stFill(i){ const p=PROJECTS[i]; $('#stCat').textContent=p.cats.join(' · '); $('#stName').textContent=p.t; $('#stDesc').textContent=p.desc; $('#stTags').innerHTML=p.deliver.slice(0,3).map(d=>`<span>${esc(d)}</span>`).join(''); $('#stN').textContent=String(i+1).padStart(2,'0'); }
+function stSet(i){ if(i===stCur) return; const first=stCur<0; stCur=i; scs.forEach((c,k)=>c.classList.toggle('on',k===i));
+  $('#stBar').style.transform=`scaleX(${((i+1)/PROJECTS.length).toFixed(3)})`;
+  if(first||reduce){ stFill(i); } else { stTxt.classList.add('out'); clearTimeout(stT); stT=setTimeout(()=>{ stFill(i); stTxt.classList.add('pre'); stTxt.classList.remove('out'); void stTxt.offsetWidth; stTxt.classList.remove('pre'); },300); }
+  const nx=PROJECTS[(i+1)%PROJECTS.length]; [nx.cover,...nx.preview.slice(0,2)].forEach(k=>{ const im=new Image(); im.src=src(k); }); }
+stFill(0);
+const stIO=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) stSet(+en.target.dataset.i); }),{rootMargin:'-46% 0px -46% 0px'});
+scs.forEach(c=>stIO.observe(c));
+new IntersectionObserver(es=>storyEl.classList.toggle('live',es[0].isIntersecting),{rootMargin:'-30% 0px -30% 0px'}).observe(storyEl);
+stCards.addEventListener('click',e=>{ const c=e.target.closest('.sc'); if(c) openCase(+c.dataset.i,c.querySelector('.sc-main img')); });
+$('#stOpen').addEventListener('click',()=>{ const i=Math.max(0,stCur); openCase(i,scs[i].querySelector('.sc-main img')); });
+
+/* PORTAFOLIO: índice con vista previa dinámica */
+const plist=$('#plist'), filtersEl=$('#filters'); let cat='Todo';
+CATS.forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.className='chip'; b.dataset.cat=k; b.innerHTML=`${k}<sup>${k==='Todo'?PROJECTS.length:PROJECTS.filter(p=>p.cats.includes(k)).length}</sup>`; b.addEventListener('click',()=>{cat=k;renderFilter();}); filtersEl.appendChild(b); });
+plist.innerHTML=PROJECTS.map((p,i)=>`<li class="prow" data-i="${i}" data-cats="${p.cats.join('|')}">
+  <button class="prow-btn" type="button" aria-expanded="false" aria-controls="pb-${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${esc(p.t)}<span class="fill" aria-hidden="true">${esc(p.t)}</span></span><span class="c">${p.cats.map(esc).join(' · ')}</span><span class="pl" aria-hidden="true"></span></button>
+  <div class="prow-body" id="pb-${i}"><div class="prow-in"><div class="prow-cont g12">
+    <div class="prow-media">${p.preview.map((k,j)=>{const g=p.gallery.find(x=>x[0]===k);return img(k,g?g[1]:p.t,j===0?'on':'');}).join('')}</div>
+    <div class="prow-text"><span class="label" style="color:var(--rojo)">${esc(p.client)}</span><p>${esc(p.desc)}</p><div class="prow-tags label">${p.deliver.slice(0,3).map(d=>`<span>${esc(d)}</span>`).join('')}</div><button class="btn btn-verde" type="button" data-open="${i}">Ver proyecto <svg aria-hidden="true"><use href="#arr-ne"/></svg></button></div>
+  </div></div></div></li>`).join('');
+function renderFilter(){ $$('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat?'true':'false')); let v=0; $$('.prow').forEach(r=>{ const on=cat==='Todo'||r.dataset.cats.split('|').includes(cat); r.hidden=!on; if(on) v++; }); $('#empty').hidden=v>0; $('#idxCount').textContent=String(v).padStart(2,'0')+' proyectos'; }
+renderFilter();
+let rowTimer=null;
+function cycle(c){ clearInterval(rowTimer); const ims=[...c.querySelectorAll('img')]; ims.forEach(i=>{ i.loading='eager'; }); if(ims.length<2||reduce) return; let k=0; rowTimer=setInterval(()=>{ let n=k; for(let t=0;t<ims.length;t++){ n=(n+1)%ims.length; if(ims[n].complete&&ims[n].naturalWidth) break; } if(n===k) return; ims[n].classList.add('on'); const prev=ims[k]; k=n; setTimeout(()=>prev.classList.remove('on'),40); },2200); }
+plist.addEventListener('click',e=>{
+  const ob=e.target.closest('[data-open]'); if(ob){ openCase(+ob.dataset.open); return; }
+  const b=e.target.closest('.prow-btn'); if(!b) return; const row=b.closest('.prow'); const open=!row.classList.contains('open');
+  $$('.prow.open').forEach(r=>{ r.classList.remove('open'); r.querySelector('.prow-btn').setAttribute('aria-expanded','false'); });
+  if(open){ row.classList.add('open'); b.setAttribute('aria-expanded','true'); cycle(row.querySelector('.prow-media')); hidePreview(); } else clearInterval(rowTimer);
+});
+const pv=$('#preview'), pvTag=$('#pvTag'); let pvImgs=[], pvIdx=0, pvTimer=null, pvRow=-1, px=0, py=0, tx=0, ty=0;
+function showPreview(i){
+  if(pvRow===i) return; pvRow=i; const p=PROJECTS[i]; pvImgs.forEach(im=>im.remove());
+  pvImgs=p.preview.map((k,j)=>{ const im=new Image(); im.src=src(k); im.alt=''; if(j===0) im.className='on'; pv.insertBefore(im,pvTag); return im; });
+  pvTag.textContent=p.cats.join(' · '); pvIdx=0; clearInterval(pvTimer);
+  if(!reduce && pvImgs.length>1) pvTimer=setInterval(()=>{ pvImgs[pvIdx].classList.remove('on'); pvIdx=(pvIdx+1)%pvImgs.length; pvImgs[pvIdx].classList.add('on'); },650);
+  pv.classList.add('on');
+}
+function hidePreview(){ pv.classList.remove('on'); clearInterval(pvTimer); pvRow=-1; }
+if(fine){
+  plist.addEventListener('pointerover',e=>{ const b=e.target.closest('.prow-btn'); if(!b){ hidePreview(); return; } const r=b.closest('.prow'); if(r.classList.contains('open')){ hidePreview(); return; } showPreview(+r.dataset.i); });
+  plist.addEventListener('pointerleave',hidePreview);
+  addEventListener('pointermove',e=>{ tx=e.clientX; ty=e.clientY; },{passive:true});
+  (function loop(){ px+=(tx-px)*.14; py+=(ty-py)*.14; const w=pv.offsetWidth, h=pv.offsetHeight; const x=Math.min(innerWidth-w-16,px+28), y=clamp(py-h/2,16,innerHeight-h-16); pv.style.transform=`translate(${x}px,${y}px) rotate(${clamp((tx-px)*.03,-6,6).toFixed(2)}deg)`; requestAnimationFrame(loop); })();
+}
+const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} }),{rootMargin:'0px 0px -12% 0px'});
+$$('.reveal,.triad,#aboutS').forEach(el=>io.observe(el));
+
+/* FICHA DE PROYECTO */
+const caseEl=$('#case'); let curCase=0, lastFocus=null;
+function fillCase(i){
+  curCase=i; const p=PROJECTS[i];
+  $('#caseKicker').textContent=`${String(i+1).padStart(2,'0')} / ${String(PROJECTS.length).padStart(2,'0')} — ${p.cats.join(' · ')}`;
+  $('#caseTitle').textContent=p.t;
+  const cv=p.gallery.find(x=>x[0]===p.cover)||p.gallery[0];
+  $('#caseCover').innerHTML=`<img src="${src(cv[0],'l')}" alt="${esc(cv[1])}">`;
+  $('#caseInfo').innerHTML=`<p class="case-desc">${esc(p.desc)}</p><div class="case-facts"><div class="fact"><span class="label">Cliente</span><span>${esc(p.client)}</span></div><div class="fact"><span class="label">Disciplinas</span><span>${p.cats.map(esc).join(' · ')}</span></div><div class="fact"><span class="label">Entregables</span><span>${p.deliver.map(esc).join('<br>')}</span></div></div>${p.quote?`<figure class="case-quote"><blockquote>${esc(p.quote.text)}”</blockquote><figcaption class="label">${esc(p.quote.by)} — ${esc(p.quote.brand)}</figcaption></figure>`:''}`;
+  $('#caseGallery').innerHTML=p.gallery.map(([k,alt])=>`<figure>${img(k,alt)}</figure>`).join('');
+  $('#caseNext').textContent=PROJECTS[(i+1)%PROJECTS.length].t+' →'; caseEl.scrollTop=0;
+}
+function openCase(i,from){ lastFocus=document.activeElement; hidePreview(); fillCase(i); caseEl.classList.remove('closing','flip');
+  const fr=from&&from.complete&&from.naturalWidth&&!reduce?from.getBoundingClientRect():null;
+  if(fr&&fr.width>40&&fr.bottom>0&&fr.top<innerHeight){ caseEl.classList.add('flip'); caseEl.hidden=false; const cov=$('#caseCover'); const tr=cov.getBoundingClientRect();
+    const fi=document.createElement('img'); fi.className='flip-img'; fi.src=from.currentSrc||from.src; fi.alt=''; Object.assign(fi.style,{left:fr.left+'px',top:fr.top+'px',width:fr.width+'px',height:fr.height+'px'}); document.body.appendChild(fi);
+    const anim=fi.animate([{left:fr.left+'px',top:fr.top+'px',width:fr.width+'px',height:fr.height+'px'},{left:tr.left+'px',top:tr.top+'px',width:tr.width+'px',height:tr.height+'px'}],{duration:820,easing:'cubic-bezier(.77,0,.175,1)',fill:'forwards'});
+    anim.onfinish=()=>setTimeout(()=>{ fi.style.transition='opacity 300ms ease'; fi.style.opacity='0'; setTimeout(()=>fi.remove(),320); },120); }
+  caseEl.hidden=false; document.documentElement.style.overflow='hidden'; requestAnimationFrame(()=>requestAnimationFrame(()=>{ caseEl.classList.add('open'); $('#caseClose').focus({preventScroll:true}); })); history.replaceState(null,'','#'+PROJECTS[i].id); }
+function closeCase(){ caseEl.classList.remove('flip'); caseEl.classList.add('closing'); caseEl.classList.remove('open'); document.documentElement.style.overflow=''; history.replaceState(null,'',location.pathname+location.search); setTimeout(()=>{ caseEl.hidden=true; if(lastFocus) lastFocus.focus({preventScroll:true}); },reduce?0:440); }
+$('#caseClose').addEventListener('click',closeCase);
+$('#caseNext').addEventListener('click',()=>fillCase((curCase+1)%PROJECTS.length));
+addEventListener('keydown',e=>{ if(caseEl.hidden) return; if(e.key==='Escape') closeCase(); if(e.key==='Tab'){ const f=[...caseEl.querySelectorAll('button,a[href]')].filter(x=>x.offsetParent!==null); const a=f[0], z=f[f.length-1]; if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()} else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()} } });
+function routeHash(){ const h=location.hash.slice(1); if(LEGAL_KEYS.includes(h)){ openLegal(h); return; } const i=PROJECTS.findIndex(p=>p.id===h); if(i>=0){ caseEl.hidden?openCase(i):fillCase(i);} }
+addEventListener('hashchange',routeHash);
+
+/* SERVICIOS */
+$('#svcList').innerHTML=SERVICES.map((s,i)=>{
+  const vis=s.media.length?`<div class="svc-vis prop" style="aspect-ratio:${s.media.reduce((t,[k])=>t+(AR[k]||1),0).toFixed(3)}">${s.media.map(([k,a])=>img(k,a,'','(max-width:820px) 100vw, 40vw').replace('<img ',`<img style="flex:${AR[k]||1} 1 0" `)).join('')}</div>`:`<div class="svc-vis graphic" aria-hidden="true">${isoSvg()}<span class="gl label">${esc(s.g)}</span></div>`;
+  return `<article class="svc${i===0?' open':''}"><button class="svc-btn g12" type="button" aria-expanded="${i===0}" aria-controls="sv-${i}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${esc(s.t)}</span>${s.isNew?'<span class="new label"><span>Nuevo</span></span>':''}<span class="pl" aria-hidden="true"></span></button><div class="svc-body" id="sv-${i}"><div class="svc-in"><div class="svc-cont g12"><div class="svc-text"><p>${esc(s.d)}</p><div class="svc-tags label">${s.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div><a class="btn btn-negro" href="#contacto" style="justify-self:start">Cotizar ${esc(s.t.toLowerCase())}</a></div>${vis}</div></div></div></article>`;}).join('');
+$('#svcList').addEventListener('click',e=>{ const b=e.target.closest('.svc-btn'); if(!b) return; const el=b.closest('.svc'); const open=!el.classList.contains('open'); $$('.svc').forEach(x=>{x.classList.remove('open');x.querySelector('.svc-btn').setAttribute('aria-expanded','false')}); if(open){ el.classList.add('open'); b.setAttribute('aria-expanded','true'); } });
+
+/* PROCESO */
+const track=$('#track'), processEl=$('#proceso');
+track.innerHTML=STEPS.map((s,i)=>`<article class="step${s.end?' end':''}"><div class="step-h label"><span>${String(i+1).padStart(2,'0')}</span><span>${i<3?'Entendimiento':'Desarrollo'}</span></div><div class="step-b"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="step-f"><span class="label">Duración</span><b>${esc(s.time)}</b></div></div></article>`).join('');
+const pinOn=()=>innerWidth>820&&!reduce;
+function sizeProcess(){ if(!pinOn()){processEl.style.height='';track.style.transform='';return;} const extra=Math.max(0,track.scrollWidth-innerWidth+parseFloat(getComputedStyle(track).paddingLeft)); processEl.style.height=(innerHeight+extra*1.1)+'px'; processEl.dataset.extra=extra; }
+
+/* TESTIMONIOS */
+const qWrap=$('#qWrap'), qBars=$('#qBars'); let qi=0, qAnim=null, qVis=false, qHover=false;
+function qMax(){ const fs=parseFloat(getComputedStyle(qWrap).fontSize)||16; const bq=Math.min(54,Math.max(26,innerWidth*.032)); return Math.max(14,Math.floor(qWrap.clientWidth/(bq*.56))); }
+function lines(text){ const M=qMax(); const words=text.split(' '), out=[]; let cur=''; words.forEach(w=>{ if((cur+' '+w).trim().length>M){ out.push(cur.trim()); cur=w; } else cur+=' '+w; }); if(cur.trim()) out.push(cur.trim()); return out; }
+qWrap.innerHTML=QUOTES.map((q,i)=>`<figure class="q${i===0?' on':''}" aria-hidden="${i!==0}"><blockquote>${lines(q.text).map((l,k)=>`<span class="ln"><span style="transition-delay:${k*45}ms">${esc(l)}</span></span>`).join('')}</blockquote><figcaption><b>${esc(q.by)}</b><span class="brand label">${esc(q.brand)}</span></figcaption></figure>`).join('');
+const qLines=q=>lines(q.text).map((l,k)=>`<span class="ln"><span style="transition-delay:${k*45}ms">${esc(l)}</span></span>`).join('');
+let qW=innerWidth; addEventListener('resize',()=>{ if(Math.abs(innerWidth-qW)<40) return; qW=innerWidth; $$('.q blockquote').forEach((b,i)=>b.innerHTML=qLines(QUOTES[i])); });
+qBars.innerHTML=QUOTES.map(q=>`<button type="button" aria-label="Opinión de ${esc(q.by)}"><span><i></i></span></button>`).join('');
+function showQ(i){
+  qi=(i+QUOTES.length)%QUOTES.length;
+  $$('.q').forEach((f,k)=>{ f.classList.toggle('on',k===qi); f.setAttribute('aria-hidden',k===qi?'false':'true'); });
+  $('#qPos').textContent=String(qi+1).padStart(2,'0')+' / '+String(QUOTES.length).padStart(2,'0');
+  [...qBars.children].forEach((b,k)=>{ b.querySelector('i').style.transform=k<qi?'scaleX(1)':'scaleX(0)'; b.toggleAttribute('aria-current',k===qi); });
+  if(qAnim){ qAnim.onfinish=null; qAnim.cancel(); }
+  qAnim=qBars.children[qi].querySelector('i').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:11000,fill:'forwards'});
+  qAnim.onfinish=()=>showQ(qi+1); qSync();
+}
+function qSync(){ if(!qAnim) return; (qVis&&!qHover&&!document.hidden&&!reduce)?qAnim.play():qAnim.pause(); }
+$('#qPrev').addEventListener('click',()=>showQ(qi-1)); $('#qNext').addEventListener('click',()=>showQ(qi+1));
+[...qBars.children].forEach((b,k)=>b.addEventListener('click',()=>showQ(k)));
+$('#testimonios').addEventListener('pointerenter',()=>{qHover=true;qSync()}); $('#testimonios').addEventListener('pointerleave',()=>{qHover=false;qSync()});
+new IntersectionObserver(es=>{qVis=es[0].isIntersecting;qSync()},{threshold:.3}).observe($('#testimonios'));
+document.addEventListener('visibilitychange',qSync);
+showQ(0);
+
+/* EQUIPO: retratos que intercambian posición (FLIP) + ambiente blanco y rojo */
+const crewMain=$('#crewMain'), crewStrip=$('#crewStrip'), crewInfo=$('#crewInfo'), teamEl=$('#equipo');
+const tiles=TEAM.map((m,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='ct'; b.dataset.i=i; b.setAttribute('aria-label',`${m.name}, ${m.role}`);
+  b.innerHTML=`<img src="${m.img}" alt="${esc(m.name)}, ${esc(m.role)}" width="760" height="929" loading="lazy" decoding="async"><span class="ct-cap label"><b>${String(i+1).padStart(2,'0')}</b><span class="nm">${esc(m.name.split(" ")[0])}</span></span>`; return b; });
+crewMain.appendChild(tiles[0]); tiles.slice(1).forEach(t=>crewStrip.appendChild(t));
+let crewCur=0, crewAnim=null, crewVis=false, crewHover=false, crewT=null;
+function crewText(i){ const m=TEAM[i]; $('#crewN').textContent=String(i+1).padStart(2,'0'); $('#crewName').textContent=m.name; $('#crewRole').textContent=m.role; $('#crewText').textContent=m.text;
+  $('#crewSkills').innerHTML=m.skills.map((s,k)=>`<span style="transition-delay:${180+k*70}ms">${esc(s)}</span>`).join(''); }
+crewText(0);
+function crewSet(i){
+  if(i===crewCur) return; const next=tiles[i], prev=tiles[crewCur];
+  const first=[next,prev].map(t=>t.getBoundingClientRect());
+  const ph=document.createComment(''); next.replaceWith(ph); crewMain.appendChild(next); ph.replaceWith(prev);
+  if(!reduce) [next,prev].forEach((t,k)=>{ const a=first[k], b=t.getBoundingClientRect(); const sc=a.width/b.width; t.style.zIndex=k?'2':'1';
+    t.animate([{transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${sc})`},{transformOrigin:'0 0',transform:'none'}],{duration:820,easing:'cubic-bezier(.77,0,.175,1)'}).onfinish=()=>t.style.zIndex=''; });
+  crewCur=i; crewInfo.classList.add('out'); clearTimeout(crewT);
+  crewT=setTimeout(()=>{ crewText(i); requestAnimationFrame(()=>crewInfo.classList.remove('out')); },reduce?0:300);
+  crewRun();
+}
+function crewRun(){ if(crewAnim){ crewAnim.onfinish=null; crewAnim.cancel(); } if(reduce) return;
+  crewAnim=$('#crewBar').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:6500,fill:'forwards'}); crewAnim.onfinish=()=>crewSet((crewCur+1)%TEAM.length); crewSync(); }
+function crewSync(){ if(!crewAnim) return; (crewVis&&!crewHover&&!document.hidden)?crewAnim.play():crewAnim.pause(); }
+crewStrip.addEventListener('click',e=>{ const t=e.target.closest('.ct'); if(t) crewSet(+t.dataset.i); });
+$('#crew').addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'){crewHover=true;crewSync()} }); $('#crew').addEventListener('pointerleave',()=>{crewHover=false;crewSync()});
+new IntersectionObserver(es=>{crewVis=es[0].isIntersecting;crewSync()},{threshold:.25}).observe($('#crew'));
+document.addEventListener('visibilitychange',crewSync);
+crewRun();
+
+
+/* SELECCIÓN: pestañas de proyectos */
+const SHOW=[
+ {i:0,main:'rm-ventana',side:'rm-mandil',brief:'Identidad completa para un restaurante de pizza artesanal: del logotipo y el gato a la caja, el menú y la fachada.'},
+ {i:1,main:'ta-patron',side:'ta-bolsa',brief:'Una familia de tamalitos ilustrados que vive en el menú, las redes, la bolsa, la playera y los peluches.'},
+ {i:2,main:'be-mosaico',side:'be-dorso',brief:'Packaging para cuatro sabores de nueces garapiñadas, con personaje ilustrado y un color por variedad.'},
+ {i:4,main:'vi-botellas',side:'vi-ilus-1',brief:'Ilustración inspirada en la cultura rarámuri, aplicada a una etiqueta de vino y a piezas para redes.'},
+ {i:3,main:'ma-poster',side:'ma-cartel',brief:'Cartel de evento y aplicación de marca en gran formato, con rojo intenso y un personaje de perfil.'},
+ {i:5,main:'bo-view2',side:'bo-story',brief:'Ilustración maximalista para las jornadas ISAD con Lynko, aplicada a gafetes y a una historia vertical.'},
+];
+const showEl=$('#seleccion'), showTabs=$('#showTabs'), showMain=$('#showMain'), showSide=$('#showSide'), showText=$('#showText');
+showTabs.innerHTML=SHOW.map((x,k)=>`<button class="stab" type="button" role="tab" id="stab-${k}" aria-controls="showText" aria-selected="${k===0}" tabindex="${k===0?0:-1}" style="transition-delay:${k*90}ms"><span class="row"><span class="n">${String(k+1).padStart(2,'0')}</span><span class="t">${esc(PROJECTS[x.i].t)}</span></span><span class="bar"><b></b></span></button>`).join('');
+const stabs=[...showTabs.children];
+let sCur=-1, sAnim=null, sVis=false, sHover=false, sT=null, sTok=0;
+/* Carga y decodifica antes de animar: nunca hay pantalla vacía ni imagen a medio cargar */
+function sLoad(parent,key,alt){ return new Promise(res=>{ const im=new Image(); im.alt=alt; im.decoding='async'; im.className='sx';
+  im.sizes=parent===showMain?'(max-width:820px) 100vw, 60vw':'30vw'; im.srcset=srcset(key); im.src=src(key,parent===showMain?'l':'s');
+  const ok=()=>res(im); if(im.decode) im.decode().then(ok,()=>{ if(im.complete) ok(); else { im.onload=ok; im.onerror=ok; } }); else if(im.complete) ok(); else { im.onload=ok; im.onerror=ok; } }); }
+/* Si llega otro clic a media transición, la actual se cierra en su estado final antes de empezar la nueva */
+function sSettle(parent){ const ims=[...parent.querySelectorAll('img')]; ims.forEach(o=>o.getAnimations().forEach(a=>a.cancel())); const keep=ims[ims.length-1]; ims.forEach(o=>{ if(o!==keep) o.remove(); }); if(keep){ keep.style.opacity=''; keep.style.transform=''; keep.style.clipPath=''; } }
+function sSwap(parent,im,delay){ sSettle(parent); const olds=[...parent.querySelectorAll('img')];
+  parent.insertBefore(im,parent.querySelector('.show-idx')); fitCheck&&fitCheck(im);
+  if(reduce||!olds.length||!im.animate){ olds.forEach(o=>o.remove()); return; }
+  olds.forEach(o=>o.animate([{opacity:1,transform:'scale(1) translateY(0)'},{opacity:0,transform:'scale(1.045) translateY(-1.5%)'}],{duration:1000,delay,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'}));
+  im.animate([{opacity:0,transform:'scale(1.09)',clipPath:'inset(7% 7% 7% 7%)'},{opacity:1,transform:'scale(1)',clipPath:'inset(0% 0% 0% 0%)'}],{duration:1250,delay:delay+120,easing:'cubic-bezier(.23,1,.32,1)',fill:'backwards'})
+    .onfinish=()=>{ olds.forEach(o=>o.remove()); }; }
+function showSet(k,focus){
+  if(k===sCur) return; const x=SHOW[k], p=PROJECTS[x.i], g=key=>(p.gallery.find(a=>a[0]===key)||[key,p.t])[1];
+  stabs.forEach((b,j)=>{ b.setAttribute('aria-selected',j===k); b.tabIndex=j===k?0:-1; b.querySelector('b').style.transform=j<k?'scaleX(0)':'scaleX(0)'; });
+  if(focus) stabs[k].focus();
+  { const t=stabs[k], c=showTabs; if(c.scrollWidth>c.clientWidth){ const l=t.offsetLeft-c.offsetLeft, target=Math.max(0,l-(c.clientWidth-t.offsetWidth)/2); c.scrollTo({left:target,behavior:reduce?'auto':'smooth'}); } }
+  $('#showIdx').textContent=String(k+1).padStart(2,'0')+' / '+String(SHOW.length).padStart(2,'0');
+  const first=sCur<0; sCur=k; showText.setAttribute('aria-labelledby','stab-'+k); const tok=++sTok;
+  const fill=()=>{ $('#showCat').textContent=p.cats.join(' · '); $('#showName').textContent=p.t; $('#showDesc').textContent=x.brief; };
+  Promise.all([sLoad(showMain,x.main,g(x.main)),sLoad(showSide,x.side,g(x.side))]).then(([m,sd])=>{ if(tok!==sTok) return;
+    sSwap(showMain,m,0); sSwap(showSide,sd,140);
+    if(first||reduce){ fill(); return; }
+    showText.classList.add('out'); clearTimeout(sT); sT=setTimeout(()=>{ if(tok!==sTok) return; fill(); showText.classList.add('pre'); showText.classList.remove('out'); void showText.offsetWidth; showText.classList.remove('pre'); },460); });
+  const nx=SHOW[(k+1)%SHOW.length]; [nx.main,nx.side].forEach(key=>{ const im=new Image(); im.src=src(key,'l'); });
+  sRun();
+}
+function sRun(){ if(sAnim){ sAnim.onfinish=null; sAnim.cancel(); } if(reduce) return; sAnim=stabs[sCur].querySelector('b').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:8000,fill:'forwards'}); sAnim.onfinish=()=>showSet((sCur+1)%SHOW.length); sSync(); }
+function sSync(){ if(!sAnim) return; (sVis&&!sHover&&!document.hidden)?sAnim.play():sAnim.pause(); }
+showTabs.addEventListener('click',e=>{ const b=e.target.closest('.stab'); if(b) showSet(stabs.indexOf(b)); });
+showTabs.addEventListener('keydown',e=>{ const k=stabs.indexOf(document.activeElement); if(k<0) return; if(e.key==='ArrowRight'){e.preventDefault();showSet((k+1)%SHOW.length,true)} if(e.key==='ArrowLeft'){e.preventDefault();showSet((k-1+SHOW.length)%SHOW.length,true)} });
+$('#showOpen').addEventListener('click',()=>openCase(SHOW[sCur].i));
+showMain.addEventListener('click',()=>openCase(SHOW[sCur].i)); showMain.style.cursor='pointer';
+$('#showStage').addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'){sHover=true;sSync()} }); $('#showStage').addEventListener('pointerleave',()=>{sHover=false;sSync()});
+new IntersectionObserver(es=>{ sVis=es[0].isIntersecting; if(sVis) showEl.classList.add('in'); sSync(); },{threshold:.2}).observe(showEl);
+document.addEventListener('visibilitychange',sSync);
+showSet(0);
+
+/* CONTACTO: formulario por etapas, consentimientos y envío real */
+const SRV=['Branding','Administración de marca','Diseño de producto','Cerámica','Packaging','Ilustración','Creación de personajes','Contenido digital','Objetos 3D','Impresión 3D','Fotografía','Naming','Tarjetas','Animación'];
+$('#srvChips').innerHTML=SRV.map((s,i)=>`<label><input type="checkbox" name="servicio" value="${s}" id="srv-${i}"><span>${s}</span></label>`).join('');
+const toastEl=$('#toast');
+function toast(m){ toastEl.textContent=m; toastEl.dataset.hide='false'; clearTimeout(toastEl._t); toastEl._t=setTimeout(()=>toastEl.dataset.hide='true',2600); }
+async function copyText(t,msg,el){ try{ await navigator.clipboard.writeText(t); toast(msg);}catch(e){ if(el){const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r);} toast('Seleccionado: cópialo con Ctrl+C'); } }
+$$('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText(b.dataset.copy,'Correo copiado: '+b.dataset.copy,b)));
+/* FORM_ENDPOINT: vacío en la vista previa (la plataforma bloquea conexiones externas). En tu dominio apunta a la función /api/contacto incluida en el paquete. */
+const FORM_ENDPOINT='/api/contacto';
+const DOC_VER={terminos:'1.1',privacidad:'1.1',cookies:'1.0',cancelaciones:'1.1'};
+const CONSENT_TXT={
+  terminos:'He leído y acepto los Términos y Condiciones de MEXCY STUDIO.',
+  privacidad:'He leído el Aviso de Privacidad de MEXCY STUDIO y conozco el tratamiento que se dará a mis datos personales.',
+  comunicaciones:'Acepto recibir novedades y promociones de MEXCY STUDIO por correo electrónico o WhatsApp. Puedo retirar esta autorización en cualquier momento.'};
+const form=$('#form'); let fStep=1, fStart=0;
+form.addEventListener('focusin',()=>{ if(!fStart) fStart=Date.now(); });
+const V=(id)=>form.querySelector(id).value.trim();
+const RULES={
+  nombre:()=>{ const v=V('#f-name'); return v.length<2?'Escribe tu nombre completo.':''; },
+  correo:()=>{ const v=V('#f-mail'); return !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'Escribe un correo válido, por ejemplo nombre@dominio.com.':''; },
+  whatsapp:()=>{ const v=V('#f-wa'); return v&&!/^\+?[\d\s().-]{8,20}$/.test(v)?'Escribe un número con lada, por ejemplo +52 614 000 0000.':''; },
+  servicios:()=>form.querySelectorAll('input[name=servicio]:checked').length?'':'Elige al menos un servicio.',
+  descripcion:()=>{ const v=V('#f-msg'); return v.length<20?`Cuéntanos un poco más (mínimo 20 caracteres; llevas ${v.length}).`:''; },
+  referencias:()=>{ const v=V('#f-ref'); return v&&!/^https?:\/\/\S+\.\S+/.test(v)?'Pega un enlace completo que empiece con https://':''; }
+};
+const STEP_FIELDS={1:['nombre','correo','whatsapp'],2:['servicios','descripcion','referencias']};
+const FIELD_EL={nombre:'#f-name',correo:'#f-mail',whatsapp:'#f-wa',descripcion:'#f-msg',referencias:'#f-ref',servicios:'#srv-0'};
+function check(k){ const msg=RULES[k](); const e=$('#e-'+k); if(e) e.textContent=msg; const el=form.querySelector(FIELD_EL[k]); const f=el&&el.closest('.field'); if(f){ f.classList.toggle('err',!!msg); f.classList.toggle('ok',!msg && (k==='servicios'||!!el.value.trim())); } if(el&&k!=='servicios') el.setAttribute('aria-invalid',msg?'true':'false'); return !msg; }
+Object.keys(RULES).forEach(k=>{ const el=form.querySelector(FIELD_EL[k]); if(!el) return; const ev=k==='servicios'?'change':'blur'; (k==='servicios'?$('#srvChips'):el).addEventListener(ev,()=>check(k)); if(k!=='servicios') el.addEventListener('input',()=>{ if(el.closest('.field').classList.contains('err')) check(k); }); });
+function goStep(n){ fStep=n; $$('.fs').forEach(f=>f.classList.toggle('on',+f.dataset.step===n)); $$('.steps .st').forEach(s=>{ const k=+s.dataset.s; s.classList.toggle('on',k===n); s.classList.toggle('done',k<n); });
+  if(n===3) renderSum(); const first=form.querySelector(`.fs[data-step="${n}"] input:not([type=hidden]),.fs[data-step="${n}"] textarea`); if(first) first.focus({preventScroll:true}); form.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'}); }
+form.addEventListener('click',e=>{ const nx=e.target.closest('[data-next]'), pv=e.target.closest('[data-prev]');
+  if(nx){ const ok=STEP_FIELDS[fStep].map(check).every(Boolean); if(!ok){ const bad=form.querySelector(`.fs[data-step="${fStep}"] .field.err input, .fs[data-step="${fStep}"] .field.err textarea`); if(bad) bad.focus(); return; } goStep(+nx.dataset.next); }
+  if(pv) goStep(+pv.dataset.prev); });
+function data(){ return { nombre:V('#f-name'), correo:V('#f-mail'), whatsapp:V('#f-wa'), marca:V('#f-brand'), ubicacion:V('#f-loc'), servicios:[...form.querySelectorAll('input[name=servicio]:checked')].map(i=>i.value), descripcion:V('#f-msg'), objetivos:V('#f-obj'), presupuesto:V('#f-bud'), inicio:V('#f-start'), referencias:V('#f-ref') }; }
+function renderSum(){ const d=data(); const rows=[['Nombre',d.nombre],['Correo',d.correo],['WhatsApp',d.whatsapp],['Marca',d.marca],['Ubicación',d.ubicacion],['Servicios',d.servicios.join(', ')],['Proyecto',d.descripcion.length>140?d.descripcion.slice(0,140)+'…':d.descripcion],['Presupuesto',d.presupuesto],['Inicio',d.inicio]].filter(r=>r[1]);
+  $('#fSum').innerHTML=rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join(''); }
+function checkConsent(){ let ok=true; [['c-terms','e-terms','k-terms','Falta aceptar los Términos y Condiciones.'],['c-priv','e-priv','k-priv','Falta confirmar que leíste el Aviso de Privacidad.']].forEach(([c,e,k,m])=>{ const on=$('#'+c).checked; $('#'+e).textContent=on?'':m; $('#'+k).classList.toggle('err',!on); if(!on) ok=false; }); return ok; }
+['c-terms','c-priv'].forEach(id=>$('#'+id).addEventListener('change',()=>{ if($('#e-terms').textContent||$('#e-priv').textContent){ if(checkConsent()) status(''); } }));
+function uuid(){ return (crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)})); }
+function bodyText(d){ return `Hola MEXCY, soy ${d.nombre} (${d.correo}${d.whatsapp?', '+d.whatsapp:''}).\n${d.marca?'Marca: '+d.marca+'\n':''}${d.ubicacion?'Ubicación: '+d.ubicacion+'\n':''}Me interesa: ${d.servicios.join(', ')}\n\n${d.descripcion}${d.objetivos?'\n\nObjetivos: '+d.objetivos:''}${d.presupuesto?'\nPresupuesto: '+d.presupuesto:''}${d.inicio?'\nInicio: '+d.inicio:''}${d.referencias?'\nReferencias: '+d.referencias:''}`; }
+const fStatus=$('#fStatus'), fSend=$('#fSend');
+function status(msg,err){ fStatus.textContent=msg; fStatus.classList.toggle('err',!!err); }
+form.addEventListener('submit',async e=>{
+  e.preventDefault(); status('');
+  const ok1=STEP_FIELDS[1].map(check).every(Boolean), ok2=STEP_FIELDS[2].map(check).every(Boolean);
+  if(!ok1){ goStep(1); status('Revisa los datos del paso 1.',true); return; } if(!ok2){ goStep(2); status('Revisa los datos del paso 2.',true); return; }
+  if(!checkConsent()){ status('Faltan aceptaciones obligatorias. Puedes abrir los documentos sin perder lo que escribiste.',true); (form.querySelector('.chk.err input')||fSend).focus(); return; }
+  const d=data(); const requestId=uuid();
+  const payload={ formId:'contacto-web-v1', requestId, datos:d, hp:$('#f-hp').value, elapsedMs:fStart?Date.now()-fStart:0,
+    consentimiento:{ terminos:{aceptado:true,version:DOC_VER.terminos,texto:CONSENT_TXT.terminos}, privacidad:{aceptado:true,version:DOC_VER.privacidad,texto:CONSENT_TXT.privacidad}, comunicaciones:{aceptado:$('#c-mkt').checked,texto:CONSENT_TXT.comunicaciones}, documentosMostrados:DOC_VER },
+    cliente:{ fecha:new Date().toISOString(), zona:(Intl.DateTimeFormat().resolvedOptions().timeZone||''), origen:location.pathname } };
+  if(!FORM_ENDPOINT){
+    const wa='https://wa.me/526391906547?text='+encodeURIComponent(bodyText(d));
+    status('');
+    const box=document.createElement('div'); box.className='f-prev'; box.innerHTML=`<p class="label" style="color:var(--rojo)">Vista previa · tu solicitud no se ha enviado</p><p>El envío directo al correo de <span class="nw">MEXCY</span> se activa cuando el sitio se publica en su dominio con el servidor incluido. Mientras tanto puedes mandarnos esta misma solicitud por WhatsApp o copiarla para correo.</p><div class="btns"><a class="btn btn-verde" href="${wa}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn btn-linea" type="button" id="fCopy">Copiar para correo</button></div>`;
+    fStatus.replaceChildren(box); $('#fCopy').addEventListener('click',()=>copyText(bodyText(d),'Solicitud copiada. Pégala en un correo a mexcystudio@gmail.com',box)); return; }
+  fSend.disabled=true; const lbl=fSend.innerHTML; fSend.textContent='Enviando…';
+  const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),15000);
+  try{
+    const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctl.signal});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok && j.ok){ form.innerHTML=`<div class="f-done"><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>¡Recibimos tu sueño!</h3><p>Te responderemos a <b>${esc(d.correo)}</b>. Folio de tu solicitud: <code>${esc(j.id||requestId)}</code></p></div>`; return; }
+    if(r.status===422 && j.campos){ Object.entries(j.campos).forEach(([k,m])=>{ const el=$('#e-'+k); if(el) el.textContent=m; }); status('Hay datos por corregir. Revisa los pasos anteriores.',true); }
+    else if(r.status===429) status('Recibimos varias solicitudes seguidas desde tu conexión. Espera unos minutos e inténtalo de nuevo, o escríbenos por WhatsApp.',true);
+    else status('No pudimos enviar tu solicitud. Tus datos siguen aquí: inténtalo de nuevo o escríbenos por WhatsApp al +52 639 190 6547.',true);
+  }catch(err){ status('No hubo conexión con el servidor. Tus datos siguen aquí: inténtalo de nuevo.',true); }
+  finally{ clearTimeout(to); if(fSend.isConnected){ fSend.disabled=false; fSend.innerHTML=lbl; } }
+});
+
+/* NAVEGACIÓN */
+const nav=$('#nav'), navBtn=$('#navBtn');
+const setNav=o=>{ nav.dataset.open=o; navBtn.setAttribute('aria-expanded',o); };
+navBtn.addEventListener('click',()=>setNav(nav.dataset.open!=='true'));
+$$('.nav ul a').forEach(a=>a.addEventListener('click',()=>setNav(false)));
+document.addEventListener('click',e=>{ if(nav.dataset.open==='true' && !nav.contains(e.target)) setNav(false); });
+addEventListener('keydown',e=>{ if(e.key==='Escape' && nav.dataset.open==='true'){ setNav(false); navBtn.focus(); } });
+$('#badge').addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+
+/* SCROLL: el isotipo SVG queda fijo; solo su opacidad responde al desplazamiento */
+const hero=$('.hero'), reel=$('#reel'), reelImg=reel.querySelector('img');
+const badge=$('#badge'), bttPrg=$('#bttPrg'), cbL=$$('.cb-l');
+var GW=[], SUBS=[], SCS=[]; var HL=[...document.querySelectorAll('#heroH .ln>span')].map(sp=>{ const x=document.createElement('span'); x.className='lx'; while(sp.firstChild) x.appendChild(sp.firstChild); sp.appendChild(x); return x; }); const heroSide=[$('.hero-kicker'),$('.hero-side')].filter(Boolean); setTimeout(()=>document.documentElement.classList.add('hero-scrolled'),4200); const DIRS=[[-1,1],[-1,-1],[1,1],[1,-1]]; const heroIsoBox=$('.hero-iso');
+let lastY=scrollY, vel=0, mqX=0;
+const heroH=$('#heroH');
+function onScroll(){ try{ onScrollBody(); }catch(e){ if(!onScroll._w){ onScroll._w=1; console.error('onScroll',e); } } }
+function onScrollBody(){
+  const y=scrollY, vh=innerHeight;
+  const hp=clamp(y/(hero.offsetHeight-vh),0,1);
+  heroIsoBox.style.opacity=lerp(1,.06,smooth(.18,.62,hp)).toFixed(3);
+  const e=reduce?1:smooth(.32,.86,hp);
+  if(HL&&HL.length&&!reduce){ /* SALIDA de «Soñemos en grande»: ligada al scroll, reversible */
+    const x1=smooth(.15,.46,hp), x2=smooth(.19,.50,hp), x3=smooth(.23,.56,hp), xs=smooth(.13,.40,hp);
+    HL.forEach(l=>{ l.parentNode.parentNode.style.clipPath=(x1>0||x2>0||x3>0)?'none':''; });
+    HL[0].style.transform=`translateY(${(-x1*55).toFixed(2)}%)`; HL[0].style.opacity=(1-x1).toFixed(3);
+    HL[1].style.transform=`translateX(${(x2*36).toFixed(2)}%)`; HL[1].style.opacity=(1-x2).toFixed(3);
+    HL[2].style.transform=`translateY(${(x3*22).toFixed(2)}%)`; HL[2].style.opacity=(1-x3*.9).toFixed(3); HL[2].style.clipPath=x3>0?`inset(-.3em ${(x3*104).toFixed(2)}% -.3em -.2em)`:'';
+    heroSide.forEach(el=>{ if(xs>0){ el.style.opacity=(1-xs).toFixed(3); el.style.transform=`translateY(${(-xs*28).toFixed(1)}px)`; } else { el.style.opacity=''; el.style.transform=''; } }); }
+  if(teamEl){ const r=teamEl.getBoundingClientRect(); if(r.top<vh*1.1&&r.bottom>-vh*.1){ /* BARRIDO negro → blanco → negro */
+    const pin=smooth(vh,vh*.12,r.top), pout=smooth(vh*.88,0,r.bottom), k=Math.max(1-pin,pout), side=(innerWidth<821?5:9)*k;
+    teamEl.style.clipPath=`inset(${(k*(innerWidth<821?3:5)).toFixed(2)}vh ${side.toFixed(2)}vw ${(pout*(innerWidth<821?3:5)).toFixed(2)}vh ${side.toFixed(2)}vw round ${(k*28).toFixed(1)}px)`;
+    teamEl.style.setProperty('--tk',(1-k).toFixed(3)); } }
+  if(GW&&GW.length) GW.forEach(g=>{ const r=g.el.getBoundingClientRect(); if(r.bottom<-50||r.top>vh+50) return; const p=clamp((vh-r.top)/(vh*.7),0,1);
+    g.ls.forEach((l,k)=>{ const t=smooth(0,1,p*1.55-(k/g.ls.length)*.55); l.style.transform=`translateY(${((1-t)*58).toFixed(1)}%) scaleY(${(1+(1-t)*.55).toFixed(3)})`; l.style.opacity=(.08+t*.92).toFixed(3); }); });
+  if(SCS&&SCS.length&&!reduce){ const mob=innerWidth<821, A=mob?.35:1; /* lateral sutil, direcciones alternas y velocidades distintas */
+    SCS.forEach((c,k)=>{ if(!c.main) return; const r=c.el.getBoundingClientRect(); if(r.bottom<-80||r.top>vh+80) return; const off=clamp((r.top+r.height/2-vh/2)/vh,-1.2,1.2), dir=k%2?-1:1;
+      c.main.style.transform=`translateX(${(dir*off*-34*A).toFixed(1)}px)`;
+      if(c.img) c.img.style.setProperty('--px',`${(dir*off*3.2*A).toFixed(2)}%`);
+      if(c.sub) c.sub.style.transform=`translate(${(dir*off*60*A).toFixed(1)}px,${(mob?0:off*-40).toFixed(1)}px)`; }); }
+  reel.style.clipPath=`inset(${lerp(100,0,e)}% ${lerp(innerWidth<820?4:30,0,e)}% 0% ${lerp(innerWidth<820?4:30,0,e)}% round 4px)`;
+  reelImg.style.transform=`scale(${lerp(1.2,1,e).toFixed(4)})`; reel.classList.toggle('full',e>.97);
+  const maxY=document.documentElement.scrollHeight-vh; const cr=$('#contacto').getBoundingClientRect(); const ckOn=!$('#ck').hidden;
+  badge.classList.toggle('on',y>vh*1.2 && !ckOn && !(innerWidth<821 && cr.top<vh*.6 && cr.bottom>vh*.4));
+  bttPrg.style.strokeDashoffset=(100-clamp(y/maxY,0,1)*100).toFixed(1);
+  if(pinOn()){ const r=processEl.getBoundingClientRect(), ex=+processEl.dataset.extra||0; track.style.transform=`translateX(${(-clamp(-r.top/(processEl.offsetHeight-vh),0,1)*ex).toFixed(1)}px)`; }
+}
+function frame(){
+  const y=scrollY, dy=y-lastY; lastY=y; vel+=(dy-vel)*.15;
+  if(!reduce){
+    const half=mq.scrollWidth/3, dir=vel>=0?-1:1; mqX+=(.7+Math.min(Math.abs(vel)*.4,14))*dir; if(mqX<=-half) mqX+=half; if(mqX>0) mqX-=half; mq.style.transform=`translateX(${mqX.toFixed(1)}px)`;
+  }
+  requestAnimationFrame(frame);
+}
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+let rz; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(()=>{sizeProcess();onScroll();},120); });
+if(skipLoader) ready();
+sizeProcess(); onScroll(); requestAnimationFrame(frame);
+
+/* v2.7 · SISTEMA DE REVELADO: mismo lenguaje en todas las secciones */
+const RV=new IntersectionObserver(es=>es.forEach(en=>{ if(!en.isIntersecting) return; const t=en.target; t.classList.add('in'); RV.unobserve(t); if(t.classList.contains('rv-u')) setTimeout(()=>{ t.classList.remove('rv-u','in'); t.style.removeProperty('--i'); },1900); }),{rootMargin:'0px 0px -10% 0px'});
+function splitW(el){ const walk=node=>{ [...node.childNodes].forEach(n=>{ if(n.nodeType===3){ const f=document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(t=>{ if(!t) return; if(/^\s+$/.test(t)) f.appendChild(document.createTextNode(t)); else { const w=document.createElement('span'); w.className='w'; const sp=document.createElement('span'); sp.textContent=t; w.appendChild(sp); f.appendChild(w);} }); n.replaceWith(f);} else if(n.nodeType===1&&!n.classList.contains('h-iso')) walk(n); else if(n.nodeType===1){ const w=document.createElement('span'); w.className='w'; n.replaceWith(w); const sp=document.createElement('span'); sp.appendChild(n); w.appendChild(sp); } }); }; walk(el); [...el.querySelectorAll('.w>span')].forEach((sp,k)=>sp.style.setProperty('--i',k)); }
+const below=el=>el.getBoundingClientRect().top>innerHeight*.92;
+if(!reduce){
+  $$('.sh h2, .show-head h2').forEach(h=>{ splitW(h); h.classList.add('rv-w'); RV.observe(h); });
+  $$('.sh p:not(.tag), .about-text p').forEach((p,k)=>{ p.classList.add('rv-u'); p.style.setProperty('--i',3); RV.observe(p); });
+  $$('.sh .tag').forEach(t=>{ t.classList.add('rv-u'); RV.observe(t); });
+  const group=(sel)=>$$(sel).forEach((el,k)=>{ el.classList.add('rv-u'); el.style.setProperty('--i',k%6); RV.observe(el); });
+  group('.svc'); group('.prow'); group('.f-col'); group('.crew-strip .ct'); group('.step');
+  [$('#filters'),$('.index-head'),$('.f-brand'),$('.q-ctrl'),$('.triad')].forEach(el=>{ if(el&&!el.classList.contains('rv-u')){ el.classList.add('rv-u'); RV.observe(el); } });
+  $$('.rv-m').forEach(el=>RV.observe(el));
+  $$('[data-gw]').forEach(el=>{ const ls=[]; [...el.childNodes].forEach(n=>{ if(n.nodeType===3){ const f=document.createDocumentFragment(); [...n.textContent].forEach(ch=>{ const sp=document.createElement('span'); sp.className='gl'; sp.textContent=ch; ls.push(sp); f.appendChild(sp); }); n.replaceWith(f);} else if(n.nodeType===1){ ls.push(n); } }); GW.push({el,ls}); });
+  { const ls=[]; $$('.cb-l').forEach(line=>{ [...line.childNodes].forEach(n=>{ if(n.nodeType===3){ const f=document.createDocumentFragment(); [...n.textContent].forEach(ch=>{ const sp=document.createElement('span'); sp.className='gl'; sp.textContent=ch; ls.push(sp); f.appendChild(sp); }); n.replaceWith(f);} else if(n.nodeType===1){ n.classList.add('gl'); ls.push(n); } }); }); if(ls.length) GW.push({el:$('.contact-big'),ls}); }
+  SUBS.push(...$$('.sc-sub'));
+  SCS.push(...$$('#stCards .sc').map(el=>({el,main:el.querySelector('.sc-main'),img:el.querySelector('.sc-main img'),sub:el.querySelector('.sc-sub')})));
+} else { $$('.rv-m').forEach(el=>el.classList.add('in')); }
+$$('.nav ul li').forEach((li,k)=>li.style.setProperty('--i',k));
+onScroll();
+/* contacto: entrada discreta por etapas */
+const contactEl=$('#contacto');
+new IntersectionObserver(es=>{ if(es[0].isIntersecting){ contactEl.classList.add('c-in'); } },{threshold:.15}).observe(contactEl);
+if(reduce) contactEl.classList.add('c-in');
+
+/* DOCUMENTOS LEGALES: apartados independientes con su propia dirección (#terminos, #privacidad, #cookies, #cancelaciones) */
+const LEGAL_KEYS=['terminos','privacidad','cookies','cancelaciones'];
+const legalEl=$('#legal'); let legalFocus=null, legalCur='';
+function openLegal(k){ const tpl=$('#doc-'+k); if(!tpl) return; if(legalEl.hidden){ legalFocus=document.activeElement; legalEl.hidden=false; document.documentElement.style.overflow='hidden'; requestAnimationFrame(()=>requestAnimationFrame(()=>legalEl.classList.add('open'))); }
+  if(legalCur!==k){ legalCur=k; const doc=$('#lgDoc'); doc.replaceChildren(tpl.content.cloneNode(true)); const h1=doc.querySelector('.lg-title'); if(h1) h1.id='lgDocTitle';
+    const toc=$('#lgToc'); toc.innerHTML='<p class="label">Contenido</p>'; doc.querySelectorAll('section').forEach((sec,i)=>{ sec.id='lg-'+k+'-'+(i+1); const h=sec.querySelector('h2'); if(!h) return; const b=document.createElement('button'); b.type='button'; b.textContent=h.textContent; b.addEventListener('click',()=>sec.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})); toc.appendChild(b); });
+    $$('.lg-tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+k)); $$('.lg-tabs a').forEach(a=>{ if(a.hasAttribute('aria-current')) a.setAttribute('aria-current','page'); });
+    legalEl.scrollTop=0; document.title=tpl.dataset.title+' · MEXCY STUDIO'; legalSpy(); }
+  setTimeout(()=>$('#lgClose').focus({preventScroll:true}),60); }
+function closeLegal(){ legalEl.classList.remove('open'); document.documentElement.style.overflow=''; document.title='MEXCY STUDIO'; legalCur=''; history.replaceState(null,'',location.pathname+location.search); setTimeout(()=>{ legalEl.hidden=true; if(legalFocus&&legalFocus.isConnected) legalFocus.focus({preventScroll:true}); },reduce?0:600); }
+$('#lgClose').addEventListener('click',closeLegal);
+function legalSpy(){ const secs=[...$('#lgDoc').querySelectorAll('section')], bs=[...$('#lgToc').querySelectorAll('button')]; const top=legalEl.scrollTop+140; let a=0; secs.forEach((s,i)=>{ if(s.offsetTop<=top) a=i; }); bs.forEach((b,i)=>b.setAttribute('aria-current',i===a?'true':'false')); }
+legalEl.addEventListener('scroll',()=>requestAnimationFrame(legalSpy),{passive:true});
+addEventListener('keydown',e=>{ if(e.key==='Escape' && !legalEl.hidden && $('#ckm').hidden) closeLegal(); });
+
+/* COOKIES: banner, centro de preferencias y bloqueo previo de tecnologías no esenciales */
+const CK_KEY='mexcy-consent', CK_VER='1.1', CK_CATS=['preferencias','analiticas','publicitarias'];
+function ckRead(){ try{ const v=JSON.parse(localStorage.getItem(CK_KEY)||'null'); if(v&&v.v===CK_VER&&Date.now()-Date.parse(v.fecha)<365*864e5) return v; }catch(e){} return null; }
+function ckApply(cat){ $$('script[type="text/plain"][data-consent]').forEach(sc=>{ if(cat[sc.dataset.consent]&&!sc.dataset.done){ const n=document.createElement('script'); [...sc.attributes].forEach(a=>{ if(a.name!=='type'&&a.name!=='data-consent') n.setAttribute(a.name,a.value); }); n.text=sc.text; sc.dataset.done='1'; sc.after(n); } }); }
+function ckSave(cat){ const v={v:CK_VER,fecha:new Date().toISOString(),categorias:cat}; try{ localStorage.setItem(CK_KEY,JSON.stringify(v)); }catch(e){} ckApply(cat); hideCk(); closeCkm(); toast('Preferencias de cookies guardadas'); }
+const ckEl=$('#ck'), ckmEl=$('#ckm');
+function showCk(){ ckEl.hidden=false; requestAnimationFrame(()=>ckEl.classList.add('on')); onScroll(); }
+function hideCk(){ ckEl.classList.remove('on'); setTimeout(()=>{ ckEl.hidden=true; onScroll(); },400); }
+let ckmFocus=null;
+function openCkm(){ ckmFocus=document.activeElement; const cur=ckRead(); $$('#ckm [data-cat]').forEach(i=>i.checked=!!(cur&&cur.categorias[i.dataset.cat])); ckmEl.hidden=false; requestAnimationFrame(()=>ckmEl.classList.add('on')); setTimeout(()=>ckmEl.querySelector('[data-cat]').focus(),50); }
+function closeCkm(){ if(ckmEl.hidden) return; ckmEl.classList.remove('on'); setTimeout(()=>{ ckmEl.hidden=true; if(ckmFocus&&ckmFocus.isConnected) ckmFocus.focus({preventScroll:true}); },300); }
+const allCats=v=>Object.fromEntries(CK_CATS.map(c=>[c,v]));
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-ck],[data-cookie-open]'); if(!b) return; if(b.hasAttribute('data-cookie-open')){ openCkm(); return; } const a=b.dataset.ck;
+  if(a==='all') ckSave(allCats(true)); else if(a==='none') ckSave(allCats(false)); else if(a==='cfg') openCkm(); else if(a==='close') closeCkm(); else if(a==='close-link') closeCkm(); else if(a==='reset'){ try{ localStorage.removeItem(CK_KEY); }catch(_){} closeCkm(); setTimeout(showCk,320); toast('Elección retirada. Vuelve a elegir cuando quieras.'); }
+  else if(a==='save') ckSave(Object.fromEntries($$('#ckm [data-cat]').map(i=>[i.dataset.cat,i.checked]))); });
+ckmEl.addEventListener('click',e=>{ if(e.target===ckmEl) closeCkm(); });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&!ckmEl.hidden) closeCkm(); });
+let ckInit=false;
+function initCookies(){ if(ckInit) return; ckInit=true; window.__mexcyCk=true; const cur=ckRead(); if(cur) ckApply(cur.categorias); else showCk(); }
+/* respaldo: el aviso de cookies aparece aunque la intro tarde o falle */
+setTimeout(()=>{ try{ initCookies(); }catch(_){ try{ showCk(); }catch(__){} } },9000);
+
+/* Encuadre automático: si una imagen no tiene la misma proporción que su caja, se muestra completa (sin recortar ni deformar) */
+const FIT_IN='.show-main,.show-side,.prow-media,.case-cover,.preview';
+function fitCheck(im){ if(typeof FIT_IN==='undefined') return; if(!im.naturalWidth||!im.closest(FIT_IN)) return; const bw=im.clientWidth||im.parentElement.clientWidth, bh=im.clientHeight||im.parentElement.clientHeight; if(!bw||!bh) return; const r=im.naturalWidth/im.naturalHeight, b=bw/bh; im.classList.toggle('fit',Math.max(r/b,b/r)>1.3); }
+document.addEventListener('load',e=>{ if(e.target.tagName==='IMG') fitCheck(e.target); },true);
+const fitAll=()=>$$('img').forEach(fitCheck); fitAll(); addEventListener('resize',()=>{ clearTimeout(fitAll._t); fitAll._t=setTimeout(fitAll,200); });
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{sizeProcess();onScroll();});
+routeHash();
+})();
+</script>
+
+</body>
+</html>

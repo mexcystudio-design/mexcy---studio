@@ -1,0 +1,108 @@
+// MEXCY STUDIO · Función de contacto (Cloudflare Pages Functions) · ruta: POST /api/contacto
+// Valida la solicitud, registra la aceptación (inmutable) en Supabase y notifica por correo con Resend.
+// Variables de entorno (Cloudflare > Workers & Pages > tu proyecto > Settings > Variables and Secrets). NUNCA en el código del sitio:
+//   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, RESEND_FROM, CONTACT_TO, IP_SALT, ALLOWED_ORIGINS (coma)
+const DOC_VER = { terminos: '1.1', privacidad: '1.1', cookies: '1.0', cancelaciones: '1.1' };
+export const CONSENT_TXT = {
+  terminos: 'He leído y acepto los Términos y Condiciones de MEXCY STUDIO.',
+  privacidad: 'He leído el Aviso de Privacidad de MEXCY STUDIO y conozco el tratamiento que se dará a mis datos personales.',
+  comunicaciones: 'Acepto recibir novedades y promociones de MEXCY STUDIO por correo electrónico o WhatsApp. Puedo retirar esta autorización en cualquier momento.'
+};
+const SERVICIOS = ['Branding','Administración de marca','Diseño de producto','Cerámica','Packaging','Ilustración','Creación de personajes','Contenido digital','Objetos 3D','Impresión 3D','Fotografía','Naming','Tarjetas','Animación'];
+const PRESUPUESTOS = ['', 'Menos de $10,000 MXN', '$10,000 a $25,000 MXN', '$25,000 a $50,000 MXN', 'Más de $50,000 MXN'];
+const INICIOS = ['', 'Lo antes posible', 'En 1 mes', 'En 1 a 3 meses', 'En más de 3 meses'];
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
+const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+
+export function validar(b) {
+  const c = {}; const d = b && typeof b.datos === 'object' && b.datos ? b.datos : {};
+  const out = {
+    nombre: str(d.nombre, 80), correo: str(d.correo, 120).toLowerCase(), whatsapp: str(d.whatsapp, 20), marca: str(d.marca, 80), ubicacion: str(d.ubicacion, 80),
+    servicios: Array.isArray(d.servicios) ? d.servicios.filter(s => SERVICIOS.includes(s)).slice(0, 14) : [],
+    descripcion: str(d.descripcion, 2000), objetivos: str(d.objetivos, 1000), presupuesto: str(d.presupuesto, 40), inicio: str(d.inicio, 40), referencias: str(d.referencias, 300)
+  };
+  if (out.nombre.length < 2) c.nombre = 'Escribe tu nombre completo.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(out.correo)) c.correo = 'Escribe un correo válido.';
+  if (out.whatsapp && !/^\+?[\d\s().-]{8,20}$/.test(out.whatsapp)) c.whatsapp = 'Número no válido.';
+  if (!out.servicios.length) c.servicios = 'Elige al menos un servicio.';
+  if (out.descripcion.length < 20) c.descripcion = 'La descripción debe tener al menos 20 caracteres.';
+  if (out.referencias && !/^https?:\/\/\S+\.\S+/.test(out.referencias)) c.referencias = 'Enlace no válido.';
+  if (!PRESUPUESTOS.includes(out.presupuesto)) c.presupuesto = 'Opción no válida.';
+  if (!INICIOS.includes(out.inicio)) c.inicio = 'Opción no válida.';
+  const k = b && b.consentimiento || {};
+  if (!(k.terminos && k.terminos.aceptado === true && k.terminos.version === DOC_VER.terminos && k.terminos.texto === CONSENT_TXT.terminos)) c.terms = 'Falta aceptar los Términos y Condiciones vigentes.';
+  if (!(k.privacidad && k.privacidad.aceptado === true && k.privacidad.version === DOC_VER.privacidad && k.privacidad.texto === CONSENT_TXT.privacidad)) c.priv = 'Falta confirmar el Aviso de Privacidad vigente.';
+  const mkt = !!(k.comunicaciones && k.comunicaciones.aceptado === true && k.comunicaciones.texto === CONSENT_TXT.comunicaciones);
+  if (!UUID.test(String(b && b.requestId || ''))) c._ = 'Solicitud no válida.';
+  if (str(b && b.formId, 40) !== 'contacto-web-v1') c._ = 'Formulario no válido.';
+  return { campos: c, datos: out, marketing: mkt };
+}
+
+async function sha256(t) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+export async function handle(req, env, clientIp) {
+  if (req.method !== 'POST') return json(405, { error: 'metodo' });
+  const allowed = (env('ALLOWED_ORIGINS') || '').split(',').map(s => s.trim()).filter(Boolean);
+  const origin = req.headers.get('origin') || '';
+  if (allowed.length && !allowed.includes(origin)) return json(403, { error: 'origen' });
+  if (!(req.headers.get('content-type') || '').includes('application/json')) return json(415, { error: 'tipo' });
+  const raw = await req.text(); if (raw.length > 25000) return json(413, { error: 'tamano' });
+  let b; try { b = JSON.parse(raw); } catch { return json(400, { error: 'json' }); }
+  if (str(b.hp, 200)) return json(200, { ok: true });               // trampa para bots: no se guarda ni se envía nada
+  if (!(Number(b.elapsedMs) >= 3000)) return json(400, { error: 'demasiado_rapido' });
+  const v = validar(b);
+  if (Object.keys(v.campos).length) return json(422, { error: 'validacion', campos: v.campos });
+
+  const SB = env('SUPABASE_URL'), KEY = env('SUPABASE_SERVICE_ROLE_KEY');
+  if (!SB || !KEY || !env('RESEND_API_KEY') || !env('CONTACT_TO') || !env('RESEND_FROM') || !env('IP_SALT')) return json(500, { error: 'configuracion' });
+  const sb = (path, init = {}) => fetch(`${SB}/rest/v1/${path}`, { ...init, headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', ...(init.headers || {}) } });
+  const ip = clientIp || req.headers.get('cf-connecting-ip') || '';
+  const ipHash = ip ? (await sha256(env('IP_SALT') + '|' + ip)).slice(0, 32) : null;
+  const ua = str(req.headers.get('user-agent'), 200);
+  const id = String(b.requestId).toLowerCase();
+  const cli = b.cliente || {};
+  const cliFecha = !isNaN(Date.parse(cli.fecha)) ? new Date(cli.fecha).toISOString() : null;
+  try {
+    if (ipHash) {
+      const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+      const r = await sb(`solicitudes?select=id&ip_hash=eq.${ipHash}&recibido_en=gte.${encodeURIComponent(since)}`, { method: 'HEAD', headers: { Prefer: 'count=exact' } });
+      const n = Number((r.headers.get('content-range') || '*/0').split('/')[1]);
+      if (n >= 5) return json(429, { error: 'limite' });
+    }
+    const d = v.datos;
+    const r1 = await sb('solicitudes?on_conflict=request_id', { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' },
+      body: JSON.stringify({ request_id: id, form_id: 'contacto-web-v1', nombre: d.nombre, correo: d.correo, whatsapp: d.whatsapp || null, marca: d.marca || null, ubicacion: d.ubicacion || null,
+        servicios: d.servicios, descripcion: d.descripcion, objetivos: d.objetivos || null, presupuesto: d.presupuesto || null, inicio: d.inicio || null, referencias: d.referencias || null,
+        marketing: v.marketing, ip_hash: ipHash, user_agent: ua, origen: str(cli.origen, 120) }) });
+    if (!r1.ok) throw new Error('db_solicitud_' + r1.status);
+    const r2 = await sb('aceptaciones?on_conflict=request_id', { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' },
+      body: JSON.stringify({ request_id: id, form_id: 'contacto-web-v1', titular_nombre: d.nombre, titular_correo: d.correo, cliente_fecha: cliFecha, cliente_zona: str(cli.zona, 64),
+        terminos_version: DOC_VER.terminos, terminos_aceptado: true, terminos_texto: CONSENT_TXT.terminos,
+        privacidad_version: DOC_VER.privacidad, privacidad_aceptado: true, privacidad_texto: CONSENT_TXT.privacidad,
+        comunicaciones_aceptado: v.marketing, comunicaciones_texto: CONSENT_TXT.comunicaciones,
+        documentos_mostrados: DOC_VER, origen: str(cli.origen, 120), ip_hash: ipHash, user_agent: ua }) });
+    if (!r2.ok) throw new Error('db_aceptacion_' + r2.status);
+    await sb('bitacora', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ evento: 'solicitud_recibida', request_id: id }) });
+
+    const html = `<h2>Nueva solicitud desde el sitio</h2><table cellpadding="6">${[['Nombre', d.nombre], ['Correo', d.correo], ['WhatsApp', d.whatsapp], ['Marca', d.marca], ['Ubicación', d.ubicacion], ['Servicios', d.servicios.join(', ')], ['Proyecto', d.descripcion], ['Objetivos', d.objetivos], ['Presupuesto', d.presupuesto], ['Inicio', d.inicio], ['Referencias', d.referencias], ['Acepta comunicaciones', v.marketing ? 'Sí' : 'No'], ['Folio', id]].filter(r => r[1]).map(([a, x]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(x).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table>`;
+    const re = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${env('RESEND_API_KEY')}`, 'Content-Type': 'application/json', 'Idempotency-Key': id },
+      body: JSON.stringify({ from: env('RESEND_FROM'), to: [env('CONTACT_TO')], reply_to: d.correo, subject: `Nueva solicitud · ${d.servicios.join(', ')} · ${d.nombre}`, html }) });
+    const estado = re.ok ? 'enviado' : 'fallido';
+    await sb(`solicitudes?request_id=eq.${id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ estado_correo: estado }) });
+    await sb('bitacora', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ evento: 'correo_' + estado, request_id: id, detalle: re.ok ? null : { status: re.status } }) });
+    if (!re.ok) return json(502, { error: 'correo' });
+    return json(200, { ok: true, id });
+  } catch (e) {
+    console.error('contacto_error', e && e.message);            // sin datos personales en los registros
+    return json(500, { error: 'servidor' });
+  }
+}
+
+// Cloudflare Pages: POST /api/contacto
+export async function onRequestPost({ request, env }) {
+  return handle(request, (k) => env[k], request.headers.get('cf-connecting-ip') || '');
+}
+export async function onRequest() { return json(405, { error: 'metodo' }); }
