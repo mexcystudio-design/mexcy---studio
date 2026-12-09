@@ -156,33 +156,34 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .hero-side .hs-sub{font-size:clamp(14px,1vw,16px);line-height:1.45;max-width:46ch;opacity:.82}
 .hero-side .hero-btns{margin-top:10px}
 .hero-btns{display:flex;flex-wrap:wrap;gap:var(--s1)}
-.hero-iso{position:absolute;z-index:1;opacity:1;will-change:opacity;right:calc(var(--gutr) + 2vw);top:50%;width:min(34vw,50vh,560px);aspect-ratio:750/515;transform:translateY(-58%);pointer-events:none}
+/* Isotipo: caja que ocupa el espacio libre (entre el texto y la tira) y el isotipo centrado dentro con márgenes automáticos */
+.hero-iso-wrap{position:absolute;z-index:1;display:flex;pointer-events:none;left:var(--isoL,50vw);right:var(--isoR,8vw);top:var(--isoT,96px);bottom:var(--isoB,6vh)}
+.hero-iso{position:relative;margin:auto;opacity:1;will-change:opacity;width:var(--isoW,min(34vw,60vh));aspect-ratio:750/515;pointer-events:none}
 .hero-iso svg{opacity:0;transform:scale(.94);transition:opacity 1200ms ease 900ms,transform 1600ms var(--ease-out) 900ms}
 .ready .hero-iso svg{opacity:1;transform:none}
-@media (max-width:820px){.hero-iso{right:auto;left:50%;top:calc(env(safe-area-inset-top,0px) + 92px);width:min(58vw,28vh,320px);transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.hero-iso svg{transition:none}}
 /* HERO v3.7 · composición según la maqueta: rótulo bajo el menú, isotipo grande al centro-derecha, tira de proyectos en el borde derecho */
 .hero-kicker{position:absolute;z-index:3;left:var(--gut);top:calc(env(safe-area-inset-top,0px) + 70px);margin:0;font-size:11px}
-.hero-iso{left:47vw;right:auto;top:54%;width:min(37vw,70vh,760px);transform:translateY(-50%)}
 .hero-side{grid-column:1 / span 5}
 .hero-grid{max-width:none}
 .hero h1{grid-column:1 / span 6}
 .hero-side .hs-lead{font-size:clamp(17px,1.25vw,24px);max-width:23ch}
 .hero-side .hs-sub{font-size:clamp(14px,.95vw,18px);max-width:40ch}
 /* tira de película: imágenes medio escondidas en el borde, subiendo sin fin; cada cuadro sube y baja su opacidad en ola */
-.hero-film{--fw:clamp(64px,7vw,136px);position:absolute;z-index:1;top:0;bottom:0;right:calc(var(--fw) * -.42);width:var(--fw);overflow:hidden;pointer-events:none;
+.hero-stage{--fw:clamp(64px,7vw,136px)}
+.hero-film{position:absolute;z-index:1;top:0;bottom:0;right:calc(var(--fw) * -.42);width:var(--fw);overflow:hidden;pointer-events:none;
   -webkit-mask:linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent)}
 .hf-track{display:flex;flex-direction:column;animation:hfUp 56s linear infinite;will-change:transform}
 .hf-track img{display:block;width:100%;aspect-ratio:1/2.07;object-fit:cover;object-position:50% 50%;margin-bottom:calc(var(--fw) * .52);border-radius:3px;opacity:.3;animation:hfPulse 7s ease-in-out infinite;animation-delay:calc(var(--i) * -.85s)}
 @keyframes hfUp{to{transform:translateY(-50%)}}
 @keyframes hfPulse{0%,100%{opacity:.22}50%{opacity:.92}}
-@media (max-width:1080px){.hero-side{grid-column:1 / span 8}.hero .hero-grid h1{grid-column:1 / span 7}.hero-iso{left:63vw;top:34%;width:min(28vw,30vh)}}
+@media (max-width:1080px){.hero-side{grid-column:1 / span 8}.hero .hero-grid h1{grid-column:1 / span 7}}
 @media (max-width:820px){
   .hero-kicker{top:calc(env(safe-area-inset-top,0px) + 74px)}
-  .hero-iso{left:50%;top:calc(env(safe-area-inset-top,0px) + 112px);width:min(58vw,26vh,320px);transform:translateX(-50%)}
   .hero-side{grid-column:1 / -1}
   .hero .hero-grid h1{grid-column:1 / -1}
-  .hero-film{--fw:12vw;right:-7vw}
+  .hero-stage{--fw:12vw}
+  .hero-film{right:-7vw}
 }
 @media (prefers-reduced-motion:reduce){.hf-track,.hf-track img{animation:none}.hf-track img{opacity:.5}}
 .hero-iso svg{width:100%;height:100%;overflow:visible}
@@ -943,7 +944,7 @@ img.fit{object-fit:contain!important;object-position:center}
   <section class="hero" id="top" aria-label="Portada">
     <div class="hero-stage">
       <p class="hero-kicker label"><span><span class="nw">MEXCY</span> STUDIO · Estudio creativo</span></p>
-      <div class="hero-iso" aria-hidden="true"><svg viewBox="165 290 750 515" data-iso></svg></div>
+      <div class="hero-iso-wrap" id="isoWrap"><div class="hero-iso" aria-hidden="true"><svg viewBox="165 290 750 515" data-iso></svg></div></div>
       <div class="hero-film" id="heroFilm" aria-hidden="true"><div class="hf-track" id="hfTrack"></div></div>
       <div class="wrap hero-grid g12">
         <h1 id="heroH" aria-label="Soñemos en grande"><span class="ln" aria-hidden="true"><span>Soñemos</span></span><span class="ln" aria-hidden="true"><span>en</span></span><span class="ln" aria-hidden="true"><span class="red">grande</span></span></h1>
@@ -1814,6 +1815,14 @@ const cardSrc=(k,w)=>`assets/img/card/${k}-${w}.webp`;
 const heroFilm=$('#heroFilm');
 if(heroFilm){ const one=FILM.map((k,i)=>`<img src="${cardSrc(k,660)}" alt="" loading="lazy" decoding="async" width="660" height="807" style="--i:${i}">`).join(''); $('#hfTrack').innerHTML=one+one.replace(/--i:(\d+)/g,(m,n)=>'--i:'+(+n+FILM.length)); }
 { const tr=$('#triad'); if(tr) new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ tr.classList.add('loop'); o.disconnect(); } },{rootMargin:'0px 0px -10% 0px'}).observe(tr); }
+/* ISOTIPO · se mide el espacio libre real (fin del título → inicio de la tira; en celular: rótulo → título) y se centra con márgenes */
+function isoLayout(){ const w=$('#isoWrap'), film=$('#heroFilm'), kick=$('.hero-kicker'), h1=$('#heroH'); if(!w||!film||!kick||!h1) return;
+  const vw=innerWidth, vh=innerHeight, mob=vw<821, fl=film.getBoundingClientRect().left, kb=kick.getBoundingClientRect().bottom;
+  const lx=h1.querySelector('.ln .lx')||h1.querySelector('.ln>span'); const rg=document.createRange(); rg.selectNodeContents(lx); const tr=rg.getBoundingClientRect().right;
+  const gut=parseFloat(getComputedStyle($('.hero-grid')).paddingLeft)||20; let L,R,T,B,W;
+  if(!mob){ L=tr; R=vw-fl; T=kb+12; B=vh*.07; const bw=vw-L-R, bh=vh-T-B; W=Math.min(bw*.74,bh*1.456*.8,780); }
+  else { L=gut; R=vw-fl+6; T=kb+14; B=vh-h1.getBoundingClientRect().top+10; const bw=vw-L-R, bh=vh-T-B; W=Math.min(bw*.8,bh*1.456*.78,340); }
+  w.style.setProperty('--isoL',L.toFixed(1)+'px'); w.style.setProperty('--isoR',R.toFixed(1)+'px'); w.style.setProperty('--isoT',T.toFixed(1)+'px'); w.style.setProperty('--isoB',Math.max(0,B).toFixed(1)+'px'); w.style.setProperty('--isoW',Math.max(60,W).toFixed(1)+'px'); }
 const heroH=$('#heroH');
 function onScroll(){ try{ onScrollBody(); }catch(e){ if(!onScroll._w){ onScroll._w=1; console.error('onScroll',e); } } }
 function onScrollBody(){
@@ -1924,7 +1933,8 @@ const FIT_IN='.show-main,.show-side,.prow-media,.case-cover,.preview';
 function fitCheck(im){ if(typeof FIT_IN==='undefined') return; if(!im.naturalWidth||!im.closest(FIT_IN)) return; const bw=im.clientWidth||im.parentElement.clientWidth, bh=im.clientHeight||im.parentElement.clientHeight; if(!bw||!bh) return; const r=im.naturalWidth/im.naturalHeight, b=bw/bh; im.classList.toggle('fit',Math.max(r/b,b/r)>1.3); }
 document.addEventListener('load',e=>{ if(e.target.tagName==='IMG') fitCheck(e.target); },true);
 const fitAll=()=>$$('img').forEach(fitCheck); fitAll(); addEventListener('resize',()=>{ clearTimeout(fitAll._t); fitAll._t=setTimeout(fitAll,200); });
-if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{sizeProcess();onScroll();});
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{sizeProcess();onScroll();isoLayout();});
+isoLayout(); setTimeout(isoLayout,2600); { let it; addEventListener('resize',()=>{ clearTimeout(it); it=setTimeout(isoLayout,140); }); }
 routeHash();
 })();
 </script>
