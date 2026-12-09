@@ -161,6 +161,30 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .ready .hero-iso svg{opacity:1;transform:none}
 @media (max-width:820px){.hero-iso{right:auto;left:50%;top:calc(env(safe-area-inset-top,0px) + 92px);width:min(58vw,28vh,320px);transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.hero-iso svg{transition:none}}
+/* HERO v3.7 · composición según la maqueta: rótulo bajo el menú, isotipo grande al centro-derecha, tira de proyectos en el borde derecho */
+.hero-kicker{position:absolute;z-index:3;left:var(--gut);top:calc(env(safe-area-inset-top,0px) + 70px);margin:0;font-size:11px}
+.hero-iso{left:47vw;right:auto;top:54%;width:min(37vw,70vh,760px);transform:translateY(-50%)}
+.hero-side{grid-column:1 / span 5}
+.hero-grid{max-width:none}
+.hero h1{grid-column:1 / span 6}
+.hero-side .hs-lead{font-size:clamp(17px,1.25vw,24px);max-width:23ch}
+.hero-side .hs-sub{font-size:clamp(14px,.95vw,18px);max-width:40ch}
+/* tira de película: imágenes medio escondidas en el borde, subiendo sin fin; cada cuadro sube y baja su opacidad en ola */
+.hero-film{--fw:clamp(64px,7vw,136px);position:absolute;z-index:1;top:0;bottom:0;right:calc(var(--fw) * -.42);width:var(--fw);overflow:hidden;pointer-events:none;
+  -webkit-mask:linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent)}
+.hf-track{display:flex;flex-direction:column;animation:hfUp 56s linear infinite;will-change:transform}
+.hf-track img{display:block;width:100%;aspect-ratio:1/2.07;object-fit:cover;object-position:50% 50%;margin-bottom:calc(var(--fw) * .52);border-radius:3px;opacity:.3;animation:hfPulse 7s ease-in-out infinite;animation-delay:calc(var(--i) * -.85s)}
+@keyframes hfUp{to{transform:translateY(-50%)}}
+@keyframes hfPulse{0%,100%{opacity:.22}50%{opacity:.92}}
+@media (max-width:1080px){.hero-side{grid-column:1 / span 8}.hero .hero-grid h1{grid-column:1 / span 7}.hero-iso{left:63vw;top:34%;width:min(28vw,30vh)}}
+@media (max-width:820px){
+  .hero-kicker{top:calc(env(safe-area-inset-top,0px) + 74px)}
+  .hero-iso{left:50%;top:calc(env(safe-area-inset-top,0px) + 112px);width:min(58vw,26vh,320px);transform:translateX(-50%)}
+  .hero-side{grid-column:1 / -1}
+  .hero .hero-grid h1{grid-column:1 / -1}
+  .hero-film{--fw:12vw;right:-7vw}
+}
+@media (prefers-reduced-motion:reduce){.hf-track,.hf-track img{animation:none}.hf-track img{opacity:.5}}
 .hero-iso svg{width:100%;height:100%;overflow:visible}
 .hero-iso path{fill:var(--blanco)}
 .hero-reel{position:absolute;inset:clamp(10px,1.2vw,18px);z-index:5;border-radius:var(--r);overflow:hidden;clip-path:inset(100% 30% 0 30% round 4px);will-change:clip-path;background:var(--negro)}
@@ -189,6 +213,13 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .triad svg{width:100%;height:100%;overflow:visible}
 .triad .ln{stroke:var(--negro);stroke-width:1.5;fill:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1500ms var(--ease-io)}
 .triad.in .ln{stroke-dashoffset:0}
+/* bucle: se dibuja, se sostiene y se borra; se repite sin fin */
+.triad.loop .ln{animation:triadLoop 7s var(--ease-io) infinite}
+.triad.loop .ln:nth-of-type(2){animation-delay:.35s}.triad.loop .ln.acc{animation-delay:.8s}
+.triad.loop text{animation:triadTxt 7s ease infinite}.triad.loop .center{animation-delay:.8s}
+@keyframes triadLoop{0%{stroke-dashoffset:1}28%,72%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+@keyframes triadTxt{0%,8%{opacity:.15}30%,74%{opacity:1}96%,100%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.triad.loop .ln,.triad.loop text{animation:none;stroke-dashoffset:0;opacity:1}}
 .triad .ln.acc{stroke:var(--verde);stroke-width:2.5}
 .triad text{font-family:var(--f);font-size:28px;fill:var(--negro)}
 .triad .center{fill:var(--verde);font-weight:700;font-size:18px}
@@ -911,9 +942,10 @@ img.fit{object-fit:contain!important;object-position:center}
 <main>
   <section class="hero" id="top" aria-label="Portada">
     <div class="hero-stage">
+      <p class="hero-kicker label"><span><span class="nw">MEXCY</span> STUDIO · Estudio creativo</span></p>
       <div class="hero-iso" aria-hidden="true"><svg viewBox="165 290 750 515" data-iso></svg></div>
+      <div class="hero-film" id="heroFilm" aria-hidden="true"><div class="hf-track" id="hfTrack"></div></div>
       <div class="wrap hero-grid g12">
-        <p class="hero-kicker label"><span><span class="nw">MEXCY</span> STUDIO · Estudio creativo</span></p>
         <h1 id="heroH" aria-label="Soñemos en grande"><span class="ln" aria-hidden="true"><span>Soñemos</span></span><span class="ln" aria-hidden="true"><span>en</span></span><span class="ln" aria-hidden="true"><span class="red">grande</span></span></h1>
         <div class="hero-side">
           <p class="hs-lead">Transformamos ideas en experiencias visuales.</p>
@@ -1776,12 +1808,18 @@ const hero=$('.hero'), reel=$('#reel'), reelImg=reel.querySelector('img');
 const badge=$('#badge'), bttPrg=$('#bttPrg'), cbL=$$('.cb-l');
 var GW=[], SUBS=[], SCS=[]; var HL=[...document.querySelectorAll('#heroH .ln>span')].map(sp=>{ const x=document.createElement('span'); x.className='lx'; while(sp.firstChild) x.appendChild(sp.firstChild); sp.appendChild(x); return x; }); const heroSide=[$('.hero-kicker'),$('.hero-side')].filter(Boolean); setTimeout(()=>document.documentElement.classList.add('hero-scrolled'),4200); const DIRS=[[-1,1],[-1,-1],[1,1],[1,-1]]; const heroIsoBox=$('.hero-iso');
 let lastY=scrollY, vel=0, mqX=0;
+/* HERO · tira de película (proyectos reales, formato 1080×1320 recortado en vertical) */
+const FILM=['ma-poster','ta-patron','bh-poster','vi-ilustracion','rm-cajas','ta-peluches','be-rojo','rm-sello','ta-cara','vi-botellas','bo-story','ta-playera'];
+const cardSrc=(k,w)=>`assets/img/card/${k}-${w}.webp`;
+const heroFilm=$('#heroFilm');
+if(heroFilm){ const one=FILM.map((k,i)=>`<img src="${cardSrc(k,660)}" alt="" loading="lazy" decoding="async" width="660" height="807" style="--i:${i}">`).join(''); $('#hfTrack').innerHTML=one+one.replace(/--i:(\d+)/g,(m,n)=>'--i:'+(+n+FILM.length)); }
+{ const tr=$('#triad'); if(tr) new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ tr.classList.add('loop'); o.disconnect(); } },{rootMargin:'0px 0px -10% 0px'}).observe(tr); }
 const heroH=$('#heroH');
 function onScroll(){ try{ onScrollBody(); }catch(e){ if(!onScroll._w){ onScroll._w=1; console.error('onScroll',e); } } }
 function onScrollBody(){
   const y=scrollY, vh=innerHeight;
   const hp=clamp(y/(hero.offsetHeight-vh),0,1);
-  if(heroIsoBox) heroIsoBox.style.opacity=lerp(1,.06,smooth(.18,.62,hp)).toFixed(3);
+  if(heroIsoBox){ const io=lerp(1,.06,smooth(.18,.62,hp)).toFixed(3); heroIsoBox.style.opacity=io; if(heroFilm) heroFilm.style.opacity=io; }
   const e=reduce?1:smooth(.32,.86,hp);
   if(HL&&HL.length&&!reduce){ /* SALIDA de «Soñemos en grande»: ligada al scroll, reversible */
     const x1=smooth(.15,.46,hp), x2=smooth(.19,.50,hp), x3=smooth(.23,.56,hp), xs=smooth(.13,.40,hp);
