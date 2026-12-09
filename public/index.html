@@ -138,6 +138,7 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .hero-kicker{grid-column:1 / span 7;display:flex;gap:var(--s2);font-size:11px}
 .hero h1{grid-column:1 / span 8;position:relative;z-index:2;container-type:inline-size;font-size:var(--t-mega);text-transform:uppercase;line-height:.9;letter-spacing:-.05em}
 .hero h1 .ln{display:block;font-size:min(var(--t-mega),17.4cqi,19svh);clip-path:inset(-.5em -.3em -.2em -.3em);white-space:nowrap}
+.hero h1 .ln:first-child{padding-top:.2em} /* aire para la tilde de la Ñ: nunca toca el texto de arriba */
 .hero h1 .ln>span{display:block}
 .hero h1 .lx{display:block;will-change:transform}
 /* ENTRADA · línea 1 sube desde la máscara, «EN» entra de lado, «GRANDE» se revela con un barrido */
@@ -155,7 +156,11 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .hero-side .hs-sub{font-size:clamp(14px,1vw,16px);line-height:1.45;max-width:46ch;opacity:.82}
 .hero-side .hero-btns{margin-top:10px}
 .hero-btns{display:flex;flex-wrap:wrap;gap:var(--s1)}
-.hero-iso{position:absolute;z-index:2;opacity:1;will-change:opacity;right:var(--gutr);top:calc(env(safe-area-inset-top,0px) + 110px);width:min(27vw,40vh,480px);aspect-ratio:750/515;pointer-events:none}
+.hero-iso{position:absolute;z-index:1;opacity:1;will-change:opacity;right:calc(var(--gutr) + 2vw);top:50%;width:min(34vw,50vh,560px);aspect-ratio:750/515;transform:translateY(-58%);pointer-events:none}
+.hero-iso svg{opacity:0;transform:scale(.94);transition:opacity 1200ms ease 900ms,transform 1600ms var(--ease-out) 900ms}
+.ready .hero-iso svg{opacity:1;transform:none}
+@media (max-width:820px){.hero-iso{right:auto;left:50%;top:calc(env(safe-area-inset-top,0px) + 92px);width:min(58vw,28vh,320px);transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.hero-iso svg{transition:none}}
 .hero-iso svg{width:100%;height:100%;overflow:visible}
 .hero-iso path{fill:var(--blanco)}
 .hero-reel{position:absolute;inset:clamp(10px,1.2vw,18px);z-index:5;border-radius:var(--r);overflow:hidden;clip-path:inset(100% 30% 0 30% round 4px);will-change:clip-path;background:var(--negro)}
@@ -906,6 +911,7 @@ img.fit{object-fit:contain!important;object-position:center}
 <main>
   <section class="hero" id="top" aria-label="Portada">
     <div class="hero-stage">
+      <div class="hero-iso" aria-hidden="true"><svg viewBox="165 290 750 515" data-iso></svg></div>
       <div class="wrap hero-grid g12">
         <p class="hero-kicker label"><span><span class="nw">MEXCY</span> STUDIO · Estudio creativo</span></p>
         <h1 id="heroH" aria-label="Soñemos en grande"><span class="ln" aria-hidden="true"><span>Soñemos</span></span><span class="ln" aria-hidden="true"><span>en</span></span><span class="ln" aria-hidden="true"><span class="red">grande</span></span></h1>
