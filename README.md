@@ -7,7 +7,10 @@ Sitio oficial de MEXCY STUDIO en **mexcy.com.mx**, sin insignias de terceros.
 - `functions/api/contacto.js` → función del formulario (`POST /api/contacto`): valida, guarda la solicitud y la aceptación en Supabase y avisa por correo con Resend.
 - `backend/` → esquema de la base de datos, respaldo y pruebas (no se publica).
 
-## Configuración en Cloudflare Pages
+## Despliegue en Cloudflare
+El repositorio trae `wrangler.jsonc` (Worker con archivos estáticos de `public/` y el formulario en `worker/index.js`). En Cloudflare: Create application → From Git repository → deploy command `npx wrangler deploy`.
+
+### Alternativa: Cloudflare Pages
 - Framework preset: **None**
 - Build command: *(vacío)*
 - Build output directory: **public**
