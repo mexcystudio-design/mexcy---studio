@@ -826,8 +826,15 @@ mark.pend,.pend-s{background:var(--rojo);color:var(--negro);font-family:var(--f)
 .hc-layer{position:absolute;inset:0;perspective:1400px;perspective-origin:50% 46%;transform-style:preserve-3d;pointer-events:none}
 
 .hc-back{z-index:1}.hc-front{z-index:3}
-.hc-card{position:absolute;left:50%;top:50%;height:var(--ch);aspect-ratio:var(--ar);border-radius:5px;overflow:hidden;background:var(--negro);backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 30px 60px -30px rgba(0,0,0,.9)}
-.hc-card img{width:100%;height:100%;object-fit:cover;display:block}
+/* Dos capas de transformación: .hc-card = trayectoria del scroll · .hc-in = reacción al cursor (nunca se pisan) */
+.hc-card{position:absolute;left:50%;top:50%;height:var(--ch);aspect-ratio:var(--ar);border-radius:5px;transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity}
+.hc-in{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:var(--negro);backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform;
+  box-shadow:0 0 0 1px rgba(255,255,255,calc(.07 + var(--gi,0) * .1)),0 0 calc(var(--gi,0) * 36px) calc(var(--gi,0) * 2px) rgba(0,128,0,calc(var(--gi,0) * .9)),0 30px 60px -30px rgba(0,0,0,.9)}
+.hc-in img{width:100%;height:100%;object-fit:cover;display:block}
+/* borde de luz verde: solo en el contorno de la imagen, siguiendo la posición del cursor (no tiñe la fotografía) */
+.hc-in::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;opacity:var(--gi,0);
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#008000 0,rgba(0,128,0,.55) 22%,rgba(0,128,0,0) 58%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .hc-glow{position:absolute;left:50%;top:50%;z-index:0;width:min(110vmin,1100px);aspect-ratio:1;margin:calc(min(110vmin,1100px) / -2) 0 0 calc(min(110vmin,1100px) / -2);border-radius:50%;background:radial-gradient(closest-side,rgba(0,128,0,.62),rgba(0,128,0,.26) 42%,rgba(0,128,0,.08) 66%,rgba(0,128,0,0) 100%);opacity:0;pointer-events:none;will-change:transform,opacity}
 @media (prefers-reduced-motion:reduce){.hc-layer{transition:none}}
 
@@ -1769,64 +1776,104 @@ const hero=$('.hero'), reel=$('#reel'), reelImg=reel.querySelector('img');
 const badge=$('#badge'), bttPrg=$('#bttPrg'), cbL=$$('.cb-l');
 var GW=[], SUBS=[], SCS=[]; var HL=[...document.querySelectorAll('#heroH .ln>span')].map(sp=>{ const x=document.createElement('span'); x.className='lx'; while(sp.firstChild) x.appendChild(sp.firstChild); sp.appendChild(x); return x; }); const heroSide=[$('.hero-kicker'),$('.hero-side')].filter(Boolean); setTimeout(()=>document.documentElement.classList.add('hero-scrolled'),4200); const DIRS=[[-1,1],[-1,-1],[1,1],[1,-1]]; const heroIsoBox=$('.hero-iso');
 let lastY=scrollY, vel=0, mqX=0;
-/* HERO · COMPOSICIÓN 3D (lenguaje de movimiento inspirado en premotio.com, adaptado a MEXCY)
-   Fases ligadas al progreso real del scroll (suavizado):
-   A 0–.10 constelación en planos de profundidad, flotando · B .08–.38 barrido diagonal: unas se acercan, otras se alejan y cruzan el título
-   C .36–.60 se reúnen en un anillo central que gira con el scroll · D .70–.92 cada tarjeta sale hacia la cámara a su ritmo · el reel entra al final */
-const HC_D=[ // [x(vw), y(vh), z, rx, ry, rz, alto px @1440x900]
- ['ma-poster',.29,-.17,90,8,-18,4,300],['ta-patron',.12,.19,-150,-6,22,-3,240],['bh-poster',.42,.27,-60,10,-25,6,210],['vi-ilustracion',.40,-.33,-280,-8,15,-5,175],
- ['rm-gato',.17,-.37,-420,5,10,3,150],['ta-playera',-.02,.33,170,-12,28,-8,108],['bo-story',.085,-.15,230,14,-30,10,84],['be-rojo',.25,.39,-320,6,-8,2,150],
- ['vi-botellas',.47,-.02,-520,-4,-20,-2,190],['ta-bolsa',-.19,-.41,-220,10,18,-6,96],['rm-cajas',.07,-.30,-650,-6,12,4,165],['ta-peluches',.34,.06,-720,4,-14,-3,250],
- ['bo-gafete',.50,.40,-160,-10,-30,5,140],['rm-menu',-.10,.04,-840,6,16,-4,190],['be-trio',.22,-.04,330,-10,24,8,118],['rm-ventana',-.31,-.12,-920,8,-10,3,180]];
+/* HERO · COMPOSICIÓN 3D (lógica de movimiento e interacción de premotio.com, adaptada a MEXCY)
+   SCROLL (trayectoria, capa .hc-card): A constelación en carriles de profundidad · B barrido diagonal (el orden en Z se conserva: nadie atraviesa a nadie)
+   · las 3 tarjetas más cercanas salen hacia la cámara cruzando el título · C anillo central sin choques (ancho calculado por la cuerda) · D salida de delante hacia atrás.
+   CURSOR (capa .hc-in): la cámara se desplaza (perspective-origin) y cada plano reacciona según su profundidad; inclinación y empuje local; borde verde por proximidad. */
+const HC_D=[ // [clave, x(vw), y(vh), z (carril único), rx, ry, rz, alto px @1440x900, sale antes]
+ ['be-trio',.22,-.04,330,-10,20,8,118,1],['bo-story',.085,-.15,250,12,-24,8,84,1],['ta-playera',-.02,.33,170,-12,22,-8,108,1],['ma-poster',.29,-.17,90,8,-16,4,300,0],
+ ['bh-poster',.42,.27,0,10,-22,6,210,0],['ta-patron',.12,.19,-90,-6,20,-3,240,0],['bo-gafete',.50,.40,-180,-10,-24,5,140,0],['ta-bolsa',-.19,-.41,-270,10,18,-6,96,0],
+ ['vi-ilustracion',.40,-.33,-360,-8,15,-5,175,0],['be-rojo',.25,.39,-450,6,-8,2,150,0],['rm-gato',.17,-.37,-540,5,10,3,150,0],['vi-botellas',.47,-.02,-630,-4,-18,-2,190,0],
+ ['rm-cajas',.07,-.30,-720,-6,12,4,165,0],['ta-peluches',.34,.06,-810,4,-14,-3,250,0],['rm-menu',-.10,.04,-900,6,16,-4,190,0],['rm-ventana',-.31,-.12,-990,8,-10,3,180,0]];
 const HC_M=[ // móvil, alto px @390x844
- ['ma-poster',-.20,-.28,80,8,-18,4,150],['ta-patron',.22,-.33,-150,-6,22,-3,130],['bh-poster',.30,-.12,-60,10,-25,6,112],['vi-ilustracion',-.32,-.08,-280,-8,15,-5,100],
- ['rm-gato',.02,-.41,-420,5,10,3,100],['bo-story',.06,-.15,170,-12,28,-8,92],['ta-bolsa',-.05,.07,-520,14,-30,10,110],['be-rojo',.36,.11,-320,6,-8,2,90],['rm-cajas',-.38,-.40,-200,10,18,-6,80]];
+ ['bo-story',.06,-.15,190,-12,22,-8,92,1],['ma-poster',-.20,-.28,100,8,-16,4,150,1],['bh-poster',.30,-.12,0,10,-22,6,112,0],['ta-patron',.22,-.33,-110,-6,20,-3,130,0],
+ ['rm-cajas',-.38,-.40,-220,10,18,-6,80,0],['vi-ilustracion',-.32,-.08,-330,-8,15,-5,100,0],['be-rojo',.36,.11,-440,6,-8,2,90,0],['rm-gato',.02,-.41,-550,5,10,3,100,0],['ta-bolsa',-.05,.07,-660,14,-24,10,110,0]];
 const hcBack=$('#hcBack'), hcFront=$('#hcFront'), hcGlow=$('#hcGlow');
-var HC=[], hcSp=0, hcOn=true, hcT0=0, hcMob=false, hcK=1;
+const HC_P=1400, touchUI=matchMedia('(hover: none), (pointer: coarse)').matches;
+var HC=[], hcSp=0, hcOn=true, hcT0=0, hcMob=false, hcK=1, hcVel=0, hcLastY=scrollY;
+const PT={x:innerWidth*.5,y:innerHeight*.5,sx:innerWidth*.5,sy:innerHeight*.5,in:false,touch:false,act:0};
 const hash=i=>{ const x=Math.sin(i*127.1+311.7)*43758.5453; return x-Math.floor(x); };
-function hcBuild(){ if(!hcBack) return; hcMob=innerWidth<821; const set=hcMob?HC_M:HC_D, n=set.length, vw=innerWidth, vh=innerHeight;
+const SPIN=p=>smooth(.40,.80,p)*200;
+function hcBuild(){ if(!hcBack) return; hcMob=innerWidth<821; const set=hcMob?HC_M:HC_D, vw=innerWidth, vh=innerHeight;
   hcK=hcMob?clamp(vw/390,.85,1.35)*clamp(vh/844,.8,1.1):clamp(Math.min(vw/1440,vh/900),.62,1.25);
   hcBack.innerHTML=''; hcFront.innerHTML='';
-  const ringH=hcMob?Math.min(vw*.42,210):Math.min(vh*.3,280)*clamp(vw/1440,.75,1.15), R=hcMob?vw*.42:Math.min(vw*.27,440);
-  HC=set.map((d,i)=>{ const [k,x,y,z,rx,ry,rz,h]=d, ar=AR[k]||.8, r=hash(i), el=document.createElement('div'); el.className='hc-card';
-    const ch=h*hcK; el.style.setProperty('--ar',ar.toFixed(3)); el.style.setProperty('--ch',ch.toFixed(1)+'px');
-    el.innerHTML=`<img src="${src(k)}" alt="" decoding="async">`; (z>0?hcFront:hcBack).appendChild(el);
+  const ring=set.filter(d=>!d[8]), nR=ring.length, Rr=hcMob?vw*.42:Math.min(vw*.28,450), ringH=hcMob?Math.min(vw*.42,200):Math.min(vh*.3,270)*clamp(vw/1440,.75,1.15);
+  const chord=2*Rr*Math.sin(Math.PI/nR)*.88; // ancho máximo para que dos vecinas del anillo nunca se toquen
+  let early=0;
+  HC=set.map((d,i)=>{ const [k,x,y,z,rx,ry,rz,h,ex]=d, ar=AR[k]||.8, r=hash(i), el=document.createElement('div'), ch=h*hcK, w=ch*ar;
+    el.className='hc-card'; el.style.setProperty('--ar',ar.toFixed(3)); el.style.setProperty('--ch',ch.toFixed(1)+'px');
+    el.innerHTML=`<div class="hc-in"><img src="${src(k)}" alt="" decoding="async"></div>`; (z>0?hcFront:hcBack).appendChild(el);
     const lane=i%3, S0={x:x*vw,y:y*vh,z,rx,ry,rz};
-    const S1={x:S0.x+(lane===0?-(.30+.14*r)*vw:lane===1?-(.20+.1*r)*vw:.05*vw),y:S0.y+(lane===0?-(.12+.1*r)*vh:lane===1?(.14+.06*r)*vh:-.05*vh),
-      z:z+(i%2?-(360+200*r):(380+260*r)),rx:rx+(r-.5)*44,ry:ry+(i%2?-1:1)*34,rz:rz+(r-.5)*32};
-    const th=i/n*360-90, sc=ringH/ch; // anillo: ángulo base, escala para igualar alturas
-    return {el,i,r,ch,S0,S1,th,sc,R,lane,front:z>0,ph:r*6.283,amp:(hcMob?6:12)*(.5+r)}; });
-  hcPaint(true); }
-function hcPaint(force){ if(!HC.length) return; const vw=innerWidth, vh=innerHeight, p=reduce?0:hcSp, t=performance.now()/1000;
+    // B: profundidad remapeada de forma monótona (las cercanas se acercan más, las lejanas se alejan): el orden en Z nunca se invierte
+    const S1={x:S0.x+(lane===0?-(.26+.12*r)*vw:lane===1?-(.18+.08*r)*vw:.04*vw),y:S0.y+(lane===0?-(.10+.08*r)*vh:lane===1?(.12+.05*r)*vh:-.05*vh),
+      z:z>0?z*1.8+160:z*1.45-60,rx:rx+(r-.5)*16,ry:ry+(i%2?-1:1)*10,rz:rz+(r-.5)*14};
+    const o={el,inn:el.firstChild,i,r,ch,w,S0,S1,ex:!!ex,lane,front:z>0,ph:r*6.283,amp:(hcMob?6:11)*(.5+r),cur:{tx:0,ty:0,tz:0,rx:0,ry:0},gi:0,giSet:-1,gx:'',vis:true};
+    if(ex){ o.exIdx=early++; } else { const ri=ring.indexOf(d); o.th=ri/nR*360-90; o.sc=Math.min(chord/w,ringH/ch); o.R=Rr; }
+    return o; });
+  // salida D: primero las que están más cerca de la cámara (así ninguna atraviesa a otra al avanzar)
+  const order=HC.filter(c=>!c.ex).map(c=>({c,f:Math.cos((c.th+SPIN(.70))*Math.PI/180)})).sort((a,b)=>b.f-a.f);
+  order.forEach((o,k)=>{ o.c.exRank=k/(order.length-1||1); });
+  hcPaint(); }
+function hcProj(x,y,z,vw,vh,ox,oy){ const f=HC_P/Math.max(120,HC_P-z); return {sx:ox+(vw/2+x-ox)*f, sy:oy+(vh/2+y-oy)*f, f}; }
+function hcPaint(){ if(!HC.length) return; const vw=innerWidth, vh=innerHeight, p=reduce?0:hcSp, t=performance.now()/1000;
   const ready=document.documentElement.classList.contains('ready'); if(ready&&!hcT0) hcT0=t;
-  const spin=smooth(.40,.80,p)*200+(reduce?0:Math.sin(t*.25)*6), n=HC.length;
-  const gW2=smooth(.32,.56,p), gEx=smooth(.74,.95,p);
-  HC.forEach(c=>{ const d=c.r*.06, w1=smooth(.08+d,.36+d,p), w2=smooth(.32+d*.6,.56+d*.6,p), w3=smooth(.70+c.i/n*.12,.84+c.i/n*.12,p);
-    const intro=reduce?1:(hcT0?smooth(0,1,(t-hcT0-c.i*.06)/1.4):0), fl=reduce?0:(1-w2)*(1-w1*.5);
-    const fx=Math.sin(t*.6+c.ph)*c.amp*fl, fy=Math.cos(t*.5+c.ph*1.3)*c.amp*fl, fr=Math.sin(t*.4+c.ph)*3*fl;
-    // A→B
-    let x=lerp(c.S0.x,c.S1.x,w1), y=lerp(c.S0.y,c.S1.y,w1), z=lerp(c.S0.z,c.S1.z,w1), rx=lerp(c.S0.rx,c.S1.rx,w1), ry=lerp(c.S0.ry,c.S1.ry,w1), rz=lerp(c.S0.rz,c.S1.rz,w1), s=1;
-    // B→C anillo
-    const a=(c.th+spin)*Math.PI/180, cy=(hcMob?-.06:-.02)*vh, rxR=Math.sin(a)*c.R, rzR=Math.cos(a)*c.R-c.R*.55, ryR=c.th+spin;
-    let ryT=ryR; while(ryT-ry>180) ryT-=360; while(ryT-ry<-180) ryT+=360;
-    x=lerp(x,rxR,w2); y=lerp(y,cy-rzR*.2,w2); z=lerp(z,rzR,w2); rx=lerp(rx,-11,w2); ry=lerp(ry,ryT,w2); rz=lerp(rz,0,w2); s=lerp(1,c.sc,w2);
-    // C→D salida hacia la cámara
-    if(w3>0){ const sx=Math.sign(x)||1; x+=w3*(x*1.4+sx*vw*.18); y+=w3*((c.i%2?-1:1)*vh*.22+y*.8); z+=w3*1500; rx+=w3*(c.r-.5)*70; ry+=w3*(c.i%2?50:-50); rz+=w3*(c.r-.5)*50; }
-    z-= (1-intro)*900; // entrada desde el fondo
-    // opacidad: entrada, caras de canto en el anillo, salida
-    const f=Math.cos(ry*Math.PI/180)*Math.cos(rx*Math.PI/180), face=clamp((f-.1)/.3,0,1), op=intro*face*(1-smooth(.55,1,w3));
+  const spin=SPIN(p)+(reduce?0:Math.sin(t*.25)*5), gW2=smooth(.32,.56,p), gEx=smooth(.74,.95,p);
+  // CÁMARA: el cursor desplaza el punto de fuga; los planos cercanos se mueven más que los lejanos (paralaje 3D real)
+  const nx=reduce?0:(PT.sx/vw-.5)*2, ny=reduce?0:(PT.sy/vh-.5)*2, vt=clamp(hcVel/40,-1,1);
+  const pox=50-nx*7, poy=46-ny*6-vt*4, ox=vw*pox/100, oy=vh*poy/100, po=`${pox.toFixed(2)}% ${poy.toFixed(2)}%`;
+  hcBack.style.perspectiveOrigin=po; hcFront.style.perspectiveOrigin=po;
+  HC.forEach(c=>{ const d=c.r*.05;
+    const w1=smooth(.08+d,.34+d,p);
+    const intro=reduce?1:(hcT0?smooth(0,1,(t-hcT0-c.i*.06)/1.4):0);
+    let x=lerp(c.S0.x,c.S1.x,w1), y=lerp(c.S0.y,c.S1.y,w1), z=lerp(c.S0.z,c.S1.z,w1), rx=lerp(c.S0.rx,c.S1.rx,w1), ry=lerp(c.S0.ry,c.S1.ry,w1), rz=lerp(c.S0.rz,c.S1.rz,w1), s=1, op=intro, w2=0;
+    if(c.ex){ // las más cercanas cruzan el título y salen hacia la cámara, una tras otra
+      const we=smooth(.22+c.exIdx*.05,.40+c.exIdx*.05,p); x+=we*(-.38*vw-c.exIdx*.06*vw); y+=we*((c.exIdx%2?.18:-.22)*vh); z+=we*1200; ry+=we*28; rz+=we*(c.exIdx%2?-18:18);
+      op*=1-smooth(.55,1,we); }
+    else { w2=smooth(.32+c.exRank*.06,.56+c.exRank*.06,p); const w3=smooth(.66+c.exRank*.14,.82+c.exRank*.14,p);
+      const a=(c.th+spin)*Math.PI/180, cy=(hcMob?-.06:-.02)*vh, rxR=Math.sin(a)*c.R, rzR=Math.cos(a)*c.R-c.R*.55, ryR=c.th+spin;
+      let ryT=ryR; while(ryT-ry>180) ryT-=360; while(ryT-ry<-180) ryT+=360;
+      // C: llegada al anillo; primero toma su profundidad y luego se acomoda (evita cruces en el mismo plano)
+      const wz=smooth(0,.7,w2), wxy=smooth(.25,1,w2);
+      x=lerp(x,rxR,wxy); y=lerp(y,cy-rzR*.2,wxy); z=lerp(z,rzR,wz); rx=lerp(rx,-11,w2); ry=lerp(ry,ryT,w2); rz=lerp(rz,0,w2); s=lerp(1,c.sc,w2);
+      if(w3>0){ const sx=Math.sign(x)||1; x+=w3*(x*1.3+sx*vw*.2); y+=w3*((c.i%2?-1:1)*vh*.2+y*.7); z+=w3*1500; rx+=w3*(c.r-.5)*50; ry+=w3*(c.i%2?40:-40); rz+=w3*(c.r-.5)*36; }
+      op*=1-smooth(.55,1,w3); }
+    const fl=reduce?0:(1-w2)*(1-w1*.5), fx=Math.sin(t*.6+c.ph)*c.amp*fl, fy=Math.cos(t*.5+c.ph*1.3)*c.amp*fl, fr=Math.sin(t*.4+c.ph)*2.5*fl;
+    z-=(1-intro)*900;
+    const f=Math.cos(ry*Math.PI/180)*Math.cos(rx*Math.PI/180); op*=clamp((f-.1)/.3,0,1);
     c.el.style.transform=`translate(-50%,-50%) translate3d(${(x+fx).toFixed(1)}px,${(y+fy).toFixed(1)}px,${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${(rz+fr).toFixed(2)}deg) scale(${s.toFixed(3)})`;
-    c.el.style.opacity=op.toFixed(3); c.el.style.visibility=op<.01?'hidden':'visible';
-    // delante o detrás del título según su profundidad (con histéresis)
-    const want=c.front?z>-40:z>40; if(want!==c.front){ c.front=want; (want?hcFront:hcBack).appendChild(c.el); } });
-  if(hcGlow){ const gx=lerp(hcMob?0:.24*vw,0,gW2), gy=lerp(hcMob?-.18*vh:0,(hcMob?-.06:-.02)*vh,gW2);
-    const go=reduce?.32:(.30+.10*Math.sin(t*.5)*(1-gW2))*(hcT0?smooth(0,1,(t-hcT0)/2):0)+.42*gW2+.2*smooth(.70,.80,p)-.95*smooth(.84,.97,p);
+    const vis=op>.01; c.el.style.opacity=op.toFixed(3); if(vis!==c.vis){ c.vis=vis; c.el.style.visibility=vis?'visible':'hidden'; }
+    const want=c.front?z>-40:z>40; if(want!==c.front){ c.front=want; (want?hcFront:hcBack).appendChild(c.el); }
+    // CURSOR · proyección a pantalla de la tarjeta para medir su relación con el puntero
+    const pr=hcProj(x+fx,y+fy,z,vw,vh,ox,oy), hw=c.w*s*pr.f/2, hh=c.ch*s*pr.f/2, dx=PT.sx-pr.sx, dy=PT.sy-pr.sy, dist=Math.hypot(dx,dy);
+    const act=reduce||!vis?0:PT.act, depth=clamp((z+1000)/1400,0,1); // 0 lejos · 1 cerca
+    const prox=act*(1-smooth(0,Math.max(hw,hh)*1.5+160,dist));
+    const push=prox*prox*(18+depth*34), dn=dist||1;
+    const tgt={tx:-dx/dn*push, ty:-dy/dn*push, tz:-prox*(40+depth*60), ry:clamp(dx/(hw||1),-1.4,1.4)*9*prox, rx:-clamp(dy/(hh||1),-1.4,1.4)*9*prox};
+    const cu=c.cur, kk=.12; cu.tx+=(tgt.tx-cu.tx)*kk; cu.ty+=(tgt.ty-cu.ty)*kk; cu.tz+=(tgt.tz-cu.tz)*kk; cu.rx+=(tgt.rx-cu.rx)*kk; cu.ry+=(tgt.ry-cu.ry)*kk;
+    c.inn.style.transform=`translate3d(${cu.tx.toFixed(1)}px,${cu.ty.toFixed(1)}px,${cu.tz.toFixed(1)}px) rotateX(${cu.rx.toFixed(2)}deg) rotateY(${cu.ry.toFixed(2)}deg)`;
+    // BORDE VERDE · intensidad según la distancia del cursor al contorno (dentro o fuera de la imagen)
+    const ex=Math.abs(dx)-hw, ey=Math.abs(dy)-hh, dOut=Math.hypot(Math.max(ex,0),Math.max(ey,0)), dEdge=dOut>0?dOut:-Math.max(ex,ey);
+    const gT=act*clamp(op*1.4,0,1)*(1-smooth(0,120,dEdge)); c.gi+=(gT-c.gi)*.15;
+    if(Math.abs(c.gi-c.giSet)>.004){ c.giSet=c.gi; c.inn.style.setProperty('--gi',c.gi<.01?0:c.gi.toFixed(3)); }
+    if(c.gi>.01){ const gx=clamp(dx/(hw||1)*50+50,-30,130).toFixed(0)+'%', gy=clamp(dy/(hh||1)*50+50,-30,130).toFixed(0)+'%'; c.inn.style.setProperty('--gx',gx); c.inn.style.setProperty('--gy',gy); } });
+  if(hcGlow){ const gx=lerp(hcMob?0:.24*vw,0,gW2)+(nx*-18), gy=lerp(hcMob?-.18*vh:0,(hcMob?-.06:-.02)*vh,gW2)+(ny*-14);
+    const go=reduce?.32:(.30+.10*Math.sin(t*.5)*(1-gW2))*(hcT0?smooth(0,1,(t-hcT0)/2):0)+.42*gW2+.2*smooth(.66,.76,p)-.95*smooth(.80,.95,p);
     hcGlow.style.transform=`translate3d(${gx.toFixed(1)}px,${gy.toFixed(1)}px,0) scale(${(.75+.35*gW2+.6*gEx).toFixed(3)})`; hcGlow.style.opacity=clamp(go,0,1).toFixed(3); } }
-function hcLoop(){ if(hcOn&&!document.hidden){ const tgt=clamp(scrollY/(hero.offsetHeight-innerHeight),0,1); hcSp+=(tgt-hcSp)*.12; if(Math.abs(tgt-hcSp)<.0004) hcSp=tgt; hcPaint(); } requestAnimationFrame(hcLoop); }
-if(hcBack){ hcBuild(); if(reduce){ hcPaint(true); } else requestAnimationFrame(hcLoop);
-  new IntersectionObserver(es=>{ hcOn=es[0].isIntersecting; },{threshold:0}).observe($('.hero-stage'));
+function hcLoop(){ if(hcOn&&!document.hidden){ const y=scrollY, tgt=clamp(y/(hero.offsetHeight-innerHeight),0,1);
+    hcVel+=((y-hcLastY)-hcVel)*.1; hcLastY=y; hcSp+=(tgt-hcSp)*.12; if(Math.abs(tgt-hcSp)<.0004) hcSp=tgt;
+    // puntero suavizado; en táctil: sigue el dedo mientras toca y, si no, deriva lento y responde a la velocidad del scroll
+    const t=performance.now()/1000;
+    if(touchUI&&!PT.touch){ PT.x=innerWidth*(.5+Math.sin(t*.35)*.22); PT.y=innerHeight*(.45+Math.cos(t*.27)*.16+clamp(hcVel/60,-.2,.2)); }
+    PT.sx+=(PT.x-PT.sx)*.08; PT.sy+=(PT.y-PT.sy)*.08; const aT=touchUI?(PT.touch?1:.32):(PT.in?1:0); PT.act+=(aT-PT.act)*.06;
+    hcPaint(); } requestAnimationFrame(hcLoop); }
+if(hcBack){ hcBuild(); if(reduce){ hcPaint(); } else requestAnimationFrame(hcLoop);
+  const stage=$('.hero-stage');
+  new IntersectionObserver(es=>{ hcOn=es[0].isIntersecting; },{threshold:0}).observe(stage);
+  if(!touchUI){ addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; PT.x=e.clientX; PT.y=e.clientY; PT.in=true; },{passive:true});
+    document.addEventListener('pointerleave',()=>{ PT.in=false; }); document.addEventListener('mouseout',e=>{ if(!e.relatedTarget) PT.in=false; }); }
+  else { const tp=e=>{ const q=e.touches&&e.touches[0]; if(!q) return; PT.x=q.clientX; PT.y=q.clientY; PT.touch=true; };
+    stage.addEventListener('touchstart',tp,{passive:true}); stage.addEventListener('touchmove',tp,{passive:true}); addEventListener('touchend',()=>{ PT.touch=false; },{passive:true}); }
   let cw=innerWidth, chh=innerHeight; addEventListener('resize',()=>{ if(Math.abs(innerWidth-cw)<60&&Math.abs(innerHeight-chh)<120) return; cw=innerWidth; chh=innerHeight; hcBuild(); });
-  // precarga de las imágenes del anillo
   (hcMob?HC_M:HC_D).forEach(d=>{ const im=new Image(); im.decoding='async'; im.src=src(d[0]); }); }
 
 const heroH=$('#heroH');
@@ -1835,7 +1882,7 @@ function onScrollBody(){
   const y=scrollY, vh=innerHeight;
   const hp=clamp(y/(hero.offsetHeight-vh),0,1);
   if(heroIsoBox) heroIsoBox.style.opacity=lerp(1,.06,smooth(.18,.62,hp)).toFixed(3);
-  const e=reduce?1:smooth(.80,.99,hp);
+  const e=reduce?1:smooth(.72,.97,hp);
   if(HL&&HL.length&&!reduce){ /* SALIDA de «Soñemos en grande»: ligada al scroll, reversible */
     const x1=smooth(.17,.38,hp), x2=smooth(.20,.41,hp), x3=smooth(.23,.45,hp), xs=smooth(.12,.32,hp);
     HL.forEach(l=>{ l.parentNode.parentNode.style.clipPath=(x1>0||x2>0||x3>0)?'none':''; });
