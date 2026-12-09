@@ -132,8 +132,7 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .cta-top{position:fixed;z-index:120;top:calc(env(safe-area-inset-top,0px) + 18px);right:var(--gutr);min-height:48px}
 
 /* HERO */
-.hero{position:relative;height:400vh}
-@media (max-width:820px){.hero{height:330vh}}
+.hero{position:relative;height:240vh}
 .hero-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid}
 .hero-grid{position:relative;z-index:2;width:100%;justify-self:stretch;align-self:end;padding-bottom:clamp(28px,4vh,56px);row-gap:clamp(14px,2vh,24px);align-items:end}
 .hero-kicker{grid-column:1 / span 7;display:flex;gap:var(--s2);font-size:11px}
@@ -831,26 +830,7 @@ mark.pend,.pend-s{background:var(--rojo);color:var(--negro);font-family:var(--f)
 #servicios .sh h2,#portasuenos .sh h2{font-size:clamp(32px,4.2vw,72px)}
 
 /* HERO · carrusel 3D de proyectos (exposición en anillo; sale volando con el scroll) */
-/* HERO · composición 3D (v3.4): las tarjetas y el bloque de texto comparten el MISMO espacio 3D.
-   El texto vive en el plano z = 0: las tarjetas con z > 0 pasan por delante, las de z < 0 por detrás y las que lo cruzan quedan partidas por las letras (intersección real, como en la referencia). */
-.hc-layer{position:absolute;inset:0;display:grid;perspective:1400px;perspective-origin:50% 46%;transform-style:preserve-3d;pointer-events:none;z-index:2}
-.hc-layer>.hero-grid{pointer-events:auto;transform:translateZ(0)}
-.hc-card{position:absolute;left:50%;top:50%;height:var(--ch);aspect-ratio:9/11;border-radius:5px;transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity;pointer-events:none}
-.hc-in{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:var(--negro);backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform;
-  box-shadow:0 0 0 1px rgba(255,255,255,calc(.07 + var(--gi,0) * .1)),0 0 calc(var(--gi,0) * 36px) calc(var(--gi,0) * 2px) rgba(0,128,0,calc(var(--gi,0) * .9)),
-    calc(var(--vx,0) * -1px) calc(var(--vy,0) * -1px) calc(var(--vs,0) * 1.4px) calc(var(--vs,0) * -.2px) rgba(0,128,0,calc(var(--vs,0) * .028)),0 30px 60px -30px rgba(0,0,0,.9)}
-.hc-in img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
-/* superficie: brillo que se desplaza según la inclinación + grano fino (no cambia el color de la fotografía) */
-.hc-in::before{content:"";position:absolute;inset:-1px;z-index:1;pointer-events:none;border-radius:inherit;mix-blend-mode:soft-light;opacity:.9;
-  background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.34) 48%,rgba(255,255,255,0) 64%) calc(var(--sh,50) * 1%) 0 / 260% 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 160px 160px}
-.hc-in::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:2px;pointer-events:none;opacity:var(--gi,0);
-  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),#008000 0,rgba(0,128,0,.55) 22%,rgba(0,128,0,0) 58%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.hc-glow{position:absolute;left:50%;top:50%;z-index:0;width:min(120vmin,1200px);aspect-ratio:1;margin:calc(min(120vmin,1200px) / -2) 0 0 calc(min(120vmin,1200px) / -2);border-radius:50%;background:radial-gradient(closest-side,rgba(0,128,0,.62),rgba(0,128,0,.26) 42%,rgba(0,128,0,.08) 66%,rgba(0,128,0,0) 100%);opacity:0;pointer-events:none;will-change:transform,opacity}
-/* grano ambiental del escenario (bajo las tarjetas) */
-.hc-grain{position:absolute;inset:-60px;z-index:1;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 180px 180px;animation:hcGrain 1.2s steps(6) infinite}
-@keyframes hcGrain{0%{transform:translate(0,0)}20%{transform:translate(-18px,12px)}40%{transform:translate(14px,-20px)}60%{transform:translate(-10px,-8px)}80%{transform:translate(20px,16px)}100%{transform:translate(0,0)}}
-@media (prefers-reduced-motion:reduce){.hc-grain{animation:none}}
+
 
 
 /* Accesos sociales: discretos, junto a COTIZA */
@@ -926,8 +906,6 @@ img.fit{object-fit:contain!important;object-position:center}
 <main>
   <section class="hero" id="top" aria-label="Portada">
     <div class="hero-stage">
-      <div class="hc-glow" id="hcGlow" aria-hidden="true"></div><div class="hc-grain" aria-hidden="true"></div>
-      <div class="hc-layer" id="hcLayer">
       <div class="wrap hero-grid g12">
         <p class="hero-kicker label"><span><span class="nw">MEXCY</span> STUDIO · Estudio creativo</span></p>
         <h1 id="heroH" aria-label="Soñemos en grande"><span class="ln" aria-hidden="true"><span>Soñemos</span></span><span class="ln" aria-hidden="true"><span>en</span></span><span class="ln" aria-hidden="true"><span class="red">grande</span></span></h1>
@@ -936,7 +914,6 @@ img.fit{object-fit:contain!important;object-position:center}
           <p class="hs-sub">Hacemos realidad tus ideas y construimos marcas con personalidad, propósito y valor.</p>
           <div class="hero-btns"><a class="btn btn-verde" href="#portasuenos">Ver portasueños <svg aria-hidden="true"><use href="#arr"/></svg></a><a class="btn btn-linea" href="#contacto">Contacto</a></div>
         </div>
-      </div>
       </div>
       <div class="hero-reel" id="reel">
         <img src="assets/img/rm-poster-l.webp" srcset="assets/img/rm-poster-s.webp 820w, assets/img/rm-poster-l.webp 2400w" sizes="100vw" width="2400" height="1800" fetchpriority="high" alt="Real Maestre: pósters de la identidad en una pared de azulejo">
@@ -1793,120 +1770,15 @@ const hero=$('.hero'), reel=$('#reel'), reelImg=reel.querySelector('img');
 const badge=$('#badge'), bttPrg=$('#bttPrg'), cbL=$$('.cb-l');
 var GW=[], SUBS=[], SCS=[]; var HL=[...document.querySelectorAll('#heroH .ln>span')].map(sp=>{ const x=document.createElement('span'); x.className='lx'; while(sp.firstChild) x.appendChild(sp.firstChild); sp.appendChild(x); return x; }); const heroSide=[$('.hero-kicker'),$('.hero-side')].filter(Boolean); setTimeout(()=>document.documentElement.classList.add('hero-scrolled'),4200); const DIRS=[[-1,1],[-1,-1],[1,1],[1,-1]]; const heroIsoBox=$('.hero-iso');
 let lastY=scrollY, vel=0, mqX=0;
-/* HERO · COMPOSICIÓN 3D (v3.4 · lógica de movimiento e interacción de premotio.com, adaptada a MEXCY)
-   Todas las tarjetas: formato único 1080×1320 (9:11), recorte revisado a mano para no perder logotipos ni productos.
-   Texto y tarjetas comparten el mismo espacio 3D (el texto es el plano z = 0): delante, detrás o atravesando las letras según su profundidad.
-   SCROLL (.hc-card): A constelación en carriles de profundidad únicos · B barrido diagonal sin invertir el orden en Z
-     · 3 tarjetas cercanas cruzan el título hacia la cámara · 3 lejanas se hunden en el fondo · C anillo grande de 10 (ancho por cuerda: sin choques) con acercamiento de cámara
-     · D salida de delante hacia atrás mientras entra el reel.
-   CURSOR (.hc-in): cámara (perspective-origin) + inclinación y empuje local + borde verde por proximidad; brillo de superficie según inclinación; estela verde según velocidad. */
-const HC_AR=9/11;
-const HC_D=[ // [clave, x(vw), y(vh), z (carril único), rx, ry, rz, alto px @1440x900, tipo: 0 anillo · 1 cruza y sale · 2 se hunde]
- ['be-duo',.23,-.05,330,-10,18,8,150,1],['bo-story',.13,-.27,250,12,-22,8,100,1],['ta-playera',-.02,.31,170,-12,20,-8,124,1],['ma-poster',.29,-.18,90,8,-14,4,300,0],
- ['ta-cara',-.03,-.235,20,6,36,-4,118,0],['bh-poster',.42,.25,-60,10,-20,6,230,0],['ta-patron',.12,.19,-140,-6,18,-3,240,0],['ta-bolsa',-.19,-.40,-230,10,16,-6,120,0],
- ['vi-ilustracion',.40,-.32,-320,-8,14,-5,190,0],['be-rojo',.25,.38,-410,6,-8,2,170,0],['rm-gato',.17,-.37,-500,5,10,3,170,0],['vi-botellas',.48,-.02,-590,-4,-16,-2,220,0],
- ['rm-cajas',.06,-.30,-680,-6,12,4,180,2],['ta-peluches',.34,.06,-770,4,-12,-3,250,2],['rm-menu',-.10,.04,-860,6,14,-4,210,2],['rm-sello',.07,.43,-950,8,-10,3,190,0]];
-const HC_M=[ // móvil, alto px @390x844
- ['bo-story',.06,-.16,190,-12,20,-8,104,1],['ma-poster',-.20,-.28,100,8,-14,4,160,1],['ta-cara',.24,-.01,15,6,34,-4,96,0],['bh-poster',.30,-.12,-60,10,-20,6,120,0],['ta-patron',.22,-.33,-150,-6,18,-3,136,0],
- ['rm-cajas',-.38,-.40,-240,10,16,-6,90,0],['vi-ilustracion',-.32,-.08,-330,-8,14,-5,108,0],['be-rojo',.36,.11,-420,6,-8,2,100,0],['rm-gato',.02,-.41,-510,5,10,3,104,0]];
-const hcLayer=$('#hcLayer'), hcGlow=$('#hcGlow'), hcBack=hcLayer;
-const HC_P=1400, touchUI=matchMedia('(hover: none), (pointer: coarse)').matches;
-var HC=[], hcSp=0, hcOn=true, hcT0=0, hcMob=false, hcK=1, hcVel=0, hcLastY=scrollY;
-const PT={x:innerWidth*.5,y:innerHeight*.5,sx:innerWidth*.5,sy:innerHeight*.5,in:false,touch:false,act:0};
-const hash=i=>{ const x=Math.sin(i*127.1+311.7)*43758.5453; return x-Math.floor(x); };
-const SPIN=p=>smooth(.40,.80,p)*170;
-const cardSrc=(k,w)=>`assets/img/card/${k}-${w}.webp`;
-function hcBuild(){ if(!hcLayer) return; hcMob=innerWidth<821; const set=hcMob?HC_M:HC_D, vw=innerWidth, vh=innerHeight;
-  hcK=hcMob?clamp(vw/390,.85,1.35)*clamp(vh/844,.8,1.1):clamp(Math.min(vw/1440,vh/900),.62,1.25);
-  HC.forEach(c=>c.el.remove());
-  const ring=set.filter(d=>!d[8]), nR=ring.length, sinN=Math.sin(Math.PI/nR);
-  // ANILLO GRANDE: alto objetivo → ancho → radio por cuerda (vecinas nunca se tocan); si no cabe en pantalla, se ajusta el tamaño, no la separación
-  let ringH=hcMob?Math.min(vw*.46,230):Math.min(vh*.46,430)*clamp(vw/1440,.8,1.15), Rr=ringH*HC_AR/(.9*2*sinN);
-  const Rmax=hcMob?vw*.42:vw*.40; if(Rr>Rmax){ Rr=Rmax; ringH=Rr*.9*2*sinN/HC_AR; }
-  let early=0, deep=0;
-  HC=set.map((d,i)=>{ const [k,x,y,z,rx,ry,rz,h,ex]=d, r=hash(i), el=document.createElement('div'), ch=h*hcK, w=ch*HC_AR;
-    el.className='hc-card'; el.style.setProperty('--ch',ch.toFixed(1)+'px');
-    el.innerHTML=`<div class="hc-in"><img src="${cardSrc(k,660)}" srcset="${cardSrc(k,660)} 660w, ${cardSrc(k,1080)} 1080w" sizes="${Math.round(Math.max(w,ringH*HC_AR*1.3))}px" width="1080" height="1320" alt="" decoding="async"></div>`;
-    hcLayer.appendChild(el);
-    const lane=i%3, S0={x:x*vw,y:y*vh,z,rx,ry,rz};
-    const S1={x:S0.x+(lane===0?-(.26+.12*r)*vw:lane===1?-(.18+.08*r)*vw:.04*vw),y:S0.y+(lane===0?-(.10+.08*r)*vh:lane===1?(.12+.05*r)*vh:-.05*vh),
-      z:z>0?z*1.8+160:z*1.45-60,rx:rx+(r-.5)*16,ry:ry+(i%2?-1:1)*10,rz:rz+(r-.5)*14};
-    const o={el,inn:el.firstChild,i,r,ch,w,S0,S1,ex:ex||0,lane,ph:r*6.283,amp:(hcMob?6:11)*(.5+r),cur:{tx:0,ty:0,tz:0,rx:0,ry:0},gi:0,giSet:-1,vis:true,psx:null,psy:null,vx:0,vy:0,vSet:-1};
-    if(ex===1) o.exIdx=early++; else if(ex===2) o.dpIdx=deep++; else { const ri=ring.indexOf(d); o.th=ri/nR*360-90; o.sc=ringH/ch; o.R=Rr; }
-    return o; });
-  const order=HC.filter(c=>!c.ex).map(c=>({c,f:Math.cos((c.th+SPIN(.70))*Math.PI/180)})).sort((a,b)=>b.f-a.f);
-  order.forEach((o,k)=>{ o.c.exRank=k/(order.length-1||1); });
-  hcPaint(); }
-function hcProj(x,y,z,vw,vh,ox,oy){ const f=HC_P/Math.max(120,HC_P-z); return {sx:ox+(vw/2+x-ox)*f, sy:oy+(vh/2+y-oy)*f, f}; }
-function hcPaint(){ if(!HC.length) return; const vw=innerWidth, vh=innerHeight, p=reduce?0:hcSp, t=performance.now()/1000;
-  const ready=document.documentElement.classList.contains('ready'); if(ready&&!hcT0) hcT0=t;
-  const spin=SPIN(p)+(reduce?0:Math.sin(t*.25)*5), gW2=smooth(.32,.56,p), gEx=smooth(.74,.95,p);
-  const dolly=lerp(-260,70,smooth(.40,.66,p)); // acercamiento de cámara: el anillo crece al reunirse
-  const nx=reduce?0:(PT.sx/vw-.5)*2, ny=reduce?0:(PT.sy/vh-.5)*2, vt=clamp(hcVel/40,-1,1);
-  const pox=50-nx*7, poy=46-ny*6-vt*4, ox=vw*pox/100, oy=vh*poy/100;
-  hcLayer.style.perspectiveOrigin=`${pox.toFixed(2)}% ${poy.toFixed(2)}%`;
-  HC.forEach(c=>{ const d=c.r*.05;
-    const w1=smooth(.08+d,.34+d,p);
-    const intro=reduce?1:(hcT0?smooth(0,1,(t-hcT0-c.i*.06)/1.4):0);
-    let x=lerp(c.S0.x,c.S1.x,w1), y=lerp(c.S0.y,c.S1.y,w1), z=lerp(c.S0.z,c.S1.z,w1), rx=lerp(c.S0.rx,c.S1.rx,w1), ry=lerp(c.S0.ry,c.S1.ry,w1), rz=lerp(c.S0.rz,c.S1.rz,w1), s=1, op=intro, w2=0;
-    if(c.ex===1){ const we=smooth(.22+c.exIdx*.05,.40+c.exIdx*.05,p); x+=we*(-.38*vw-c.exIdx*.06*vw); y+=we*((c.exIdx%2?.18:-.22)*vh); z+=we*1200; ry+=we*28; rz+=we*(c.exIdx%2?-18:18); op*=1-smooth(.55,1,we); }
-    else if(c.ex===2){ const wd=smooth(.20+c.dpIdx*.04,.42+c.dpIdx*.04,p); z-=wd*1100; x+=wd*(c.dpIdx-1)*.08*vw; y-=wd*.06*vh; op*=1-smooth(.35,1,wd); }
-    else { w2=smooth(.32+c.exRank*.06,.56+c.exRank*.06,p); const w3=smooth(.62+c.exRank*.18,.78+c.exRank*.18,p);
-      const a=(c.th+spin)*Math.PI/180, cy=(hcMob?-.05:-.01)*vh, rxR=Math.sin(a)*c.R, rzR=Math.cos(a)*c.R-c.R*.5+dolly, ryR=c.th+spin;
-      let ryT=ryR; while(ryT-ry>180) ryT-=360; while(ryT-ry<-180) ryT+=360;
-      const wz=smooth(0,.7,w2), wxy=smooth(.25,1,w2);
-      x=lerp(x,rxR,wxy); y=lerp(y,cy-(rzR-dolly)*.16,wxy); z=lerp(z,rzR,wz); rx=lerp(rx,-8,w2); ry=lerp(ry,ryT,w2); rz=lerp(rz,0,w2); s=lerp(1,c.sc,w2);
-      if(w3>0){ const sx=Math.sign(x)||1; x+=w3*(x*1.3+sx*vw*.2); y+=w3*((c.i%2?-1:1)*vh*.2+y*.7); z+=w3*1500; rx+=w3*(c.r-.5)*50; ry+=w3*(c.i%2?40:-40); rz+=w3*(c.r-.5)*36; }
-      op*=1-smooth(.55,1,w3); }
-    const fl=reduce?0:(1-w2)*(1-w1*.5), fx=Math.sin(t*.6+c.ph)*c.amp*fl, fy=Math.cos(t*.5+c.ph*1.3)*c.amp*fl, fr=Math.sin(t*.4+c.ph)*2.5*fl;
-    z-=(1-intro)*900;
-    const f=Math.cos(ry*Math.PI/180)*Math.cos(rx*Math.PI/180); op*=clamp((f-.1)/.3,0,1);
-    c.el.style.transform=`translate(-50%,-50%) translate3d(${(x+fx).toFixed(1)}px,${(y+fy).toFixed(1)}px,${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${(rz+fr).toFixed(2)}deg) scale(${s.toFixed(3)})`;
-    const vis=op>.01; c.el.style.opacity=op.toFixed(3); if(vis!==c.vis){ c.vis=vis; c.el.style.visibility=vis?'visible':'hidden'; }
-    const pr=hcProj(x+fx,y+fy,z,vw,vh,ox,oy), hw=c.w*s*pr.f/2, hh=c.ch*s*pr.f/2, dx=PT.sx-pr.sx, dy=PT.sy-pr.sy, dist=Math.hypot(dx,dy);
-    // estela verde según la velocidad real en pantalla (equivalente de marca al trazo de movimiento de la referencia)
-    if(c.psx!==null&&!reduce){ c.vx+=((pr.sx-c.psx)-c.vx)*.25; c.vy+=((pr.sy-c.psy)-c.vy)*.25; } c.psx=pr.sx; c.psy=pr.sy;
-    const vs=clamp(Math.hypot(c.vx,c.vy),0,26);
-    if(vis&&Math.abs(vs-c.vSet)>.4){ c.vSet=vs; c.inn.style.setProperty('--vx',clamp(c.vx,-26,26).toFixed(1)); c.inn.style.setProperty('--vy',clamp(c.vy,-26,26).toFixed(1)); c.inn.style.setProperty('--vs',vs.toFixed(1)); }
-    const act=reduce||!vis?0:PT.act, depth=clamp((z+1000)/1400,0,1);
-    const prox=act*(1-smooth(0,Math.max(hw,hh)*1.5+160,dist));
-    const push=prox*prox*(18+depth*34), dn=dist||1;
-    const tgt={tx:-dx/dn*push, ty:-dy/dn*push, tz:-prox*(40+depth*60), ry:clamp(dx/(hw||1),-1.4,1.4)*9*prox, rx:-clamp(dy/(hh||1),-1.4,1.4)*9*prox};
-    const cu=c.cur, kk=.12; cu.tx+=(tgt.tx-cu.tx)*kk; cu.ty+=(tgt.ty-cu.ty)*kk; cu.tz+=(tgt.tz-cu.tz)*kk; cu.rx+=(tgt.rx-cu.rx)*kk; cu.ry+=(tgt.ry-cu.ry)*kk;
-    c.inn.style.transform=`translate3d(${cu.tx.toFixed(1)}px,${cu.ty.toFixed(1)}px,${cu.tz.toFixed(1)}px) rotateX(${cu.rx.toFixed(2)}deg) rotateY(${cu.ry.toFixed(2)}deg)`;
-    if(vis) c.inn.style.setProperty('--sh',clamp(50+(((ry+cu.ry+540)%360)-180)*1.4,0,100).toFixed(0));
-    const ex=Math.abs(dx)-hw, ey=Math.abs(dy)-hh, dOut=Math.hypot(Math.max(ex,0),Math.max(ey,0)), dEdge=dOut>0?dOut:-Math.max(ex,ey);
-    const gT=act*clamp(op*1.4,0,1)*(1-smooth(0,120,dEdge)); c.gi+=(gT-c.gi)*.15;
-    if(Math.abs(c.gi-c.giSet)>.004){ c.giSet=c.gi; c.inn.style.setProperty('--gi',c.gi<.01?0:c.gi.toFixed(3)); }
-    if(c.gi>.01){ c.inn.style.setProperty('--gx',clamp(dx/(hw||1)*50+50,-30,130).toFixed(0)+'%'); c.inn.style.setProperty('--gy',clamp(dy/(hh||1)*50+50,-30,130).toFixed(0)+'%'); } });
-  if(hcGlow){ const gx=lerp(hcMob?0:.24*vw,0,gW2)+(nx*-18), gy=lerp(hcMob?-.18*vh:0,(hcMob?-.05:-.01)*vh,gW2)+(ny*-14);
-    const go=reduce?.32:(.30+.10*Math.sin(t*.5)*(1-gW2))*(hcT0?smooth(0,1,(t-hcT0)/2):0)+.48*gW2+.2*smooth(.66,.76,p)-.95*smooth(.80,.95,p);
-    hcGlow.style.transform=`translate3d(${gx.toFixed(1)}px,${gy.toFixed(1)}px,0) scale(${(.75+.45*gW2+.6*gEx).toFixed(3)})`; hcGlow.style.opacity=clamp(go,0,1).toFixed(3); } }
-function hcLoop(){ if(hcOn&&!document.hidden){ const y=scrollY, tgt=clamp(y/(hero.offsetHeight-innerHeight),0,1);
-    hcVel+=((y-hcLastY)-hcVel)*.1; hcLastY=y; hcSp+=(tgt-hcSp)*.12; if(Math.abs(tgt-hcSp)<.0004) hcSp=tgt;
-    const t=performance.now()/1000;
-    if(touchUI&&!PT.touch){ PT.x=innerWidth*(.5+Math.sin(t*.35)*.22); PT.y=innerHeight*(.45+Math.cos(t*.27)*.16+clamp(hcVel/60,-.2,.2)); }
-    PT.sx+=(PT.x-PT.sx)*.08; PT.sy+=(PT.y-PT.sy)*.08; const aT=touchUI?(PT.touch?1:.32):(PT.in?1:0); PT.act+=(aT-PT.act)*.06;
-    hcPaint(); } requestAnimationFrame(hcLoop); }
-if(hcLayer){ hcBuild(); if(reduce){ hcPaint(); } else requestAnimationFrame(hcLoop);
-  const stage=$('.hero-stage');
-  new IntersectionObserver(es=>{ hcOn=es[0].isIntersecting; },{threshold:0}).observe(stage);
-  if(!touchUI){ addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; PT.x=e.clientX; PT.y=e.clientY; PT.in=true; },{passive:true});
-    document.addEventListener('pointerleave',()=>{ PT.in=false; }); document.addEventListener('mouseout',e=>{ if(!e.relatedTarget) PT.in=false; }); }
-  else { const tp=e=>{ const q=e.touches&&e.touches[0]; if(!q) return; PT.x=q.clientX; PT.y=q.clientY; PT.touch=true; };
-    stage.addEventListener('touchstart',tp,{passive:true}); stage.addEventListener('touchmove',tp,{passive:true}); addEventListener('touchend',()=>{ PT.touch=false; },{passive:true}); }
-  let cw=innerWidth, chh=innerHeight; addEventListener('resize',()=>{ if(Math.abs(innerWidth-cw)<60&&Math.abs(innerHeight-chh)<120) return; cw=innerWidth; chh=innerHeight; hcBuild(); });
-  (hcMob?HC_M:HC_D).forEach(d=>{ const im=new Image(); im.decoding='async'; im.src=cardSrc(d[0],660); }); }
-
 const heroH=$('#heroH');
 function onScroll(){ try{ onScrollBody(); }catch(e){ if(!onScroll._w){ onScroll._w=1; console.error('onScroll',e); } } }
 function onScrollBody(){
   const y=scrollY, vh=innerHeight;
   const hp=clamp(y/(hero.offsetHeight-vh),0,1);
   if(heroIsoBox) heroIsoBox.style.opacity=lerp(1,.06,smooth(.18,.62,hp)).toFixed(3);
-  const e=reduce?1:smooth(.70,.97,hp);
+  const e=reduce?1:smooth(.32,.86,hp);
   if(HL&&HL.length&&!reduce){ /* SALIDA de «Soñemos en grande»: ligada al scroll, reversible */
-    const x1=smooth(.17,.38,hp), x2=smooth(.20,.41,hp), x3=smooth(.23,.45,hp), xs=smooth(.12,.32,hp);
+    const x1=smooth(.15,.46,hp), x2=smooth(.19,.50,hp), x3=smooth(.23,.56,hp), xs=smooth(.13,.40,hp);
     HL.forEach(l=>{ l.parentNode.parentNode.style.clipPath=(x1>0||x2>0||x3>0)?'none':''; });
     HL[0].style.transform=`translateY(${(-x1*55).toFixed(2)}%)`; HL[0].style.opacity=(1-x1).toFixed(3);
     HL[1].style.transform=`translateX(${(x2*36).toFixed(2)}%)`; HL[1].style.opacity=(1-x2).toFixed(3);
