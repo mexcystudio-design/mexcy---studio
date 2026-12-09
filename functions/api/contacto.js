@@ -8,7 +8,7 @@ export const CONSENT_TXT = {
   privacidad: 'He leído el Aviso de Privacidad de MEXCY STUDIO y conozco el tratamiento que se dará a mis datos personales.',
   comunicaciones: 'Acepto recibir novedades y promociones de MEXCY STUDIO por correo electrónico o WhatsApp. Puedo retirar esta autorización en cualquier momento.'
 };
-const SERVICIOS = ['Branding','Diseño gráfico','Diseño editorial','Ilustración','Packaging','Diseño de producto','Cerámica','Modelado 3D','Animación','Creación de contenido','Comunicación y publicidad','Fotografía','Naming'];
+const SERVICIOS = ['Branding','Diseño gráfico','Diseño editorial','Ilustración','Creación de personajes','Packaging','Diseño de producto','Cerámica','Modelado 3D','Animación 3D','Creación de contenido','Comunicación y publicidad','Fotografía','Naming'];
 const PRESUPUESTOS = ['', 'Menos de $10,000 MXN', '$10,000 a $25,000 MXN', '$25,000 a $50,000 MXN', 'Más de $50,000 MXN'];
 const INICIOS = ['', 'Lo antes posible', 'En 1 mes', 'En 1 a 3 meses', 'En más de 3 meses'];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
