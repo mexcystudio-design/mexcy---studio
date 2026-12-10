@@ -1915,7 +1915,8 @@ form.addEventListener('submit',async e=>{
     const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ctl.signal});
     const j=await r.json().catch(()=>({}));
     if(r.ok && j.ok){ form.innerHTML=`<div class="f-done"><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>¡Recibimos tu sueño!</h3><p>Te responderemos a <b>${esc(d.correo)}</b>. Folio de tu solicitud: <code>${esc(j.id||requestId)}</code></p></div>`; return; }
-    if(r.status===422 && j.campos){ Object.entries(j.campos).forEach(([k,m])=>{ const el=$('#e-'+k); if(el) el.textContent=m; }); status('Hay datos por corregir. Revisa los pasos anteriores.',true); }
+    if(r.status===422 && j.campos && (j.campos.terms||j.campos.priv) && Object.keys(j.campos).every(k=>k==='terms'||k==='priv')) fallback('Actualizamos nuestros documentos legales','Recarga la página para ver la versión vigente y vuelve a enviar tu solicitud, o envíanos esta misma solicitud por WhatsApp (ya va escrita) o cópiala para correo.');
+    else if(r.status===422 && j.campos){ Object.entries(j.campos).forEach(([k,m])=>{ const el=$('#e-'+k); if(el) el.textContent=m; }); status('Hay datos por corregir. Revisa los pasos anteriores.',true); }
     else if(r.status===429) status('Recibimos varias solicitudes seguidas desde tu conexión. Espera unos minutos e inténtalo de nuevo, o escríbenos por WhatsApp.',true);
     else fallback('Tu solicitud no se pudo enviar desde la página','Tus datos siguen aquí. Envíanos esta misma solicitud por WhatsApp con un toque (ya va escrita) o cópiala para mandarla a mexcystudio@gmail.com.');
   }catch(err){ fallback('No hubo conexión con el servidor','Tus datos siguen aquí. Puedes intentarlo de nuevo, o enviarnos esta misma solicitud por WhatsApp (ya va escrita) o copiarla para correo.'); }

@@ -3,6 +3,9 @@
 // Variables de entorno (Cloudflare > Workers & Pages > tu proyecto > Settings > Variables and Secrets). NUNCA en el código del sitio:
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, RESEND_FROM, CONTACT_TO, IP_SALT, ALLOWED_ORIGINS (coma)
 const DOC_VER = { terminos: '1.2', privacidad: '1.3', cookies: '1.1', cancelaciones: '1.2' };
+// Versiones que se aceptan: la vigente y la anterior inmediata (por si alguien tenía la página abierta antes de una actualización).
+// Se registra la versión que la persona tuvo en pantalla y aceptó.
+const VER_OK = { terminos: ['1.2', '1.1'], privacidad: ['1.3', '1.2'] };
 export const CONSENT_TXT = {
   terminos: 'He leído y acepto los Términos y Condiciones de MEXCY STUDIO.',
   privacidad: 'He leído el Aviso de Privacidad de MEXCY STUDIO y conozco el tratamiento que se dará a mis datos personales.',
@@ -32,12 +35,12 @@ export function validar(b) {
   if (!PRESUPUESTOS.includes(out.presupuesto)) c.presupuesto = 'Opción no válida.';
   if (!INICIOS.includes(out.inicio)) c.inicio = 'Opción no válida.';
   const k = b && b.consentimiento || {};
-  if (!(k.terminos && k.terminos.aceptado === true && k.terminos.version === DOC_VER.terminos && k.terminos.texto === CONSENT_TXT.terminos)) c.terms = 'Falta aceptar los Términos y Condiciones vigentes.';
-  if (!(k.privacidad && k.privacidad.aceptado === true && k.privacidad.version === DOC_VER.privacidad && k.privacidad.texto === CONSENT_TXT.privacidad)) c.priv = 'Falta confirmar el Aviso de Privacidad vigente.';
+  if (!(k.terminos && k.terminos.aceptado === true && VER_OK.terminos.includes(k.terminos.version) && k.terminos.texto === CONSENT_TXT.terminos)) c.terms = 'Falta aceptar los Términos y Condiciones vigentes.';
+  if (!(k.privacidad && k.privacidad.aceptado === true && VER_OK.privacidad.includes(k.privacidad.version) && k.privacidad.texto === CONSENT_TXT.privacidad)) c.priv = 'Falta confirmar el Aviso de Privacidad vigente.';
   const mkt = !!(k.comunicaciones && k.comunicaciones.aceptado === true && k.comunicaciones.texto === CONSENT_TXT.comunicaciones);
   if (!UUID.test(String(b && b.requestId || ''))) c._ = 'Solicitud no válida.';
   if (str(b && b.formId, 40) !== 'contacto-web-v1') c._ = 'Formulario no válido.';
-  return { campos: c, datos: out, marketing: mkt };
+  return { campos: c, datos: out, marketing: mkt, ver: { terminos: String(k.terminos && k.terminos.version || DOC_VER.terminos), privacidad: String(k.privacidad && k.privacidad.version || DOC_VER.privacidad) } };
 }
 
 async function sha256(t) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join(''); }
@@ -83,8 +86,8 @@ export async function handle(req, env, clientIp) {
     if (!r1.ok) throw new Error('db_solicitud_' + r1.status);
     const r2 = await sb('aceptaciones?on_conflict=request_id', { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' },
       body: JSON.stringify({ request_id: id, form_id: 'contacto-web-v1', titular_nombre: d.nombre, titular_correo: d.correo, cliente_fecha: cliFecha, cliente_zona: str(cli.zona, 64),
-        terminos_version: DOC_VER.terminos, terminos_aceptado: true, terminos_texto: CONSENT_TXT.terminos,
-        privacidad_version: DOC_VER.privacidad, privacidad_aceptado: true, privacidad_texto: CONSENT_TXT.privacidad,
+        terminos_version: v.ver.terminos, terminos_aceptado: true, terminos_texto: CONSENT_TXT.terminos,
+        privacidad_version: v.ver.privacidad, privacidad_aceptado: true, privacidad_texto: CONSENT_TXT.privacidad,
         comunicaciones_aceptado: v.marketing, comunicaciones_texto: CONSENT_TXT.comunicaciones,
         documentos_mostrados: DOC_VER, origen: str(cli.origen, 120), ip_hash: ipHash, user_agent: ua }) });
     if (!r2.ok) throw new Error('db_aceptacion_' + r2.status);
@@ -130,12 +133,12 @@ export async function viaCloudflare(req, env, clientIp, b, v) {
     const cliFecha = !isNaN(Date.parse(cli.fecha)) ? new Date(cli.fecha).toISOString() : null;
     const registro = { request_id: id, form_id: 'contacto-web-v1', recibido_en: ahora, datos: d, marketing: v.marketing, ip_hash: ipHash, user_agent: str(req.headers.get('user-agent'), 200), origen: str(cli.origen, 120),
       aceptacion: { titular_nombre: d.nombre, titular_correo: d.correo, cliente_fecha: cliFecha, cliente_zona: str(cli.zona, 64),
-        terminos: { version: DOC_VER.terminos, aceptado: true, texto: CONSENT_TXT.terminos }, privacidad: { version: DOC_VER.privacidad, aceptado: true, texto: CONSENT_TXT.privacidad },
+        terminos: { version: v.ver.terminos, aceptado: true, texto: CONSENT_TXT.terminos }, privacidad: { version: v.ver.privacidad, aceptado: true, texto: CONSENT_TXT.privacidad },
         comunicaciones: { aceptado: v.marketing, texto: CONSENT_TXT.comunicaciones }, documentos_mostrados: DOC_VER }, correo: 'pendiente' };
     await KV.put(key, JSON.stringify(registro));
     const fs = filas(d, v, id);
-    const html = `<h2>Nueva solicitud desde mexcy.com.mx</h2><table cellpadding="6">${fs.map(([a, x]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(x).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table><p style="color:#666;font-size:12px">Aceptó Términos v${DOC_VER.terminos} y Aviso de Privacidad v${DOC_VER.privacidad} el ${ahora}.</p>`;
-    const text = 'Nueva solicitud desde mexcy.com.mx\n\n' + fs.map(([a, x]) => `${a}: ${x}`).join('\n') + `\n\nAceptó Términos v${DOC_VER.terminos} y Aviso de Privacidad v${DOC_VER.privacidad} el ${ahora}.`;
+    const html = `<h2>Nueva solicitud desde mexcy.com.mx</h2><table cellpadding="6">${fs.map(([a, x]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(x).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table><p style="color:#666;font-size:12px">Aceptó Términos v${v.ver.terminos} y Aviso de Privacidad v${v.ver.privacidad} el ${ahora}.</p>`;
+    const text = 'Nueva solicitud desde mexcy.com.mx\n\n' + fs.map(([a, x]) => `${a}: ${x}`).join('\n') + `\n\nAceptó Términos v${v.ver.terminos} y Aviso de Privacidad v${v.ver.privacidad} el ${ahora}.`;
     let ok = true;
     try {
       await MAIL.send({ to: env('CONTACT_TO') || CONTACT_DEFAULT, from: { email: env('MAIL_FROM') || FROM_DEFAULT, name: 'MEXCY STUDIO · Sitio web' }, replyTo: d.correo,

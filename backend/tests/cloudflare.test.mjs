@@ -15,3 +15,10 @@ fail = true; r = await handle(req('22222222-2222-4222-8222-222222222222'), env, 
 for (let i = 0; i < 6; i++) r = await handle(req(`33333333-3333-4333-8333-33333333333${i}`), env, '9.9.9.9');
 assert.equal(r.status, 429);
 console.log('cloudflare: ok');
+// versión anterior del Aviso (página abierta antes de actualizar) se acepta y se registra tal cual
+{ const b2 = JSON.parse(body('44444444-4444-4444-8444-444444444444')); b2.consentimiento.privacidad.version = '1.2';
+  const r2 = await handle(new Request('https://mexcy.com.mx/api/contacto', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b2) }), env, '7.7.7.7');
+  assert.equal(r2.status, 200); assert.equal(JSON.parse(kv.get('sol:44444444-4444-4444-8444-444444444444')).aceptacion.privacidad.version, '1.2');
+  b2.requestId = '55555555-5555-4555-8555-555555555555'; b2.consentimiento.privacidad.version = '0.9';
+  const r3 = await handle(new Request('https://mexcy.com.mx/api/contacto', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b2) }), env, '8.8.8.8');
+  assert.equal(r3.status, 422); console.log('versiones: ok'); }
