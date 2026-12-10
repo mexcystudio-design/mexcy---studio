@@ -1945,9 +1945,11 @@ function onScroll(){ try{ onScrollBody(); }catch(e){ if(!onScroll._w){ onScroll.
 function onScrollBody(){
   const y=scrollY, vh=innerHeight;
   const hp=clamp(y/(hero.offsetHeight-vh),0,1);
-  if(heroIsoBox){ const io=lerp(1,.06,smooth(.18,.62,hp)).toFixed(3); heroIsoBox.style.opacity=io; if(heroFilm) heroFilm.style.opacity=io;
+  if(heroIsoBox){ if(innerWidth<821){ /* celular: al empezar a scrollear el isotipo sale directo hacia arriba y no estorba al resto */
+      const up=smooth(0,.12,hp); heroIsoBox.style.opacity=(1-up).toFixed(3); heroIsoBox.style.transform=reduce?'':`translate3d(0,${(-up*vh*.75).toFixed(1)}px,0)`; }
+    else { const io=lerp(1,.06,smooth(.18,.62,hp)).toFixed(3); heroIsoBox.style.opacity=io; if(heroFilm) heroFilm.style.opacity=io;
     /* el isotipo sube y sale de cuadro mientras se avanza a la siguiente sección */
-    { const up=smooth(.04,1,hp); heroIsoBox.style.transform=reduce?'':`translate3d(0,${(-up*vh*.34).toFixed(1)}px,0) scale(${(1-up*.08).toFixed(3)})`; } }
+    const up=smooth(.04,1,hp); heroIsoBox.style.transform=reduce?'':`translate3d(0,${(-up*vh*.34).toFixed(1)}px,0) scale(${(1-up*.08).toFixed(3)})`; } }
   const e=reduce?1:smooth(.32,.86,hp);
   if(HL&&HL.length&&!reduce){ /* SALIDA de «Soñemos en grande»: ligada al scroll, reversible */
     const x1=smooth(.15,.46,hp), x2=smooth(.19,.50,hp), x3=smooth(.23,.56,hp), xs=smooth(.13,.40,hp);
