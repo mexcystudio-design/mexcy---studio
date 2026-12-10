@@ -934,7 +934,7 @@ img.fit{object-fit:contain!important;object-position:center}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .hero-iso-wrap:not(.laid){visibility:hidden}
 /* celular: la portada usa una altura fija medida al abrir, para que nada se recorra cuando el navegador oculta sus barras al scrollear */
-@media (max-width:820px){.hero-stage{height:var(--vhFix,100svh)}}
+@media (max-width:820px){.hero-stage{height:var(--vhFix,100svh)}.hero-grid{padding-bottom:30px;row-gap:16px}.hero h1 .ln{font-size:min(var(--t-mega),17.4cqi)}}
 @media (max-width:820px){
   :root{--sec:clamp(52px,14vw,72px);--head-gap:clamp(24px,7vw,36px)}
   .hero-film{display:none}
@@ -1948,7 +1948,7 @@ function onScrollBody(){
   const y=scrollY, vh=(innerWidth<821&&window.__vhFix)||innerHeight;
   const hp=clamp(y/(hero.offsetHeight-vh),0,1);
   if(heroIsoBox){ if(innerWidth<821){ /* celular: al empezar a scrollear el isotipo sale directo hacia arriba y no estorba al resto */
-      const up=smooth(0,.12,hp); heroIsoBox.style.opacity=(1-up).toFixed(3); heroIsoBox.style.transform=reduce?'':`translate3d(0,${(-up*vh*.75).toFixed(1)}px,0)`; }
+      const up=smooth(0,.3,hp); heroIsoBox.style.opacity=(1-smooth(.4,1,up)).toFixed(3); heroIsoBox.style.transform=reduce?'':`translate3d(0,${(-up*vh*.7).toFixed(1)}px,0)`; }
     else { const io=lerp(1,.06,smooth(.18,.62,hp)).toFixed(3); heroIsoBox.style.opacity=io; if(heroFilm) heroFilm.style.opacity=io;
     /* el isotipo sube y sale de cuadro mientras se avanza a la siguiente sección */
     const up=smooth(.04,1,hp); heroIsoBox.style.transform=reduce?'':`translate3d(0,${(-up*vh*.34).toFixed(1)}px,0) scale(${(1-up*.08).toFixed(3)})`; } }
