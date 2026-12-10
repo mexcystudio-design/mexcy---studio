@@ -1009,7 +1009,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         </div>
       </div>
       <div class="hero-reel" id="reel">
-        <video id="reelVid" muted loop playsinline preload="metadata" poster="assets/video/lucha-poster.jpg" aria-label="Modelado 3D: luchadores coleccionables de MEXCY"><source src="assets/video/lucha-1080-av1.webm" type='video/webm; codecs="av01.0.08M.10, opus"'><source src="assets/video/lucha-1080-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90, mp4a.40.2"'><source src="assets/video/lucha-1080-h264.mp4" type='video/mp4; codecs="avc1.640032, mp4a.40.2"'></video>
+        <video id="reelVid" muted loop playsinline preload="none" data-poster="assets/video/lucha-poster.jpg" aria-label="Modelado 3D: luchadores coleccionables de MEXCY"><source src="assets/video/lucha-1080-av1.webm" type='video/webm; codecs="av01.0.08M.10, opus"'><source src="assets/video/lucha-1080-hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90, mp4a.40.2"'><source src="assets/video/lucha-1080-h264.mp4" type='video/mp4; codecs="avc1.640032, mp4a.40.2"'></video>
         <div class="cap label"><span>Modelado 3D — Luchadores coleccionables</span><span>© <span class="yr">2026</span></span></div>
       </div>
     </div>
@@ -1620,6 +1620,7 @@ else{
   else{
     v.addEventListener('progress',()=>{ try{ if(v.duration&&v.buffered.length){ vidK=Math.min(.99,v.buffered.end(v.buffered.length-1)/v.duration); paint(); } }catch(_){} });
     v.addEventListener('canplaythrough',vCount,{once:true});
+    if(innerWidth<821) try{ v.playbackRate=1.5; v.defaultPlaybackRate=1.5; }catch(_){}
     v.addEventListener('playing',()=>v.classList.add('on'),{once:true});
     v.addEventListener('ended',vOver,{once:true});
     v.addEventListener('error',fallback,true);           // capta errores de <source>
@@ -1830,7 +1831,7 @@ function showSet(k,focus){
     sSwap(showMain,m,0); sSwap(showSide,sd,140);
     if(first||reduce){ fill(); return; }
     showText.classList.add('out'); clearTimeout(sT); sT=setTimeout(()=>{ if(tok!==sTok) return; fill(); showText.classList.add('pre'); showText.classList.remove('out'); void showText.offsetWidth; showText.classList.remove('pre'); },460); });
-  const nx=SHOW[(k+1)%SHOW.length]; [nx.main,nx.side].forEach(key=>{ const im=new Image(); im.src=src(key,'l'); });
+  if(!first){ const nx=SHOW[(k+1)%SHOW.length]; [nx.main,nx.side].forEach(key=>{ const im=new Image(); im.src=src(key,innerWidth<821?'s':'l'); }); }
   sRun();
 }
 function sRun(){ if(sAnim){ sAnim.onfinish=null; sAnim.cancel(); } if(reduce) return; sAnim=stabs[sCur].querySelector('b').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:8000,fill:'forwards'}); sAnim.onfinish=()=>showSet((sCur+1)%SHOW.length); sSync(); }
@@ -1842,7 +1843,10 @@ showMain.addEventListener('click',()=>openCase(SHOW[sCur].i)); showMain.style.cu
 $('#showStage').addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse'){sHover=true;sSync()} }); $('#showStage').addEventListener('pointerleave',()=>{sHover=false;sSync()});
 new IntersectionObserver(es=>{ sVis=es[0].isIntersecting; if(sVis) showEl.classList.add('in'); sSync(); },{threshold:.2}).observe(showEl);
 document.addEventListener('visibilitychange',sSync);
-showSet(0);
+/* la sección arranca (y descarga sus imágenes) solo al acercarse a la pantalla, para que la entrada sea más rápida */
+{ const so=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ so.disconnect(); if(sCur<0) showSet(0); } },{rootMargin:'120% 0px'}); so.observe(showEl); }
+/* la imagen de espera del video se pide después de que la página ya cargó */
+addEventListener('load',()=>setTimeout(()=>{ const rv=$('#reelVid'); if(rv&&rv.dataset.poster&&!rv.poster) rv.poster=rv.dataset.poster; },600),{once:true});
 
 /* CONTACTO: formulario por etapas, consentimientos y envío real */
 const SRV=['Branding','Estrategia de marca','Diseño gráfico','Diseño editorial','Ilustración','Creación de personajes','Packaging','Diseño de producto','Cerámica','Modelado 3D','Impresión 3D','Animación 3D','Creación de contenido','Comunicación y publicidad','Fotografía','Naming'];
