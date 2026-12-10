@@ -1896,11 +1896,11 @@ form.addEventListener('submit',async e=>{
   const payload={ formId:'contacto-web-v1', requestId, datos:d, hp:$('#f-hp').value, elapsedMs:fStart?Date.now()-fStart:0,
     consentimiento:{ terminos:{aceptado:true,version:DOC_VER.terminos,texto:CONSENT_TXT.terminos}, privacidad:{aceptado:true,version:DOC_VER.privacidad,texto:CONSENT_TXT.privacidad}, comunicaciones:{aceptado:$('#c-mkt').checked,texto:CONSENT_TXT.comunicaciones}, documentosMostrados:DOC_VER },
     cliente:{ fecha:new Date().toISOString(), zona:(Intl.DateTimeFormat().resolvedOptions().timeZone||''), origen:location.pathname } };
-  if(!FORM_ENDPOINT){
-    const wa='https://wa.me/526391906547?text='+encodeURIComponent(bodyText(d));
-    status('');
-    const box=document.createElement('div'); box.className='f-prev'; box.innerHTML=`<p class="label" style="color:var(--rojo)">Vista previa · tu solicitud no se ha enviado</p><p>El envío directo al correo de <span class="nw">MEXCY</span> se activa cuando el sitio se publica en su dominio con el servidor incluido. Mientras tanto puedes mandarnos esta misma solicitud por WhatsApp o copiarla para correo.</p><div class="btns"><a class="btn btn-verde" href="${wa}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn btn-linea" type="button" id="fCopy">Copiar para correo</button></div>`;
-    fStatus.replaceChildren(box); $('#fCopy').addEventListener('click',()=>copyText(bodyText(d),'Solicitud copiada. Pégala en un correo a mexcystudio@gmail.com',box)); return; }
+  /* Si el envío directo no está disponible, la persona puede mandar la MISMA solicitud por WhatsApp o copiarla para correo (nunca se simula un envío) */
+  const fallback=(title,text)=>{ const wa='https://wa.me/526391906547?text='+encodeURIComponent(bodyText(d)); status('');
+    const box=document.createElement('div'); box.className='f-prev'; box.innerHTML=`<p class="label" style="color:var(--rojo)">${title}</p><p>${text}</p><div class="btns"><a class="btn btn-verde" href="${wa}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn btn-linea" type="button" id="fCopy">Copiar para correo</button></div>`;
+    fStatus.replaceChildren(box); $('#fCopy').addEventListener('click',()=>copyText(bodyText(d),'Solicitud copiada. Pégala en un correo a mexcystudio@gmail.com',box)); };
+  if(!FORM_ENDPOINT){ fallback('Vista previa · tu solicitud no se ha enviado','El envío directo al correo de <span class="nw">MEXCY</span> se activa cuando el sitio se publica en su dominio con el servidor incluido. Mientras tanto puedes mandarnos esta misma solicitud por WhatsApp o copiarla para correo.'); return; }
   fSend.disabled=true; const lbl=fSend.innerHTML; fSend.textContent='Enviando…';
   const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),15000);
   try{
@@ -1909,8 +1909,8 @@ form.addEventListener('submit',async e=>{
     if(r.ok && j.ok){ form.innerHTML=`<div class="f-done"><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><h3>¡Recibimos tu sueño!</h3><p>Te responderemos a <b>${esc(d.correo)}</b>. Folio de tu solicitud: <code>${esc(j.id||requestId)}</code></p></div>`; return; }
     if(r.status===422 && j.campos){ Object.entries(j.campos).forEach(([k,m])=>{ const el=$('#e-'+k); if(el) el.textContent=m; }); status('Hay datos por corregir. Revisa los pasos anteriores.',true); }
     else if(r.status===429) status('Recibimos varias solicitudes seguidas desde tu conexión. Espera unos minutos e inténtalo de nuevo, o escríbenos por WhatsApp.',true);
-    else status('No pudimos enviar tu solicitud. Tus datos siguen aquí: inténtalo de nuevo o escríbenos por WhatsApp al +52 639 190 6547.',true);
-  }catch(err){ status('No hubo conexión con el servidor. Tus datos siguen aquí: inténtalo de nuevo.',true); }
+    else fallback('Tu solicitud no se pudo enviar desde la página','Tus datos siguen aquí. Envíanos esta misma solicitud por WhatsApp con un toque (ya va escrita) o cópiala para mandarla a mexcystudio@gmail.com.');
+  }catch(err){ fallback('No hubo conexión con el servidor','Tus datos siguen aquí. Puedes intentarlo de nuevo, o enviarnos esta misma solicitud por WhatsApp (ya va escrita) o copiarla para correo.'); }
   finally{ clearTimeout(to); if(fSend.isConnected){ fSend.disabled=false; fSend.innerHTML=lbl; } }
 });
 
