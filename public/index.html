@@ -1291,7 +1291,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 <section><h2>Cambios a estos términos</h2><p>Si modificamos estos términos publicaremos la nueva versión con su fecha. Los proyectos ya contratados se rigen por la versión vigente al momento de su contratación, salvo que acordemos otra cosa por escrito.</p></section></template>
 <template id="doc-privacidad" data-title="Aviso de Privacidad"><header class="lg-head"><p class="label lg-kick">Información legal · 02</p><h1 class="lg-title">Aviso de Privacidad Integral</h1>
-<p class="lg-meta label">Versión 1.2 · Última actualización: 9 de diciembre de 2026</p>
+<p class="lg-meta label">Versión 1.3 · Última actualización: 9 de diciembre de 2026</p>
 <div class="lg-note"><b>Documento vigente.</b> Describe la forma real en que hoy funciona el sitio y cómo trabajamos. Si cambia, publicaremos aquí la nueva versión con su fecha.</div></header>
 <section><h2>Identidad y domicilio del responsable</h2><p><b>MEXCY STUDIO</b> es el nombre comercial del estudio creativo con sede en Chihuahua, México. Para efectos legales, el responsable es:</p>
 <ul class="lg-data">
@@ -1327,9 +1327,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <h3>Transferencias</h3><p>No vendemos ni transferimos tus datos personales a terceros para sus propios fines. Solo los comunicaríamos a autoridades cuando una ley o una orden lo exija (artículo 36 de la ley).</p>
 <h3>Encargados (proveedores que tratan datos por cuenta nuestra)</h3>
 <p>Para operar usamos proveedores tecnológicos que tratan datos únicamente para prestarnos su servicio y bajo nuestras instrucciones:</p>
-<ul><li>Alojamiento del sitio y funciones de envío del formulario: Cloudflare, Inc. (Estados Unidos), que aloja el sitio y procesa el envío del formulario en su red global de servidores.</li>
-<li>Base de datos para solicitudes y registros de aceptación: Supabase (Supabase Pte. Ltd. y Supabase, Inc.), que guarda la base de datos en servidores de Amazon Web Services en la región elegida para el proyecto.</li>
-<li>Envío del correo que nos notifica tu solicitud: Resend, que almacena los datos de los correos en Estados Unidos.</li>
+<ul><li>Alojamiento del sitio, envío del formulario, almacenamiento de solicitudes y registros de aceptación (Workers KV) y envío del correo que nos notifica tu solicitud (Cloudflare Email Service): Cloudflare, Inc. (Estados Unidos), en su red global de servidores.</li>
 <li>Bandeja de correo del estudio: Google (Gmail), en la cuenta mexcystudio@gmail.com.</li>
 <li>Mensajería, si nos contactas por WhatsApp: WhatsApp (Meta).</li></ul>
 <p>Estos proveedores almacenan o procesan información en servidores fuera de México, principalmente en Estados Unidos. Cada uno trata los datos conforme a sus propios acuerdos de tratamiento de datos (DPA), que incluyen cláusulas contractuales tipo y medidas de seguridad como cifrado, control de accesos y registros de auditoría. Comunicar datos a estos encargados no requiere tu consentimiento, porque los tratan solo por cuenta nuestra.</p></section>
@@ -1853,7 +1851,7 @@ async function copyText(t,msg,el){ try{ await navigator.clipboard.writeText(t); 
 $$('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText(b.dataset.copy,'Correo copiado: '+b.dataset.copy,b)));
 /* FORM_ENDPOINT: vacío en la vista previa (la plataforma bloquea conexiones externas). En tu dominio apunta a la función /api/contacto incluida en el paquete. */
 const FORM_ENDPOINT='/api/contacto';
-const DOC_VER={terminos:'1.2',privacidad:'1.2',cookies:'1.1',cancelaciones:'1.2'};
+const DOC_VER={terminos:'1.2',privacidad:'1.3',cookies:'1.1',cancelaciones:'1.2'};
 const CONSENT_TXT={
   terminos:'He leído y acepto los Términos y Condiciones de MEXCY STUDIO.',
   privacidad:'He leído el Aviso de Privacidad de MEXCY STUDIO y conozco el tratamiento que se dará a mis datos personales.',

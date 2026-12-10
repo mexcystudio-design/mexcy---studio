@@ -15,7 +15,14 @@ El repositorio trae `wrangler.jsonc` (Worker con archivos estáticos de `public/
 - Build command: *(vacío)*
 - Build output directory: **public**
 
-## Variables y secretos (Settings → Variables and Secrets)
+## Formulario (sin claves externas)
+El formulario funciona con servicios de la misma cuenta de Cloudflare, declarados en `wrangler.jsonc`:
+- `EMAIL` (Cloudflare Email Service): manda el aviso de cada solicitud a mexcystudio@gmail.com desde cotizaciones@mexcy.com.mx. El dominio está dado de alta en Email Sending y el correo de destino debe estar verificado en Email Routing → Destination addresses.
+- `SOLICITUDES` (Workers KV, «mexcy-solicitudes»): guarda cada solicitud y su registro de aceptación (`sol:<folio>`), el límite anti-abuso y una sal aleatoria para el hash de IP.
+Si el envío falla, la página ofrece mandar la misma solicitud por WhatsApp o copiarla para correo.
+
+## Alternativa: Supabase + Resend (opcional, no activa)
+### Variables y secretos (Settings → Variables and Secrets)
 Nunca van en el código. Se crean en Cloudflare cuando el formulario se active:
 `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `RESEND_FROM`, `CONTACT_TO`, `IP_SALT`, `ALLOWED_ORIGINS` (`https://mexcy.com.mx,https://www.mexcy.com.mx`).
 

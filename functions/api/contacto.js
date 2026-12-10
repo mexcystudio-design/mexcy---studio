@@ -2,7 +2,7 @@
 // Valida la solicitud, registra la aceptación (inmutable) en Supabase y notifica por correo con Resend.
 // Variables de entorno (Cloudflare > Workers & Pages > tu proyecto > Settings > Variables and Secrets). NUNCA en el código del sitio:
 //   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, RESEND_FROM, CONTACT_TO, IP_SALT, ALLOWED_ORIGINS (coma)
-const DOC_VER = { terminos: '1.2', privacidad: '1.2', cookies: '1.1', cancelaciones: '1.2' };
+const DOC_VER = { terminos: '1.2', privacidad: '1.3', cookies: '1.1', cancelaciones: '1.2' };
 export const CONSENT_TXT = {
   terminos: 'He leído y acepto los Términos y Condiciones de MEXCY STUDIO.',
   privacidad: 'He leído el Aviso de Privacidad de MEXCY STUDIO y conozco el tratamiento que se dará a mis datos personales.',
@@ -56,6 +56,9 @@ export async function handle(req, env, clientIp) {
   const v = validar(b);
   if (Object.keys(v.campos).length) return json(422, { error: 'validacion', campos: v.campos });
 
+  // Vía Cloudflare (sin claves externas): guarda en Workers KV y avisa por correo con Cloudflare Email Service
+  if (env('EMAIL') && env('SOLICITUDES')) return viaCloudflare(req, env, clientIp, b, v);
+
   const SB = env('SUPABASE_URL'), KEY = env('SUPABASE_SERVICE_ROLE_KEY');
   if (!SB || !KEY || !env('RESEND_API_KEY') || !env('CONTACT_TO') || !env('RESEND_FROM') || !env('IP_SALT')) return json(500, { error: 'configuracion' });
   const sb = (path, init = {}) => fetch(`${SB}/rest/v1/${path}`, { ...init, headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', ...(init.headers || {}) } });
@@ -97,6 +100,53 @@ export async function handle(req, env, clientIp) {
     return json(200, { ok: true, id });
   } catch (e) {
     console.error('contacto_error', e && e.message);            // sin datos personales en los registros
+    return json(500, { error: 'servidor' });
+  }
+}
+
+const CONTACT_DEFAULT = 'mexcystudio@gmail.com';
+const FROM_DEFAULT = 'cotizaciones@mexcy.com.mx';
+const filas = (d, v, id) => [['Nombre', d.nombre], ['Correo', d.correo], ['WhatsApp', d.whatsapp], ['Marca', d.marca], ['Ubicación', d.ubicacion], ['Servicios', d.servicios.join(', ')], ['Proyecto', d.descripcion], ['Objetivos', d.objetivos], ['Presupuesto', d.presupuesto], ['Inicio', d.inicio], ['Referencias', d.referencias], ['Acepta comunicaciones', v.marketing ? 'Sí' : 'No'], ['Folio', id]].filter(r => r[1]);
+
+export async function viaCloudflare(req, env, clientIp, b, v) {
+  const KV = env('SOLICITUDES'), MAIL = env('EMAIL');
+  const id = String(b.requestId).toLowerCase(), d = v.datos, cli = b.cliente || {};
+  try {
+    // sal aleatoria propia para el hash de IP (se crea una vez y vive en KV; nunca se guarda la IP)
+    let salt = await KV.get('cfg:salt');
+    if (!salt) { salt = crypto.randomUUID() + crypto.randomUUID(); await KV.put('cfg:salt', salt); }
+    const ip = clientIp || req.headers.get('cf-connecting-ip') || '';
+    const ipHash = ip ? (await sha256(salt + '|' + ip)).slice(0, 32) : null;
+    if (ipHash) {
+      const k = `rl:${ipHash}:${Math.floor(Date.now() / 600000)}`;
+      const n = Number(await KV.get(k) || 0);
+      if (n >= 5) return json(429, { error: 'limite' });
+      await KV.put(k, String(n + 1), { expirationTtl: 1200 });
+    }
+    const key = 'sol:' + id;
+    const previo = await KV.get(key, 'json');
+    if (previo && previo.correo === 'enviado') return json(200, { ok: true, id });
+    const ahora = new Date().toISOString();
+    const cliFecha = !isNaN(Date.parse(cli.fecha)) ? new Date(cli.fecha).toISOString() : null;
+    const registro = { request_id: id, form_id: 'contacto-web-v1', recibido_en: ahora, datos: d, marketing: v.marketing, ip_hash: ipHash, user_agent: str(req.headers.get('user-agent'), 200), origen: str(cli.origen, 120),
+      aceptacion: { titular_nombre: d.nombre, titular_correo: d.correo, cliente_fecha: cliFecha, cliente_zona: str(cli.zona, 64),
+        terminos: { version: DOC_VER.terminos, aceptado: true, texto: CONSENT_TXT.terminos }, privacidad: { version: DOC_VER.privacidad, aceptado: true, texto: CONSENT_TXT.privacidad },
+        comunicaciones: { aceptado: v.marketing, texto: CONSENT_TXT.comunicaciones }, documentos_mostrados: DOC_VER }, correo: 'pendiente' };
+    await KV.put(key, JSON.stringify(registro));
+    const fs = filas(d, v, id);
+    const html = `<h2>Nueva solicitud desde mexcy.com.mx</h2><table cellpadding="6">${fs.map(([a, x]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(x).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table><p style="color:#666;font-size:12px">Aceptó Términos v${DOC_VER.terminos} y Aviso de Privacidad v${DOC_VER.privacidad} el ${ahora}.</p>`;
+    const text = 'Nueva solicitud desde mexcy.com.mx\n\n' + fs.map(([a, x]) => `${a}: ${x}`).join('\n') + `\n\nAceptó Términos v${DOC_VER.terminos} y Aviso de Privacidad v${DOC_VER.privacidad} el ${ahora}.`;
+    let ok = true;
+    try {
+      await MAIL.send({ to: env('CONTACT_TO') || CONTACT_DEFAULT, from: { email: env('MAIL_FROM') || FROM_DEFAULT, name: 'MEXCY STUDIO · Sitio web' }, replyTo: d.correo,
+        subject: `Nueva solicitud · ${d.servicios.join(', ')} · ${d.nombre}`, text, html });
+    } catch (e) { ok = false; console.error('correo_error', e && (e.code || e.message)); }
+    registro.correo = ok ? 'enviado' : 'fallido';
+    await KV.put(key, JSON.stringify(registro));
+    if (!ok) return json(502, { error: 'correo' });
+    return json(200, { ok: true, id });
+  } catch (e) {
+    console.error('contacto_error', e && e.message);
     return json(500, { error: 'servidor' });
   }
 }
