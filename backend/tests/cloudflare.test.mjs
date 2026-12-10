@@ -8,9 +8,9 @@ const body = (id) => JSON.stringify({ formId: 'contacto-web-v1', requestId: id, 
   consentimiento: { terminos: { aceptado: true, version: '1.2', texto: CONSENT_TXT.terminos }, privacidad: { aceptado: true, version: '1.3', texto: CONSENT_TXT.privacidad }, comunicaciones: { aceptado: false } } });
 const req = (id) => new Request('https://mexcy.com.mx/api/contacto', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://mexcy.com.mx' }, body: body(id) });
 let r = await handle(req('11111111-1111-4111-8111-111111111111'), env, '1.2.3.4'); let j = await r.json();
-assert.equal(r.status, 200, JSON.stringify(j)); assert.equal(sent.length, 1); assert.equal(sent[0].to, 'mexcystudio@gmail.com'); assert.equal(sent[0].replyTo, 'ana@ejemplo.com');
+assert.equal(r.status, 200, JSON.stringify(j)); assert.equal(j.folio, 'SUEÑO - 0001'); assert.ok(sent[0].subject.startsWith('SUEÑO - 0001')); assert.equal(sent.length, 1); assert.equal(sent[0].to, 'mexcystudio@gmail.com'); assert.equal(sent[0].replyTo, 'ana@ejemplo.com');
 const rec = JSON.parse(kv.get('sol:11111111-1111-4111-8111-111111111111')); assert.equal(rec.correo, 'enviado'); assert.equal(rec.aceptacion.privacidad.version, '1.3'); assert.ok(!JSON.stringify(rec).includes('1.2.3.4'));
-r = await handle(req('11111111-1111-4111-8111-111111111111'), env, '1.2.3.4'); assert.equal(r.status, 200); assert.equal(sent.length, 1, 'idempotente');
+r = await handle(req('11111111-1111-4111-8111-111111111111'), env, '1.2.3.4'); assert.equal(r.status, 200); assert.equal(sent.length, 1, 'idempotente'); assert.equal((await r.json()).folio, 'SUEÑO - 0001');
 fail = true; r = await handle(req('22222222-2222-4222-8222-222222222222'), env, '5.6.7.8'); assert.equal(r.status, 502); fail = false;
 for (let i = 0; i < 6; i++) r = await handle(req(`33333333-3333-4333-8333-33333333333${i}`), env, '9.9.9.9');
 assert.equal(r.status, 429);

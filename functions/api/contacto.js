@@ -128,26 +128,29 @@ export async function viaCloudflare(req, env, clientIp, b, v) {
     }
     const key = 'sol:' + id;
     const previo = await KV.get(key, 'json');
-    if (previo && previo.correo === 'enviado') return json(200, { ok: true, id });
+    if (previo && previo.correo === 'enviado') return json(200, { ok: true, id, folio: previo.folio });
+    // folio consecutivo legible para la persona: «SUEÑO - 0001», «SUEÑO - 0002»…
+    let folio = previo && previo.folio;
+    if (!folio) { const n = Number(await KV.get('cfg:folio') || 0) + 1; await KV.put('cfg:folio', String(n)); folio = 'SUEÑO - ' + String(n).padStart(4, '0'); }
     const ahora = new Date().toISOString();
     const cliFecha = !isNaN(Date.parse(cli.fecha)) ? new Date(cli.fecha).toISOString() : null;
-    const registro = { request_id: id, form_id: 'contacto-web-v1', recibido_en: ahora, datos: d, marketing: v.marketing, ip_hash: ipHash, user_agent: str(req.headers.get('user-agent'), 200), origen: str(cli.origen, 120),
+    const registro = { folio, request_id: id, form_id: 'contacto-web-v1', recibido_en: ahora, datos: d, marketing: v.marketing, ip_hash: ipHash, user_agent: str(req.headers.get('user-agent'), 200), origen: str(cli.origen, 120),
       aceptacion: { titular_nombre: d.nombre, titular_correo: d.correo, cliente_fecha: cliFecha, cliente_zona: str(cli.zona, 64),
         terminos: { version: v.ver.terminos, aceptado: true, texto: CONSENT_TXT.terminos }, privacidad: { version: v.ver.privacidad, aceptado: true, texto: CONSENT_TXT.privacidad },
         comunicaciones: { aceptado: v.marketing, texto: CONSENT_TXT.comunicaciones }, documentos_mostrados: DOC_VER }, correo: 'pendiente' };
     await KV.put(key, JSON.stringify(registro));
-    const fs = filas(d, v, id);
+    const fs = filas(d, v, folio);
     const html = `<h2>Nueva solicitud desde mexcy.com.mx</h2><table cellpadding="6">${fs.map(([a, x]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(x).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table><p style="color:#666;font-size:12px">Aceptó Términos v${v.ver.terminos} y Aviso de Privacidad v${v.ver.privacidad} el ${ahora}.</p>`;
     const text = 'Nueva solicitud desde mexcy.com.mx\n\n' + fs.map(([a, x]) => `${a}: ${x}`).join('\n') + `\n\nAceptó Términos v${v.ver.terminos} y Aviso de Privacidad v${v.ver.privacidad} el ${ahora}.`;
     let ok = true;
     try {
       await MAIL.send({ to: env('CONTACT_TO') || CONTACT_DEFAULT, from: { email: env('MAIL_FROM') || FROM_DEFAULT, name: 'MEXCY STUDIO · Sitio web' }, replyTo: d.correo,
-        subject: `Nueva solicitud · ${d.servicios.join(', ')} · ${d.nombre}`, text, html });
+        subject: `${folio} · ${d.servicios.join(', ')} · ${d.nombre}`, text, html });
     } catch (e) { ok = false; console.error('correo_error', e && (e.code || e.message)); }
     registro.correo = ok ? 'enviado' : 'fallido';
     await KV.put(key, JSON.stringify(registro));
     if (!ok) return json(502, { error: 'correo' });
-    return json(200, { ok: true, id });
+    return json(200, { ok: true, id, folio });
   } catch (e) {
     console.error('contacto_error', e && e.message);
     return json(500, { error: 'servidor' });
