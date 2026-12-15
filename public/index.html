@@ -972,6 +972,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* apóstrofo de LET’S con aire a los lados (el título usa letter-spacing negativo) */
 .hero h1 .ap{margin:0 .1em 0 .11em}
+html[lang=en] .hero h1{letter-spacing:-.01em}
+html[lang=en] .hero h1 .ap{margin:0 .06em 0 .07em}
 /* v4.1 · selector de idioma ES / EN */
 .lang-top{position:fixed;z-index:121;top:calc(env(safe-area-inset-top,0px) + 22px);right:calc(var(--gutr) + 250px);height:40px;display:flex;align-items:center;gap:0;padding:3px;border:0;border-radius:999px;background:var(--negro);box-shadow:inset 0 0 0 1px rgba(242,231,231,.55);cursor:pointer;color:var(--blanco);font:600 12px/1 var(--f);letter-spacing:.08em;transition:box-shadow 200ms ease,opacity 900ms ease}
 .lang-top span{display:grid;place-items:center;height:34px;min-width:38px;padding:0 10px;border-radius:999px;transition:background-color 200ms ease,color 200ms ease}
