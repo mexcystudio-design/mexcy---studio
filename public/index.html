@@ -970,6 +970,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* intro: el fondo usa el mismo negro del video del isotipo (#000) para que no se note el recuadro del video */
 .loader,#ldIso,.ld-bar{background:#000}
 
+/* apóstrofo de LET’S con aire a los lados (el título usa letter-spacing negativo) */
+.hero h1 .ap{margin:0 .1em 0 .11em}
 /* v4.1 · selector de idioma ES / EN */
 .lang-top{position:fixed;z-index:121;top:calc(env(safe-area-inset-top,0px) + 22px);right:calc(var(--gutr) + 250px);height:40px;display:flex;align-items:center;gap:0;padding:3px;border:0;border-radius:999px;background:var(--negro);box-shadow:inset 0 0 0 1px rgba(242,231,231,.55);cursor:pointer;color:var(--blanco);font:600 12px/1 var(--f);letter-spacing:.08em;transition:box-shadow 200ms ease,opacity 900ms ease}
 .lang-top span{display:grid;place-items:center;height:34px;min-width:38px;padding:0 10px;border-radius:999px;transition:background-color 200ms ease,color 200ms ease}
@@ -1471,7 +1473,7 @@ if(LANG==='en'){
   document.title='MEXCY STUDIO | Branding and design studio in Chihuahua, Mexico';
   const md=document.querySelector('meta[name=description]'); if(md) md.content='Creative studio in Chihuahua, Mexico: branding, brand strategy, illustration, packaging, product design, 3D modeling and animation. We turn your idea into a brand people remember.';
   const H=[
-   ['#heroH','<span class="ln" aria-hidden="true"><span>Let’s</span></span><span class="ln" aria-hidden="true"><span>dream</span></span><span class="ln" aria-hidden="true"><span class="red">big</span></span>'],
+   ['#heroH','<span class="ln" aria-hidden="true"><span>Let<span class="ap">’</span>s</span></span><span class="ln" aria-hidden="true"><span>dream</span></span><span class="ln" aria-hidden="true"><span class="red">big</span></span>'],
    ['.hero-kicker','<span><span class="nw">MEXCY</span> STUDIO · Creative studio</span>'],
    ['.show-head h2','<span class="nw">MEXCY</span> Selection'],
    ['#servicios .sh .tag','<b>01</b> Services'],['#servicios .sh h2','<span class="nw">MEXCY</span> Services'],
