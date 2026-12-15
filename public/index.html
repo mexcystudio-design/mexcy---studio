@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="MEXCY STUDIO — Soñemos en grande">
 <meta name="twitter:description" content="¿Tienes una idea? La convertimos en una marca. Branding, ilustración, packaging y 3D desde Chihuahua.">
 <meta name="twitter:image" content="https://mexcy.com.mx/assets/brand/og-mexcy.jpg">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#0c0c0b">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/brand/favicon-48.png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
@@ -36,7 +36,7 @@
    MEXCY STUDIO · v2 "Soñemos en grande"
    Layout: estructura en negro y blanco que alterna por sección, retícula de 12 columnas,
    verde y rojo solo como acentos. Logotipo animado únicamente en la carga; el resto usa el
-   isotipo SVG oficial. Paleta estricta: #000 · #fff · #008000 · #ff0000.
+   isotipo SVG oficial. Paleta estricta de marca: #0c0c0b · #f2e7e7 · #5eff00 · #ef001d.
    Contraste (WCAG): texto pequeño = negro/blanco, rojo sobre negro, verde sobre blanco,
    blanco sobre verde, negro sobre rojo. Verde sobre negro y rojo sobre blanco solo en tamaño grande.
    ===================================================================== */
@@ -44,10 +44,10 @@
 /* BC Novatica CYR 700 (tipografía oficial): al recibir los archivos .woff2, declara aquí su @font-face y pon "BC Novatica CYR" al inicio de --f. */
 :root{
   color-scheme: dark;
-  --negro:#000000;
-  --blanco:#ffffff;
-  --verde:#008000;
-  --rojo:#ff0000;
+  --negro:#0c0c0b;
+  --blanco:#f2e7e7;
+  --verde:#5eff00;
+  --rojo:#ef001d;
   --f:"Sora",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --f-mono:var(--f);
   --t-mega:clamp(64px,13vw,236px);
@@ -89,7 +89,7 @@ img{max-width:100%;display:block}
 .nw{white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .on-light{background:var(--blanco);color:var(--negro);color-scheme:light}
-.on-light ::selection{background:var(--verde);color:var(--blanco)}
+.on-light ::selection{background:var(--verde);color:var(--negro)}
 
 .sh{row-gap:var(--s3);align-items:end;margin-bottom:var(--head-gap)}
 .sh .tag{grid-column:1 / -1;display:flex;gap:var(--s2);align-items:center;padding-bottom:var(--s2);border-bottom:1px solid currentColor}
@@ -101,7 +101,7 @@ img{max-width:100%;display:block}
 .btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;border-radius:999px;padding:15px 24px;font-weight:700;font-size:var(--t-small);letter-spacing:.04em;text-transform:uppercase;line-height:1;white-space:nowrap;transition:transform 160ms var(--ease-out),background-color 200ms ease,color 200ms ease,box-shadow 200ms ease}
 .btn:active{transform:scale(.97)}
 .btn svg{width:14px;height:14px;transition:transform 200ms var(--ease-out)}
-.btn-verde{background:var(--verde);color:var(--blanco)}
+.btn-verde{background:var(--verde);color:var(--negro)}
 .btn-linea{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
 .btn-negro{background:var(--negro);color:var(--blanco)}
 @media (hover:hover) and (pointer:fine){
@@ -140,7 +140,7 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .nav-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows 440ms var(--ease-io)}
 .nav[data-open="true"] .nav-body{grid-template-rows:1fr}
 .nav-in{overflow:hidden}
-.nav ul{list-style:none;padding:6px 10px 2px;display:grid;gap:0;border-top:1px solid rgba(255,255,255,.35)}
+.nav ul{list-style:none;padding:6px 10px 2px;display:grid;gap:0;border-top:1px solid rgba(242,231,231,.35)}
 .nav ul a{display:flex;justify-content:space-between;align-items:center;min-height:28px;font-size:12.5px;font-weight:500;letter-spacing:.015em;line-height:1.2;transition:color 160ms ease}
 .nav ul a span{font-family:var(--f);font-size:9px;letter-spacing:.1em;opacity:.5}
 @media (hover:hover) and (pointer:fine){.nav ul a:hover{color:var(--rojo)}}
@@ -212,8 +212,8 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .hero-reel.full .cap{transform:none}
 
 /* MARQUESINA */
-.marquee{background:var(--verde);color:var(--blanco);overflow:hidden;position:relative;z-index:2;box-shadow:inset 0 1px 0 var(--negro),inset 0 -1px 0 var(--negro);animation:mqColor 16s linear infinite}
-@keyframes mqColor{0%,19%{background:var(--verde);color:var(--blanco)}25%,44%{background:var(--rojo);color:var(--blanco)}50%,69%{background:var(--negro);color:var(--blanco)}72%{color:var(--blanco)}75%,94%{background:var(--blanco);color:var(--negro)}97%{color:var(--negro)}100%{background:var(--verde);color:var(--blanco)}}
+.marquee{background:var(--verde);color:var(--negro);overflow:hidden;position:relative;z-index:2;box-shadow:inset 0 1px 0 var(--negro),inset 0 -1px 0 var(--negro);animation:mqColor 16s linear infinite}
+@keyframes mqColor{0%,19%{background:var(--verde);color:var(--negro)}25%,44%{background:var(--rojo);color:var(--blanco)}50%,69%{background:var(--negro);color:var(--blanco)}72%{color:var(--blanco)}75%,94%{background:var(--blanco);color:var(--negro)}97%{color:var(--negro)}100%{background:var(--verde);color:var(--negro)}}
 @media (prefers-reduced-motion:reduce){.marquee{animation:none}}
 .marquee .track{display:flex;flex-direction:row;flex-wrap:nowrap;width:max-content;will-change:transform}
 @media (max-width:820px){.marquee span{font-size:clamp(17px,5vw,24px);padding:12px 8px;gap:14px}}
@@ -361,7 +361,7 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .step-b{padding:clamp(20px,1.8vw,28px);display:flex;flex-direction:column;gap:var(--s2);flex:1}
 .step-b h3{font-size:var(--t-h3);text-transform:uppercase}
 .step-f{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:var(--s2);border-top:1px solid var(--negro)}
-.step.end{background:var(--verde);color:var(--blanco)}
+.step.end{background:var(--verde);color:var(--negro)}
 .step.end .step-h{background:var(--negro);color:var(--blanco)}
 .step.end .step-f{border-color:var(--blanco)}
 .phases{display:flex;gap:var(--gap);padding-inline:var(--gut) var(--gutr)}
@@ -382,13 +382,13 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .q figcaption{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;padding-top:var(--s3);border-top:1px solid currentColor;opacity:0;transition:opacity 500ms ease 250ms}
 .q.on figcaption{opacity:1}
 .q figcaption b{font-size:var(--t-h3);text-transform:uppercase;letter-spacing:-.02em}
-.q figcaption .brand{background:var(--verde);color:var(--blanco);border-radius:999px;padding:6px 12px}
+.q figcaption .brand{background:var(--verde);color:var(--negro);border-radius:999px;padding:6px 12px}
 .q-ctrl{grid-column:3 / span 10;display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
 .q-arrows{display:flex;gap:var(--s1)}
 .q-arr{width:56px;height:56px;border-radius:50%;border:0;background:var(--blanco);color:var(--negro);cursor:pointer;display:grid;place-items:center;transition:background-color 200ms ease,transform 160ms var(--ease-out)}
 .q-arr:active{transform:scale(.94)}
 .q-arr svg{width:18px;height:18px}
-@media (hover:hover) and (pointer:fine){.q-arr:hover{background:var(--verde);color:var(--blanco)}}
+@media (hover:hover) and (pointer:fine){.q-arr:hover{background:var(--verde);color:var(--negro)}}
 .q-pos{font-family:var(--f);font-size:var(--t-small);font-variant-numeric:tabular-nums;min-width:64px}
 .q-bars{display:flex;gap:6px;flex:1;max-width:280px}
 .q-bars button{flex:1;padding:14px 0;background:none;border:0;cursor:pointer}
@@ -491,7 +491,7 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 @media (max-width:820px){.field input,.field textarea,.field select{font-size:16px}}
 /* autocompletado del navegador: sin el fondo azul claro, mismo estilo del formulario */
 .field input:-webkit-autofill,.field input:-webkit-autofill:hover,.field input:-webkit-autofill:focus,.field textarea:-webkit-autofill{-webkit-text-fill-color:var(--blanco);caret-color:var(--blanco);-webkit-box-shadow:0 0 0 1000px var(--negro) inset;box-shadow:0 0 0 1000px var(--negro) inset;transition:background-color 9999s ease 0s}
-.field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.4)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(242,231,231,.4)}
 .field input:focus,.field textarea:focus{outline:none;border-color:var(--verde);border-bottom-width:2px}
 .field textarea{min-height:110px;resize:vertical;line-height:1.35}
 .field [aria-invalid="true"]{border-color:var(--rojo)}
@@ -638,13 +638,13 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .show-name span#showName{display:block}
 
 /* Volver arriba */
-.badge{position:fixed;z-index:110;right:var(--gutr);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);width:60px;height:60px;border:0;padding:0;border-radius:16px;background:radial-gradient(60% 60% at 50% 100%,rgba(0,128,0,.35),rgba(0,128,0,0) 70%),var(--negro);color:var(--blanco);cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(16px) scale(.92);pointer-events:none;transition:opacity 320ms ease,transform 420ms var(--ease-out),box-shadow 300ms ease;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.badge{position:fixed;z-index:110;right:var(--gutr);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);width:60px;height:60px;border:0;padding:0;border-radius:16px;background:radial-gradient(60% 60% at 50% 100%,rgba(94,255,0,.35),rgba(94,255,0,0) 70%),var(--negro);color:var(--blanco);cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(16px) scale(.92);pointer-events:none;transition:opacity 320ms ease,transform 420ms var(--ease-out),box-shadow 300ms ease;box-shadow:inset 0 0 0 1px rgba(242,231,231,.22)}
 .badge.on{opacity:1;transform:none;pointer-events:auto}
 .badge.on:active{transform:scale(.94)}
 .badge .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .badge .ring rect{fill:none;stroke-width:2}
-.badge .ring .trk{stroke:rgba(255,255,255,.14)}
-.badge .ring .prg{stroke:var(--verde);stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(0,128,0,.9))}
+.badge .ring .trk{stroke:rgba(242,231,231,.14)}
+.badge .ring .prg{stroke:var(--verde);stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(94,255,0,.9))}
 .badge .cn{position:absolute;width:9px;height:9px;border:1.5px solid var(--blanco);transition:transform 300ms var(--ease-out),border-color 300ms ease}
 .badge .cn.a{left:-5px;top:-5px;border-right:0;border-bottom:0}.badge .cn.b{right:-5px;top:-5px;border-left:0;border-bottom:0}
 .badge .cn.c{left:-5px;bottom:-5px;border-right:0;border-top:0}.badge .cn.d{right:-5px;bottom:-5px;border-left:0;border-top:0}
@@ -652,7 +652,7 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .badge .bt{position:absolute;bottom:6px;font-family:var(--f);font-size:8px;letter-spacing:.14em;line-height:1}
 .badge .sc{position:absolute;left:8px;right:8px;top:8px;height:1px;background:var(--verde);opacity:0}
 @media (hover:hover) and (pointer:fine){
-  .badge:hover{box-shadow:inset 0 0 0 1px var(--verde),0 0 28px -4px rgba(0,128,0,.95)}
+  .badge:hover{box-shadow:inset 0 0 0 1px var(--verde),0 0 28px -4px rgba(94,255,0,.95)}
   .badge:hover .cn{border-color:var(--verde)}
   .badge:hover .cn.a{transform:translate(-3px,-3px)}.badge:hover .cn.b{transform:translate(3px,-3px)}.badge:hover .cn.c{transform:translate(-3px,3px)}.badge:hover .cn.d{transform:translate(3px,3px)}
   .badge:hover .ar{transform:translateY(-3px)}
@@ -674,7 +674,7 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .contact.c-in .form .fs.on>:nth-child(4){transition-delay:930ms}.contact.c-in .form .fs.on>:nth-child(5){transition-delay:1000ms}.contact.c-in .form .fs.on>:nth-child(n+6){transition-delay:1070ms}
 .contact.f-anim-done .form .fs>*,.contact.f-anim-done .form .steps{transition:none}
 .form{position:relative;grid-template-columns:1fr}
-.steps{display:flex;gap:var(--s2);flex-wrap:wrap;padding-bottom:var(--s2);border-bottom:1px solid rgba(255,255,255,.35)}
+.steps{display:flex;gap:var(--s2);flex-wrap:wrap;padding-bottom:var(--s2);border-bottom:1px solid rgba(242,231,231,.35)}
 .steps .st{font-family:var(--f);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:flex;gap:8px;align-items:center;transition:color 300ms ease}
 .steps .st b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--blanco);font-weight:500;transition:background-color 300ms ease,box-shadow 300ms ease}
 .steps .st.on b{background:var(--verde);box-shadow:inset 0 0 0 1px var(--verde)}
@@ -695,7 +695,7 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .on-light .fe,.legal .fe{color:var(--rojo)}
 .fs-nav{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;justify-content:space-between}
 .fs-nav .r{display:flex;gap:var(--s1);flex-wrap:wrap}
-.sum{grid-column:1 / -1;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:var(--t-small);padding:var(--s2);border-radius:var(--r);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.sum{grid-column:1 / -1;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0;font-size:var(--t-small);padding:var(--s2);border-radius:var(--r);box-shadow:inset 0 0 0 1px rgba(242,231,231,.35)}
 .sum dt{font-family:var(--f);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
 .sum dd{margin:0;overflow-wrap:anywhere}
 .chk{grid-column:1 / -1;display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;cursor:pointer;font-size:var(--t-small);line-height:1.45}
@@ -713,7 +713,7 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .f-status:empty{display:none}
 .f-status.err{color:var(--rojo)}
 .f-done{grid-column:1 / -1;display:grid;gap:var(--s3);justify-items:start}
-.f-done .ok{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--verde);box-shadow:0 0 40px -6px rgba(0,128,0,1)}
+.f-done .ok{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--verde);box-shadow:0 0 40px -6px rgba(94,255,0,1)}
 .f-done .ok svg{width:30px;height:30px;stroke:var(--blanco);stroke-width:3;fill:none;stroke-dasharray:40;stroke-dashoffset:40;animation:okDraw 700ms 200ms var(--ease-out) forwards}
 @keyframes okDraw{to{stroke-dashoffset:0}}
 .f-done h3{font-size:var(--t-h3);text-transform:uppercase;line-height:1.05;padding-top:.08em}
@@ -733,7 +733,7 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .ck-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ck-b .btn{padding:12px 16px;font-size:12px}
 .ck-link{background:none;border:0;padding:6px 2px;color:var(--blanco);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px}
-.ckm{position:fixed;inset:0;z-index:196;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:20px;opacity:0;transition:opacity 300ms ease}
+.ckm{position:fixed;inset:0;z-index:196;background:rgba(12,12,11,.72);display:grid;place-items:center;padding:20px;opacity:0;transition:opacity 300ms ease}
 .ckm.on{opacity:1}
 .ckm-in{width:min(620px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--blanco);color:var(--negro);border-radius:var(--r);padding:clamp(20px,3vw,36px);display:grid;gap:18px;transform:translateY(16px);transition:transform 400ms var(--ease-out);color-scheme:light}
 .ckm.on .ckm-in{transform:none}
@@ -759,14 +759,14 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .lg-bar::-webkit-scrollbar{display:none}
 .lg-bar .logo{height:18px;width:auto;fill:var(--blanco);flex:none}
 .lg-tabs{display:flex;gap:6px;margin-left:auto;flex:none}
-.lg-tabs a{font-family:var(--f);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;border-radius:999px;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);transition:background-color 200ms ease,color 200ms ease}
+.lg-tabs a{font-family:var(--f);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;border-radius:999px;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(242,231,231,.4);transition:background-color 200ms ease,color 200ms ease}
 .lg-tabs a[aria-current="page"]{background:var(--verde);box-shadow:inset 0 0 0 1px var(--verde)}
 .lg-close{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--blanco);color:var(--negro);cursor:pointer;display:grid;place-items:center}
 .lg-close svg{width:16px;height:16px}
 .lg-wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(32px,5vw,96px);padding-block:clamp(40px,6vw,96px) 96px}
 .lg-toc{position:sticky;top:96px;align-self:start;display:grid;gap:6px;font-size:13px}
 .lg-toc .label{color:var(--verde);margin-bottom:6px}
-.lg-toc button{all:unset;cursor:pointer;padding:6px 0 6px 12px;border-left:2px solid rgba(0,0,0,.15);line-height:1.35;transition:border-color 200ms ease,color 200ms ease}
+.lg-toc button{all:unset;cursor:pointer;padding:6px 0 6px 12px;border-left:2px solid rgba(12,12,11,.15);line-height:1.35;transition:border-color 200ms ease,color 200ms ease}
 .lg-toc button[aria-current="true"]{border-color:var(--verde);font-weight:700}
 .lg-toc button:focus-visible{outline:2px solid var(--verde)}
 .lg-doc{max-width:74ch;counter-reset:lg}
@@ -784,12 +784,12 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .lg-doc ul,.lg-doc ol{padding-left:1.3em;margin:8px 0;display:grid;gap:6px}
 .lg-doc a{color:var(--negro);text-decoration:underline;text-decoration-color:var(--verde);text-decoration-thickness:2px;text-underline-offset:3px}
 .lg-data{list-style:none;padding:0!important}
-.lg-data li{display:grid;grid-template-columns:160px 1fr;gap:12px;padding:8px 0;border-top:1px solid rgba(0,0,0,.15)}
+.lg-data li{display:grid;grid-template-columns:160px 1fr;gap:12px;padding:8px 0;border-top:1px solid rgba(12,12,11,.15)}
 .lg-data li span{font-family:var(--f);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-top:3px}
 mark.pend,.pend-s{background:var(--rojo);color:var(--negro);font-family:var(--f);font-size:.8em;letter-spacing:.03em;padding:2px 6px;border-radius:3px;line-height:1.7;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .lg-table{overflow-x:auto;margin:12px 0;border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--negro)}
 .lg-table table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
-.lg-table th,.lg-table td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid rgba(0,0,0,.15);line-height:1.5}
+.lg-table th,.lg-table td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid rgba(12,12,11,.15);line-height:1.5}
 .lg-table th{font-family:var(--f);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--negro);color:var(--blanco)}
 .lg-table code{font-family:var(--f);font-size:12px}
 .lg-linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--negro);text-decoration:underline;text-decoration-color:var(--verde);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
@@ -956,6 +956,17 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .hero-reel .cap{top:calc(var(--rtop) + var(--rvh));bottom:auto;background:transparent;padding-top:16px;transform:none;opacity:0;transition:opacity 500ms ease}
   .hero-reel.full .cap{opacity:1}
 }
+
+/* v4 · paleta oficial MEXCY (#0c0c0b · #f2e7e7 · #5eff00 · #ef001d): el verde es luminoso, así que todo lo que va encima es negro */
+.btn-negro:hover,.chip:not([aria-pressed="true"]):hover,.chips input:checked+span,.steps .st.on b,.lg-tabs a[aria-current="page"],.badge:hover,.q-arr:hover{color:var(--negro)}
+.chk input:checked+.box,.sw input:checked+span{color:var(--negro)}
+.f-done .ok svg{color:var(--negro);stroke:var(--negro)}
+.on-light :is(.ci a,.ci button,.show-all,.soc,.f-col a,.f-col button):hover{color:var(--rojo)}
+.on-light .field.ok>.label::after,.lg-doc h2::before{color:var(--rojo)}
+.on-light .sh .tag b,.on-light .svc.open .svc-btn .t,.lg-toc .label,.lg-kick{color:var(--rojo)}
+.on-light :focus-visible{outline-color:var(--negro)}
+.lg-toc button[aria-current="true"]{border-color:var(--rojo)}
+.lg-doc a,.lg-linkbtn{text-decoration-color:var(--rojo)}
 </style>
 </head>
 <body>
@@ -1547,6 +1558,71 @@ const PROJECTS=[
   deliver:["Cartel del evento", "Cronograma de actividades", "Ilustración de la Quinta Gameros"],
   cover:"rt-01",preview:["rt-01", "rt-02"],
   gallery:[["rt-01", "Cartel Ruta Creativa en la Quinta Gameros"], ["rt-02", "Cronograma de actividades de Ruta Creativa"]]},
+ {id:"ilustraciones-digital",t:"Ilustraciones contenido digital",client:"Ilustración de autor · Contenido digital",cats:["Ilustración","Contenido digital"],
+  desc:"Serie de ilustraciones de autor pensadas para contenido digital: lettering a mano, línea fina y paletas de dos tintas que convierten frases, recuerdos y emociones en piezas con carácter propio. Cada ilustración funciona como publicación, cartel o portada, y mantiene una voz visual reconocible en toda la serie.",
+  deliver:["Serie de seis ilustraciones","Lettering a mano","Formatos para redes e impresión"],
+  cover:"il-01",preview:["il-01","il-02","il-03","il-04"],
+  gallery:[["il-01","Ilustración «Let’s eat some cake»"],["il-02","Corazón con reloj a las 2:27"],["il-03","Retrato en tinta azul"],["il-04","Lettering «Hacer de tu piel hogar»"],["il-05","Lettering con tréboles"],["il-06","Lettering con objetos cotidianos"]]},
+ {id:"silla-banco-aurea",t:"Sillas y bancos Aurea",client:"Aurea · Mobiliario para cafetería",cats:["Diseño de producto","Modelado 3D"],
+  desc:"Un buen café se disfruta más cuando la silla invita a quedarse. Se diseñó una familia de sillas y bancos en roble con tapiz acanalado en burdeos y detalles en las patas que se notan solo cuando te fijas. Cómodas para la plática larga, y bonitas para cuando nadie está sentado.",
+  deliver:["Silla y banco alto","Tapiz acanalado en burdeos","Renders de producto y ambientación"],
+  cover:"sa-01",preview:["sa-01","sa-02","sa-03","sa-04"],
+  gallery:[["sa-01","Sillas y bancos Aurea en la cafetería"],["sa-02","Silla y banco Aurea de frente"],["sa-03","Sillas Aurea vistas desde arriba"],["sa-04","Banco y silla Aurea de perfil"]]},
+ {id:"exhibidor-aurea",t:"Exhibidor Aurea",client:"Aurea · Mobiliario para cafetería",cats:["Diseño de producto","Modelado 3D"],
+  desc:"Hay piezas que no solo guardan cosas, también les dan escenario. Este exhibidor nació de una idea simple: que cada taza, cada café y cada libro se vea como si siempre hubiera pertenecido ahí. Arcos suaves, un tono burdeos profundo y una luz cálida que abraza todo lo que muestra.",
+  deliver:["Diseño del exhibidor","Iluminación cálida integrada","Render en ambientación"],
+  cover:"ea-01",preview:["ea-01"],
+  gallery:[["ea-01","Exhibidor Aurea con arcos en burdeos"]]},
+ {id:"silla-banco-vantra",t:"Sillas y bancos Vantra",client:"Vantra · Mobiliario e iluminación",cats:["Diseño de producto","Modelado 3D"],
+  desc:"Líneas limpias, tubos de acero y cuero que mejoran con el tiempo. Para este proyecto quise un mobiliario ligero a la vista pero firme al usarlo, con un aire retro que combina con la sobriedad del espacio. Esas curvas no son casualidad: cada una busca que el cuerpo se acomode sin pensarlo.",
+  deliver:["Silla y banco alto","Estructura de tubo de acero","Renders de producto y ambientación"],
+  cover:"sv-01",preview:["sv-01","sv-02","sv-03","sv-04"],
+  gallery:[["sv-01","Sillas y bancos Vantra en el espacio"],["sv-02","Banco y silla Vantra"],["sv-03","Banco Vantra de perfil"],["sv-04","Silla Vantra en cuero"]]},
+ {id:"luminaria-vantra",t:"Luminaria Vantra",client:"Vantra · Mobiliario e iluminación",cats:["Diseño de producto","Modelado 3D"],
+  desc:"La luz correcta cambia por completo cómo se siente un lugar. Estas lámparas combinan concreto y metal oscuro, con una rendija de luz cálida que se asoma entre las dos piezas. Industriales por fuera, acogedoras por dentro.",
+  deliver:["Diseño de luminaria","Concreto y metal","Renders de producto y ambientación"],
+  cover:"lv-01",preview:["lv-01","lv-02","lv-03","lv-04"],
+  gallery:[["lv-01","Luminarias Vantra sobre la barra"],["lv-02","Tres luminarias Vantra"],["lv-03","Luminaria Vantra de frente"],["lv-04","Luminarias Vantra encendidas"]]},
+ {id:"exhibidor-vantra",t:"Exhibidor Vantra",client:"Vantra · Mobiliario e iluminación",cats:["Diseño de producto","Modelado 3D"],
+  desc:"Cuando el metal se comporta como tela. Repisas suspendidas de lámina curva que parecen flotar frente a un muro de pliegues en tono bronce. Cada pieza juega con la luz de manera distinta según la hora del día, así que el espacio nunca se ve igual dos veces.",
+  deliver:["Diseño del exhibidor","Repisas de lámina curva","Render en ambientación"],
+  cover:"ev-01",preview:["ev-01"],
+  gallery:[["ev-01","Exhibidor Vantra con repisas de lámina"]]},
+ {id:"arcko",t:"ARCKO",client:"Diseño de producto · Mobiliario infantil",cats:["Diseño de producto","Modelado 3D"],
+  desc:"ARCKO es una propuesta de mobiliario infantil que combina funcionalidad, creatividad y diseño lúdico. Su geometría de formas curvas y su combinación de colores azul y amarillo pastel buscan generar un ambiente amigable y atractivo para los niños.",
+  deliver:["Diseño de mobiliario","Paleta en azul y amarillo pastel","Renders de producto"],
+  cover:"ak-01",preview:["ak-01","ak-02"],
+  gallery:[["ak-01","Mueble ARCKO con libros y juguetes"],["ak-02","ARCKO en vista lateral"]]},
+ {id:"zyg-pivot",t:"ZYG Pivot",client:"Diseño de producto · Mueble multifuncional",cats:["Diseño de producto","Modelado 3D"],
+  desc:"ZYG Pivot es un mueble multifuncional que transforma su configuración mediante un eje de giro, adaptándose a diferentes actividades cotidianas. Su estructura de madera está diseñada mediante ensambles, sin utilizar adhesivos. Su nombre combina ZYG, una representación de la identidad de la diseñadora, y Pivot, que hace referencia al eje de rotación, simbolizando el movimiento, la transformación y la adaptabilidad.",
+  deliver:["Mueble con eje de giro","Ensambles sin adhesivos","Renders de producto"],
+  cover:"zy-01",preview:["zy-01"],
+  gallery:[["zy-01","ZYG Pivot en sus dos configuraciones"]]},
+ {id:"waffledrez",t:"Waffledrez",client:"Diseño de producto · Juego de mesa",cats:["Diseño de producto","Impresión 3D"],
+  desc:"Waffledrez es una reinterpretación del ajedrez tradicional inspirada en los waffles, que combina estrategia, creatividad y diseño lúdico. Su tablero está fabricado en MDF y sus piezas mediante impresión 3D, representando diferentes toppings. Además, incorpora un compartimento para almacenar las piezas. Su nombre surge de la combinación de las palabras waffle y ajedrez, transformando un juego clásico en una experiencia divertida y original.",
+  deliver:["Tablero en MDF","Piezas impresas en 3D","Compartimento de guardado"],
+  cover:"wf-01",preview:["wf-01","wf-02"],
+  gallery:[["wf-01","Tablero Waffledrez con sus piezas"],["wf-02","Piezas de fresa y mora de Waffledrez"]]},
+ {id:"12-pinceladas",t:"12 Pinceladas",client:"Diseño de producto · Reloj de pared",cats:["Diseño de producto","Impresión 3D"],
+  desc:"12 Pinceladas es un reloj de pared inspirado en un godete de pintura, que fusiona el arte y la funcionalidad. Fabricado en triplay con elementos de colores elaborados mediante impresión 3D, su diseño representa las doce horas a través de manchas de pintura y utiliza pinceles como manecillas. Su concepto busca transformar la manera de percibir el tiempo, convirtiendo cada hora en una expresión de creatividad y color.",
+  deliver:["Reloj en triplay","Manchas impresas en 3D","Pinceles como manecillas"],
+  cover:"pc-01",preview:["pc-01","pc-02"],
+  gallery:[["pc-01","Reloj 12 Pinceladas sobre la pared"],["pc-02","Detalle de las manchas de color"]]},
+ {id:"qsr-io",t:"QSR io",client:"Diseño de producto · Luminaria",cats:["Diseño de producto","Impresión 3D"],
+  desc:"QSR io es una luminaria escultórica fabricada mediante impresión 3D que explora la relación entre la luz, la geometría y el movimiento. Su nombre combina QSR, inspirado en los cuásares, e io, derivado de Sirio, la estrella más brillante del cielo nocturno. Su diseño representa la energía y luminosidad del universo a través de un juego de formas, luces y sombras.",
+  deliver:["Luminaria escultórica","Impresión 3D","Estudio de luz y sombra"],
+  cover:"qs-01",preview:["qs-01"],
+  gallery:[["qs-01","Luminaria QSR io sobre fondo negro"]]},
+ {id:"impresion-3d",t:"Objetos impresos en 3D",client:"Impresión 3D · Piezas y merch",cats:["Impresión 3D","Diseño de producto"],
+  desc:"Piezas impresas en 3D que llevan una idea del modelo digital al objeto: llaveros de café con arte latte, portahuevos, plumas en forma de lápiz, onigiris, una monstera en maceta y llaveros personalizados para marca. Cuidamos el modelado, la elección de color y los acabados para que cada pieza se sienta como producto terminado.",
+  deliver:["Modelado para impresión","Piezas en color","Merch y llaveros de marca"],
+  cover:"p3-01",preview:["p3-01","p3-02","p3-05","p3-04"],
+  gallery:[["p3-01","Monstera en maceta impresa en 3D"],["p3-02","Llaveros de café con arte latte"],["p3-03","Portahuevos impreso en 3D"],["p3-04","Plumas en forma de lápiz"],["p3-05","Onigiris impresos en 3D"],["p3-06","Llavero personalizado Bocón"]]},
+ {id:"ceramica",t:"Cerámica",client:"Piezas hechas a mano",cats:["Cerámica"],
+  desc:"Piezas de cerámica modeladas y pintadas a mano: una mecedora en miniatura con detalles de cerezas y una caja en forma de corazón decorada como pastel. Objetos decorativos con personalidad que llevan el lenguaje ilustrado de MEXCY al volumen y a la materia.",
+  deliver:["Modelado a mano","Pintura y esmaltado","Piezas decorativas"],
+  cover:"ce-01",preview:["ce-01","ce-02"],
+  gallery:[["ce-01","Mecedora de cerámica con cerezas"],["ce-02","Caja de cerámica en forma de corazón"]]},
  {id:"luchadores",t:"Luchadores coleccionables",client:"Modelado 3D · Blender",cats:["Modelado 3D", "Ilustración"],
   desc:"Colección de cuatro personajes coleccionables inspirados en la lucha libre y la cultura mexicana: El Jaguar, El Eclipse, La Ktrina y Jalapeñita. Cada personaje fue diseñado y modelado en Blender, en piezas de alta calidad optimizadas para impresión 3D y renderizado.",
   deliver:["Diseño de personajes", "Modelado en Blender", "Render y animación", "Listos para impresión 3D"],
@@ -1554,11 +1630,12 @@ const PROJECTS=[
   gallery:[["lx-01", "El Jaguar"], ["lx-02", "El Eclipse"], ["lx-03", "Jalapeñita"], ["lx-04", "La Ktrina"], ["lx-05", "Detalle de la máscara de El Eclipse"], ["lx-06", "Detalle de Jalapeñita"], ["lx-07", "Detalle de El Jaguar"]]}
 ];
 /* Portasueños = los 7 destacados (en este orden); el resto vive en el índice de proyectos */
-const STORY_IDS=['mashaka','beltran','real-maestre','bar-hopping','tamalita','mazapan','vino-raramuri'], STORY_N=STORY_IDS.length;
+const STORY_IDS=['mashaka','beltran','real-maestre','ilustraciones-digital','silla-banco-aurea','mazapan','vino-raramuri'], STORY_N=STORY_IDS.length;
 PROJECTS.sort((a,b)=>{ const ia=STORY_IDS.indexOf(a.id), ib=STORY_IDS.indexOf(b.id); return (ia<0?99:ia)-(ib<0?99:ib); });
 Object.assign(AR,{"vc-01": 0.8, "vc-02": 0.8, "vc-03": 0.8, "vc-04": 0.8, "vc-05": 0.8, "vc-06": 0.8, "rt-01": 0.8, "rt-02": 0.8, "lx-01": 1.7778, "lx-02": 1.7778, "lx-03": 1.7778, "lx-04": 1.7778, "lx-05": 1.7778, "lx-06": 1.7778, "lx-07": 1.7778}); Object.assign(LW,{"vc-01": 800, "vc-02": 800, "vc-03": 800, "vc-04": 800, "vc-05": 800, "vc-06": 800, "rt-01": 800, "rt-02": 800, "lx-01": 1600, "lx-02": 1600, "lx-03": 1600, "lx-04": 1600, "lx-05": 1600, "lx-06": 1600, "lx-07": 1600}); Object.assign(AR,{'rm-logo':1.7778}); Object.assign(LW,{'rm-logo':1600}); Object.assign(AR,{"mk-01": 0.8182, "mk-02": 1.5, "mk-03": 1.3333, "mk-04": 0.6667, "mk-05": 0.8182, "mk-06": 0.8182, "mk-07": 0.8182, "mk-08": 0.8182, "mk-09": 0.8182, "mk-10": 1.0, "mk-11": 1.7778, "mk-12": 1.7778, "mk-13": 1.7778}); Object.assign(LW,{"mk-01": 1600, "mk-02": 1600, "mk-03": 1600, "mk-04": 1600, "mk-05": 1600, "mk-06": 1600, "mk-07": 1600, "mk-08": 1600, "mk-09": 1600, "mk-10": 1600, "mk-11": 1600, "mk-12": 1600, "mk-13": 1600}); Object.assign(AR,{"mz-01": 0.8, "mz-02": 0.8, "mz-03": 0.8, "mz-04": 0.8, "mz-05": 0.8, "mz-06": 0.8, "mz-07": 0.8, "mz-08": 0.8, "mz-09": 0.8, "hc-01": 0.8, "hc-02": 0.8, "hc-03": 0.8, "hc-04": 0.8, "hc-05": 0.8, "hc-06": 0.8, "hc-07": 0.8, "hc-08": 0.8, "ba-01": 0.8, "ba-02": 0.8, "ba-03": 0.8, "ba-04": 0.8, "ba-05": 0.8, "ba-06": 0.8, "ba-07": 0.8, "ba-08": 0.8, "vq-01": 0.8, "vq-02": 0.8, "vq-03": 0.8, "vq-04": 0.8, "vq-05": 0.8, "vq-06": 0.8, "mt-01": 0.8, "mt-02": 0.8, "mt-03": 0.8, "mt-04": 0.8, "mt-05": 0.8, "mt-06": 0.8, "mt-07": 0.8, "mt-08": 0.8, "nf-01": 0.8, "nf-02": 0.8, "nf-03": 0.8, "nf-04": 0.8, "nf-05": 0.8, "nf-06": 0.8, "nf-07": 0.8, "nf-08": 0.8, "nf-09": 0.8, "pk-01": 0.8, "pk-02": 0.8, "pk-03": 0.8, "pk-04": 0.8, "pk-05": 0.8, "pk-06": 0.8, "pk-07": 0.8, "pk-08": 0.8, "sn-01": 0.8, "sn-02": 0.8, "sn-03": 0.8, "sn-04": 0.8, "sn-05": 0.8, "sn-06": 0.8, "sn-07": 0.8, "tm-01": 0.8, "tm-02": 0.8, "tm-03": 0.8, "tm-04": 0.8, "tm-05": 0.8, "tm-06": 0.8, "tm-07": 0.8, "tm-08": 0.8, "tm-09": 0.8, "tm-10": 0.8, "tm-11": 0.8, "tm-12": 0.8, "yh-01": 0.8, "yh-02": 0.8, "yh-03": 0.8, "yh-04": 0.8, "yh-05": 0.8, "yh-06": 0.8, "yh-07": 0.8}); Object.assign(LW,{"mz-01": 1600, "mz-02": 1600, "mz-03": 1600, "mz-04": 1600, "mz-05": 1600, "mz-06": 1600, "mz-07": 1600, "mz-08": 1600, "mz-09": 1600, "hc-01": 1600, "hc-02": 1600, "hc-03": 1600, "hc-04": 1600, "hc-05": 1600, "hc-06": 1600, "hc-07": 1600, "hc-08": 1600, "ba-01": 1600, "ba-02": 1600, "ba-03": 1600, "ba-04": 1600, "ba-05": 1600, "ba-06": 1600, "ba-07": 1600, "ba-08": 1600, "vq-01": 1600, "vq-02": 1600, "vq-03": 1600, "vq-04": 1600, "vq-05": 1600, "vq-06": 1600, "mt-01": 1600, "mt-02": 1600, "mt-03": 1600, "mt-04": 1600, "mt-05": 1600, "mt-06": 1600, "mt-07": 1600, "mt-08": 1600, "nf-01": 1600, "nf-02": 1600, "nf-03": 1600, "nf-04": 1600, "nf-05": 1600, "nf-06": 1600, "nf-07": 1600, "nf-08": 1600, "nf-09": 1600, "pk-01": 1600, "pk-02": 1600, "pk-03": 1600, "pk-04": 1600, "pk-05": 1600, "pk-06": 1600, "pk-07": 1600, "pk-08": 1600, "sn-01": 1600, "sn-02": 1600, "sn-03": 1600, "sn-04": 1600, "sn-05": 1600, "sn-06": 1600, "sn-07": 1600, "tm-01": 1600, "tm-02": 1600, "tm-03": 1600, "tm-04": 1600, "tm-05": 1600, "tm-06": 1600, "tm-07": 1600, "tm-08": 1600, "tm-09": 1600, "tm-10": 1600, "tm-11": 1600, "tm-12": 1600, "yh-01": 1600, "yh-02": 1600, "yh-03": 1600, "yh-04": 1600, "yh-05": 1600, "yh-06": 1600, "yh-07": 1600});
+Object.assign(AR,{"ea-01": 0.8175, "sa-01": 0.8183, "sa-02": 0.8175, "sa-03": 0.8175, "sa-04": 0.8175, "ev-01": 0.8175, "lv-01": 0.8183, "lv-02": 0.8183, "lv-03": 0.8183, "lv-04": 0.8175, "sv-01": 0.8175, "sv-02": 0.8183, "sv-03": 0.8183, "sv-04": 0.8183, "pc-01": 1.5018, "pc-02": 0.6667, "ak-01": 1.5, "ak-02": 0.6667, "qs-01": 1.5018, "wf-01": 1.5, "wf-02": 1.5018, "zy-01": 1.3333, "il-01": 0.7292, "il-02": 0.5625, "il-03": 0.5625, "il-04": 0.5625, "il-05": 0.5625, "il-06": 0.5625, "ce-01": 0.75, "ce-02": 0.75, "p3-01": 0.7498, "p3-02": 0.6663, "p3-03": 0.6663, "p3-04": 0.6663, "p3-05": 0.6663, "p3-06": 0.75}); Object.assign(LW,{"ea-01": 896, "sa-01": 896, "sa-02": 896, "sa-03": 896, "sa-04": 896, "ev-01": 896, "lv-01": 896, "lv-02": 896, "lv-03": 896, "lv-04": 896, "sv-01": 896, "sv-02": 896, "sv-03": 896, "sv-04": 896, "pc-01": 1248, "pc-02": 1024, "ak-01": 1248, "ak-02": 1024, "qs-01": 1248, "wf-01": 1248, "wf-02": 1248, "zy-01": 1600, "il-01": 1400, "il-02": 1080, "il-03": 1080, "il-04": 1080, "il-05": 1080, "il-06": 1080, "ce-01": 960, "ce-02": 960, "p3-01": 896, "p3-02": 1066, "p3-03": 1066, "p3-04": 1066, "p3-05": 1066, "p3-06": 1200});
 const FEATURED=[{i:0,a:'rm-cajas',b:'rm-gato',cls:'f1'},{i:1,a:'ta-logo',b:'ta-playera',cls:'f2'},{i:2,a:'be-trio',b:'be-rojo',cls:'f3'}];
-const CATS=['Todo','Branding','Packaging','Ilustración','Modelado 3D','Contenido digital'];
+const CATS=['Todo','Branding','Packaging','Ilustración','Diseño de producto','Modelado 3D','Impresión 3D','Cerámica','Contenido digital'];
 const SERVICES=[
  {t:'Branding e identidad visual',d:'Construimos identidades a partir de una investigación de tu negocio, tu público y tu competencia. Definimos concepto, logotipo, paleta, tipografía y lineamientos de uso para que tu marca se vea igual de sólida en cada punto de contacto y crezca contigo.',tags:['Investigación y concepto','Logotipo y variantes','Paleta y tipografía','Manual de marca'],media:[['rm-manual-12','Manual de marca de Real Maestre'],['ta-logo','Logotipo de Tamalita']]},
  {t:'Estrategia de marca',d:'Definimos el rumbo de tu marca antes de diseñarla: analizamos tu mercado, tu competencia y a tu cliente ideal para construir posicionamiento, propuesta de valor, personalidad y tono de voz. El resultado es una guía estratégica que orienta cada decisión de diseño, contenido y comunicación.',tags:['Análisis de mercado','Posicionamiento','Propuesta de valor','Personalidad y tono'],media:[],g:'Estrategia de marca'},
@@ -1567,10 +1644,10 @@ const SERVICES=[
  {t:'Ilustración',d:'Creamos ilustración vectorial y digital con un estilo propio que se adapta a tu marca. Pensamos cada pieza para su aplicación final, de un mural o un empaque a una serie para redes, y entregamos archivos escalables y listos para producción.',tags:['Vectorial','Murales','Packaging','Series digitales'],media:[['vi-ilustracion','Ilustración rarámuri'],['bh-poster','Cartel Bar Hopping']]},
  {t:'Creación de personajes',d:'Diseñamos personajes y mascotas que le dan voz y personalidad a tu marca. Partimos de un concepto y una personalidad definidos, y desarrollamos construcción visual, expresiones, poses y hojas de referencia para usarlos de forma consistente en cualquier medio.',tags:['Concepto y personalidad','Construcción visual','Expresiones y poses','Hoja de personaje'],media:[['ta-cara','Personaje de Tamalita'],['pk-01','Personaje de Petlynk con su credencial Lynko ISAD']]},
  {t:'Packaging',d:'Desarrollamos empaques que protegen, informan y venden. Trabajamos la estructura, el diseño gráfico y la información del producto en cajas, latas, etiquetas, bolsas y merch, y preparamos los archivos según las especificaciones de tu proveedor de impresión.',tags:['Cajas y estuches','Latas y etiquetas','Bolsas y textiles','Merch'],media:[['be-trio','Empaques de Beltrán'],['rm-cajas','Cajas de Real Maestre']]},
- {t:'Diseño de producto',d:'Desarrollamos productos que conectan funcionalidad, estética y experiencia de uso. Analizamos la necesidad y el contexto, conceptualizamos y llevamos la idea a propuestas tangibles, con bocetos, modelos y presentación visual del producto.',tags:['Análisis de necesidad','Conceptualización','Diseño y modelos','Presentación visual'],media:[],g:'Diseño de producto'},
- {t:'Cerámica',d:'Diseñamos y desarrollamos piezas y objetos de cerámica que combinan expresión artística, materialidad y función, desde vajilla y objetos de marca hasta piezas de autor y ediciones especiales.',tags:['Piezas de autor','Objetos de marca','Materialidad','Ediciones especiales'],media:[],g:'Cerámica'},
+ {t:'Diseño de producto',d:'Desarrollamos productos que conectan funcionalidad, estética y experiencia de uso. Analizamos la necesidad y el contexto, conceptualizamos y llevamos la idea a propuestas tangibles, con bocetos, modelos y presentación visual del producto.',tags:['Análisis de necesidad','Conceptualización','Diseño y modelos','Presentación visual'],media:[['sa-01','Sillas y bancos Aurea'],['lv-03','Luminaria Vantra']],g:'Diseño de producto'},
+ {t:'Cerámica',d:'Diseñamos y desarrollamos piezas y objetos de cerámica que combinan expresión artística, materialidad y función, desde vajilla y objetos de marca hasta piezas de autor y ediciones especiales.',tags:['Piezas de autor','Objetos de marca','Materialidad','Ediciones especiales'],media:[['ce-01','Mecedora de cerámica'],['ce-02','Caja de cerámica en forma de corazón']],g:'Cerámica'},
  {t:'Modelado y renderizado 3D',d:'Modelamos y renderizamos en Blender objetos y personajes de tu marca: llaveros, sellos, servilleteros, estatuillas y coleccionables. Entregamos imágenes de alta calidad para presentación, catálogo o redes, y modelos preparados para impresión 3D cuando el proyecto lo requiere.',tags:['Modelado','Texturizado','Renderizado','Coleccionables'],media:[['lx-01','El Jaguar, luchador modelado en Blender'],['lx-04','La Ktrina, luchadora modelada en Blender']]},
- {t:'Impresión 3D',d:'Llevamos tus diseños del modelo digital al objeto físico. Preparamos y optimizamos los archivos, imprimimos prototipos, piezas de marca, coleccionables y artículos promocionales, y cuidamos el acabado para que cada pieza salga lista para presentar o regalar.',tags:['Preparación de archivos','Prototipos','Piezas de marca','Acabados'],media:[],g:'Impresión 3D'},
+ {t:'Impresión 3D',d:'Llevamos tus diseños del modelo digital al objeto físico. Preparamos y optimizamos los archivos, imprimimos prototipos, piezas de marca, coleccionables y artículos promocionales, y cuidamos el acabado para que cada pieza salga lista para presentar o regalar.',tags:['Preparación de archivos','Prototipos','Piezas de marca','Acabados'],media:[['p3-01','Monstera impresa en 3D'],['p3-02','Llaveros de café impresos en 3D']],g:'Impresión 3D'},
  {t:'Animación 3D',d:'Damos movimiento y volumen a tu marca con animación 3D y motion graphics: logotipos animados, personajes, productos en movimiento y piezas para campañas, presentaciones y redes, en los formatos que cada plataforma requiere.',tags:['Animación 3D','Motion graphics','Logotipos animados','Personajes animados'],media:[],video:'assets/video/lucha-1080',poster:'assets/video/lucha-poster.jpg',g:'Animación 3D'},
  {t:'Creación de contenido',d:'Planeamos, diseñamos y publicamos contenido para tus redes con una estrategia mensual: 5 posts y 2 reels a la semana, alineados a tu identidad visual. Incluye manejo de las cuentas y optimización de las publicaciones según su desempeño.',tags:['Calendario de contenido','Posts y reels','Manejo de redes','Optimización'],media:[['ta-menu','Post de Tamalita'],['vi-post-2','Post de la etiqueta de vino']]},
  {t:'Comunicación visual y publicidad',d:'Diseñamos campañas y piezas publicitarias que llevan tu mensaje al público correcto en medios físicos y digitales: anuncios, gran formato, rotulación de espacios y señalética, manteniendo la coherencia de tu identidad en cada aplicación.',tags:['Campañas','Publicidad digital','Gran formato','Señalética'],media:[['rm-ventana','Logotipo de Real Maestre en ventana'],['rm-poster2','Póster de Real Maestre']]},
@@ -1800,13 +1877,13 @@ crewRun();
 
 /* SELECCIÓN: pestañas de proyectos */
 const SHOW=[
- {i:2,main:'rm-ventana',side:'rm-mandil',brief:'Identidad completa para un restaurante de pizza artesanal: del logotipo y el gato a la caja, el menú y la fachada.'},
- {i:4,main:'ta-patron',side:'ta-bolsa',brief:'Una familia de tamalitos ilustrados que vive en el menú, las redes, la bolsa, la playera y los peluches.'},
- {i:1,main:'be-mosaico',side:'be-dorso',brief:'Packaging para cuatro sabores de nueces garapiñadas, con personaje ilustrado y un color por variedad.'},
- {i:6,main:'vi-botellas',side:'vi-ilus-1',brief:'Ilustración inspirada en la cultura rarámuri, aplicada a una etiqueta de vino y a piezas para redes.'},
- {i:0,main:'mk-02',side:'mk-06',brief:'Identidad cultural con un ojo como símbolo: sello, carteles, publicaciones y anuncio en gran formato.'},
- {i:7,main:'bo-view2',side:'bo-story',brief:'Ilustración maximalista para las jornadas ISAD con Lynko, aplicada a gafetes y a una historia vertical.'},
-];
+ {id:'real-maestre',main:'rm-ventana',side:'rm-mandil',brief:'Identidad completa para un restaurante de pizza artesanal: del logotipo y el gato a la caja, el menú y la fachada.'},
+ {id:'tamalita',main:'ta-patron',side:'ta-bolsa',brief:'Una familia de tamalitos ilustrados que vive en el menú, las redes, la bolsa, la playera y los peluches.'},
+ {id:'beltran',main:'be-mosaico',side:'be-dorso',brief:'Packaging para cuatro sabores de nueces garapiñadas, con personaje ilustrado y un color por variedad.'},
+ {id:'silla-banco-vantra',main:'sv-01',side:'sv-03',brief:'Sillas y bancos de tubo de acero y cuero con aire retro: ligeros a la vista, firmes al usarlos.'},
+ {id:'mashaka',main:'mk-02',side:'mk-06',brief:'Identidad cultural con un ojo como símbolo: sello, carteles, publicaciones y anuncio en gran formato.'},
+ {id:'arcko',main:'ak-01',side:'ak-02',brief:'Mobiliario infantil de formas curvas en azul y amarillo pastel, pensado para jugar, guardar y aprender.'},
+].map(x=>({...x,i:PROJECTS.findIndex(p=>p.id===x.id)}));
 const showEl=$('#seleccion'), showTabs=$('#showTabs'), showMain=$('#showMain'), showSide=$('#showSide'), showText=$('#showText');
 showTabs.innerHTML=SHOW.map((x,k)=>`<button class="stab" type="button" role="tab" id="stab-${k}" aria-controls="showText" aria-selected="${k===0}" tabindex="${k===0?0:-1}" style="transition-delay:${k*90}ms"><span class="row"><span class="n">${String(k+1).padStart(2,'0')}</span><span class="t">${esc(PROJECTS[x.i].t)}</span></span><span class="bar"><b></b></span></button>`).join('');
 const stabs=[...showTabs.children];
