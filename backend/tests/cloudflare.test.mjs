@@ -22,3 +22,16 @@ console.log('cloudflare: ok');
   b2.requestId = '55555555-5555-4555-8555-555555555555'; b2.consentimiento.privacidad.version = '0.9';
   const r3 = await handle(new Request('https://mexcy.com.mx/api/contacto', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b2) }), env, '8.8.8.8');
   assert.equal(r3.status, 422); console.log('versiones: ok'); }
+
+// sitio en inglés: acepta las casillas en inglés y registra el texto que la persona vio
+{
+  const { validar, CONSENT_TXT_EN } = await import('../../functions/api/contacto.js');
+  const b = { formId: 'contacto-web-v1', requestId: '3f2b8c1e-4d5a-4b6c-8d7e-9f0a1b2c3d4e',
+    datos: { nombre: 'Jane Doe', correo: 'jane@example.com', servicios: ['Branding'], descripcion: 'We need a full brand identity for a new café.', presupuesto: 'Menos de $10,000 MXN', inicio: 'En 1 mes' },
+    consentimiento: { terminos: { aceptado: true, version: '1.2', texto: CONSENT_TXT_EN.terminos }, privacidad: { aceptado: true, version: '1.3', texto: CONSENT_TXT_EN.privacidad }, comunicaciones: { aceptado: true, texto: CONSENT_TXT_EN.comunicaciones } } };
+  const v = validar(b);
+  assert.deepEqual(v.campos, {}); assert.equal(v.idioma, 'en'); assert.equal(v.marketing, true); assert.equal(v.texto.terminos, CONSENT_TXT_EN.terminos);
+  const malo = validar({ ...b, consentimiento: { ...b.consentimiento, terminos: { aceptado: true, version: '1.2', texto: 'otro texto' } } });
+  assert.ok(malo.campos.terms);
+  console.log('ingles: ok');
+}

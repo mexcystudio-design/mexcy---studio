@@ -11,6 +11,13 @@ export const CONSENT_TXT = {
   privacidad: 'He leído el Aviso de Privacidad de MEXCY STUDIO y conozco el tratamiento que se dará a mis datos personales.',
   comunicaciones: 'Acepto recibir novedades y promociones de MEXCY STUDIO por correo electrónico o WhatsApp. Puedo retirar esta autorización en cualquier momento.'
 };
+// Versión en inglés de las mismas casillas (sitio en inglés). Se registra el texto exacto que la persona vio y el idioma.
+export const CONSENT_TXT_EN = {
+  terminos: 'I have read and accept the Terms and Conditions of MEXCY STUDIO.',
+  privacidad: 'I have read the Privacy Notice of MEXCY STUDIO and understand how my personal data will be handled.',
+  comunicaciones: 'I agree to receive news and promotions from MEXCY STUDIO by email or WhatsApp. I can withdraw this permission at any time.'
+};
+const txtOk = (key, t) => t === CONSENT_TXT[key] || t === CONSENT_TXT_EN[key];
 const SERVICIOS = ['Branding','Estrategia de marca','Diseño gráfico','Diseño editorial','Ilustración','Creación de personajes','Packaging','Diseño de producto','Cerámica','Modelado 3D','Impresión 3D','Animación 3D','Creación de contenido','Comunicación y publicidad','Fotografía','Naming'];
 const PRESUPUESTOS = ['', 'Menos de $10,000 MXN', '$10,000 a $25,000 MXN', '$25,000 a $50,000 MXN', 'Más de $50,000 MXN'];
 const INICIOS = ['', 'Lo antes posible', 'En 1 mes', 'En 1 a 3 meses', 'En más de 3 meses'];
@@ -35,12 +42,14 @@ export function validar(b) {
   if (!PRESUPUESTOS.includes(out.presupuesto)) c.presupuesto = 'Opción no válida.';
   if (!INICIOS.includes(out.inicio)) c.inicio = 'Opción no válida.';
   const k = b && b.consentimiento || {};
-  if (!(k.terminos && k.terminos.aceptado === true && VER_OK.terminos.includes(k.terminos.version) && k.terminos.texto === CONSENT_TXT.terminos)) c.terms = 'Falta aceptar los Términos y Condiciones vigentes.';
-  if (!(k.privacidad && k.privacidad.aceptado === true && VER_OK.privacidad.includes(k.privacidad.version) && k.privacidad.texto === CONSENT_TXT.privacidad)) c.priv = 'Falta confirmar el Aviso de Privacidad vigente.';
-  const mkt = !!(k.comunicaciones && k.comunicaciones.aceptado === true && k.comunicaciones.texto === CONSENT_TXT.comunicaciones);
+  if (!(k.terminos && k.terminos.aceptado === true && VER_OK.terminos.includes(k.terminos.version) && txtOk('terminos', k.terminos.texto))) c.terms = 'Falta aceptar los Términos y Condiciones vigentes.';
+  if (!(k.privacidad && k.privacidad.aceptado === true && VER_OK.privacidad.includes(k.privacidad.version) && txtOk('privacidad', k.privacidad.texto))) c.priv = 'Falta confirmar el Aviso de Privacidad vigente.';
+  const mkt = !!(k.comunicaciones && k.comunicaciones.aceptado === true && txtOk('comunicaciones', k.comunicaciones.texto));
+  const idioma = k.terminos && k.terminos.texto === CONSENT_TXT_EN.terminos ? 'en' : 'es';
+  const TX = idioma === 'en' ? CONSENT_TXT_EN : CONSENT_TXT;
   if (!UUID.test(String(b && b.requestId || ''))) c._ = 'Solicitud no válida.';
   if (str(b && b.formId, 40) !== 'contacto-web-v1') c._ = 'Formulario no válido.';
-  return { campos: c, datos: out, marketing: mkt, ver: { terminos: String(k.terminos && k.terminos.version || DOC_VER.terminos), privacidad: String(k.privacidad && k.privacidad.version || DOC_VER.privacidad) } };
+  return { campos: c, datos: out, marketing: mkt, idioma, texto: TX, ver: { terminos: String(k.terminos && k.terminos.version || DOC_VER.terminos), privacidad: String(k.privacidad && k.privacidad.version || DOC_VER.privacidad) } };
 }
 
 async function sha256(t) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join(''); }
@@ -86,9 +95,9 @@ export async function handle(req, env, clientIp) {
     if (!r1.ok) throw new Error('db_solicitud_' + r1.status);
     const r2 = await sb('aceptaciones?on_conflict=request_id', { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' },
       body: JSON.stringify({ request_id: id, form_id: 'contacto-web-v1', titular_nombre: d.nombre, titular_correo: d.correo, cliente_fecha: cliFecha, cliente_zona: str(cli.zona, 64),
-        terminos_version: v.ver.terminos, terminos_aceptado: true, terminos_texto: CONSENT_TXT.terminos,
-        privacidad_version: v.ver.privacidad, privacidad_aceptado: true, privacidad_texto: CONSENT_TXT.privacidad,
-        comunicaciones_aceptado: v.marketing, comunicaciones_texto: CONSENT_TXT.comunicaciones,
+        terminos_version: v.ver.terminos, terminos_aceptado: true, terminos_texto: v.texto.terminos,
+        privacidad_version: v.ver.privacidad, privacidad_aceptado: true, privacidad_texto: v.texto.privacidad,
+        comunicaciones_aceptado: v.marketing, comunicaciones_texto: v.texto.comunicaciones,
         documentos_mostrados: DOC_VER, origen: str(cli.origen, 120), ip_hash: ipHash, user_agent: ua }) });
     if (!r2.ok) throw new Error('db_aceptacion_' + r2.status);
     await sb('bitacora', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ evento: 'solicitud_recibida', request_id: id }) });
@@ -109,7 +118,7 @@ export async function handle(req, env, clientIp) {
 
 const CONTACT_DEFAULT = 'mexcystudio@gmail.com';
 const FROM_DEFAULT = 'cotizaciones@mexcy.com.mx';
-const filas = (d, v, id) => [['Nombre', d.nombre], ['Correo', d.correo], ['WhatsApp', d.whatsapp], ['Marca', d.marca], ['Ubicación', d.ubicacion], ['Servicios', d.servicios.join(', ')], ['Proyecto', d.descripcion], ['Objetivos', d.objetivos], ['Presupuesto', d.presupuesto], ['Inicio', d.inicio], ['Referencias', d.referencias], ['Acepta comunicaciones', v.marketing ? 'Sí' : 'No'], ['Folio', id]].filter(r => r[1]);
+const filas = (d, v, id) => [['Nombre', d.nombre], ['Correo', d.correo], ['WhatsApp', d.whatsapp], ['Marca', d.marca], ['Ubicación', d.ubicacion], ['Servicios', d.servicios.join(', ')], ['Proyecto', d.descripcion], ['Objetivos', d.objetivos], ['Presupuesto', d.presupuesto], ['Inicio', d.inicio], ['Referencias', d.referencias], ['Acepta comunicaciones', v.marketing ? 'Sí' : 'No'], ['Idioma del sitio', v.idioma === 'en' ? 'Inglés' : ''], ['Folio', id]].filter(r => r[1]);
 
 export async function viaCloudflare(req, env, clientIp, b, v) {
   const KV = env('SOLICITUDES'), MAIL = env('EMAIL');
@@ -136,8 +145,8 @@ export async function viaCloudflare(req, env, clientIp, b, v) {
     const cliFecha = !isNaN(Date.parse(cli.fecha)) ? new Date(cli.fecha).toISOString() : null;
     const registro = { folio, request_id: id, form_id: 'contacto-web-v1', recibido_en: ahora, datos: d, marketing: v.marketing, ip_hash: ipHash, user_agent: str(req.headers.get('user-agent'), 200), origen: str(cli.origen, 120),
       aceptacion: { titular_nombre: d.nombre, titular_correo: d.correo, cliente_fecha: cliFecha, cliente_zona: str(cli.zona, 64),
-        terminos: { version: v.ver.terminos, aceptado: true, texto: CONSENT_TXT.terminos }, privacidad: { version: v.ver.privacidad, aceptado: true, texto: CONSENT_TXT.privacidad },
-        comunicaciones: { aceptado: v.marketing, texto: CONSENT_TXT.comunicaciones }, documentos_mostrados: DOC_VER }, correo: 'pendiente' };
+        idioma: v.idioma, terminos: { version: v.ver.terminos, aceptado: true, texto: v.texto.terminos }, privacidad: { version: v.ver.privacidad, aceptado: true, texto: v.texto.privacidad },
+        comunicaciones: { aceptado: v.marketing, texto: v.texto.comunicaciones }, documentos_mostrados: DOC_VER }, correo: 'pendiente' };
     await KV.put(key, JSON.stringify(registro));
     const fs = filas(d, v, folio);
     const html = `<h2>Nueva solicitud desde mexcy.com.mx</h2><table cellpadding="6">${fs.map(([a, x]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(x).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table><p style="color:#666;font-size:12px">Aceptó Términos v${v.ver.terminos} y Aviso de Privacidad v${v.ver.privacidad} el ${ahora}.</p>`;
