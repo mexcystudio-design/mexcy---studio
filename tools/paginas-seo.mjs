@@ -18,6 +18,9 @@ if (a < 0 || b < 0) throw new Error('No encontré los datos en index.html');
 const code = html.slice(a, b).replace(/const FEATURED[^\n]*\n/, '');
 const D = new Function('esc', 'clamp', 'LANG', 'tr', code + ';return {PROJECTS,SERVICES,AR};')(s => s, (v, x, y) => Math.max(x, Math.min(y, v)), 'es', s => s);
 const { PROJECTS, SERVICES, AR } = D;
+const ei = html.indexOf("const EN=LANG==='en'?"); const ej = html.indexOf(":{};", ei);
+const ENDICT = JSON.parse(html.slice(ei + "const EN=LANG==='en'?".length, ej));
+const trEN = s => (typeof s === 'string' && ENDICT[s] !== undefined) ? ENDICT[s] : s;
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -34,7 +37,51 @@ const REL = {
   'Animación 3D': ['Modelado 3D'], 'Creación de contenido': ['Contenido digital'], 'Comunicación visual y publicidad': ['Branding'],
   'Fotografía': ['Impresión 3D', 'Diseño de producto'], 'Naming': ['Branding']
 };
-const SVC = SERVICES.map(s => ({ ...s, slug: slug(s.t) }));
+const SVC = SERVICES.map(s => ({ ...s, slug: slug(s.t), slugEn: slug(trEN(s.t)) }));
+const T = {
+  es: { pre: '', lang: 'es-MX', locale: 'es_MX', home: '/', contact: '/#contacto', about: '/#nosotros', nProj: 'Proyectos', nSvc: 'Servicios', nAbout: 'Nosotros', quote: 'Cotiza',
+    other: 'English', otherLang: 'en', homeLabel: 'MEXCY STUDIO, inicio', foot: 'Estudio creativo en Chihuahua, México', client: 'Cliente', disc: 'Disciplinas', deliv: 'Entregables', relSvc: 'Servicios relacionados',
+    more: 'Más proyectos', ctaQuote: 'Cotiza tu proyecto', ctaWa: 'Escríbenos por WhatsApp', projCtaT: '¿Tienes un proyecto así?',
+    projCtaP: 'Cuéntanos tu idea y la convertimos en una marca sólida, estratégica y memorable. Atendemos en persona en Chihuahua y a distancia en todo México y Latinoamérica. Cotizamos en MXN o USD.',
+    pIdxK: 'Portasueños', pIdxH: 'Sueños hechos marca', pIdxP: 'Branding, packaging, ilustración, diseño de producto, cerámica y 3D. Abre cada proyecto para ver la ficha completa.', nProjects: n => `${n} proyectos`,
+    pIdxCtaT: '¿Seguimos con tu marca?', pIdxCtaP: 'Escríbenos y te respondemos con una propuesta para tu proyecto.',
+    pIdxTitle: 'Proyectos de branding, ilustración, packaging y 3D | MEXCY STUDIO',
+    pIdxDesc: 'Portafolio de MEXCY STUDIO, estudio creativo en Chihuahua, México: identidades de marca, packaging, ilustración, diseño de producto, cerámica, modelado e impresión 3D.',
+    svcK: 'Servicio · Chihuahua, México y a distancia', inc: 'Incluye', where: 'Dónde trabajamos', whereT: 'En persona en Chihuahua y a distancia en todo México y Latinoamérica.', quoteH: 'Cotización', quoteT: 'En MXN o USD.',
+    projOf: t => `Proyectos de ${t.toLowerCase()}`, faqH: 'Preguntas frecuentes', otherSvc: 'Otros servicios', svcCtaT: t => `Cotiza ${t.toLowerCase()}`,
+    svcCtaP: 'Cuéntanos qué necesitas y te enviamos una cotización por escrito con alcance, entregables y calendario.', svcTitle: t => `${t} en Chihuahua, México | MEXCY STUDIO`,
+    svcDesc: (t, d) => `${t} en Chihuahua, México y a distancia: ${d}`,
+    sIdxK: 'Servicios MEXCY', sIdxH: 'Servicios', sIdxP: 'Catálogo de servicios profesionales del estudio para empresas, marcas y negocios que buscan destacar y evolucionar. En persona en Chihuahua y a distancia en todo México y Latinoamérica. Cotizamos en MXN o USD.',
+    nSvcs: n => `${n} disciplinas`, sIdxCtaT: '¿No sabes por dónde empezar?', sIdxCtaP: 'Cuéntanos tu idea y te recomendamos el servicio que mejor le queda a tu proyecto.',
+    sIdxTitle: 'Servicios de branding, diseño, ilustración y 3D en Chihuahua, México | MEXCY STUDIO',
+    sIdxDesc: 'Branding, estrategia de marca, diseño gráfico y editorial, ilustración, packaging, diseño de producto, cerámica, modelado, animación e impresión 3D, contenido, fotografía y naming. Chihuahua, México y a distancia.',
+    crumbHome: 'Inicio', and: ' y ',
+    faq: s => [['¿Trabajan solo en Chihuahua?', 'No. Atendemos en persona en Chihuahua y a distancia en todo México y Latinoamérica, con reuniones por videollamada y entregas digitales.'],
+      ['¿En qué moneda cotizan?', 'Cotizamos en pesos mexicanos (MXN) o en dólares estadounidenses (USD). La moneda se indica en cada cotización.'],
+      ['¿Cómo se paga?', 'Con un anticipo del 30 % al 40 % del total, según el tipo y alcance del proyecto, y el resto según el calendario de la cotización. La forma de pago es transferencia bancaria.'],
+      ...(s.t === 'Branding e identidad visual' ? [['¿Cuánto tarda un proyecto de branding?', 'Como referencia, un branding completo toma de 3 a 6 semanas, contadas a partir del anticipo y de recibir la información del proyecto.']] : [])] },
+  en: { pre: '/en', lang: 'en', locale: 'en_US', home: '/?lang=en', contact: '/?lang=en#contacto', about: '/?lang=en#nosotros', nProj: 'Projects', nSvc: 'Services', nAbout: 'About', quote: 'Quote',
+    other: 'Español', otherLang: 'es', homeLabel: 'MEXCY STUDIO, home', foot: 'Creative studio in Chihuahua, Mexico', client: 'Client', disc: 'Disciplines', deliv: 'Deliverables', relSvc: 'Related services',
+    more: 'More projects', ctaQuote: 'Get a quote', ctaWa: 'Message us on WhatsApp', projCtaT: 'Have a project like this?',
+    projCtaP: 'Tell us your idea and we’ll turn it into a solid, strategic and memorable brand. We work in person in Chihuahua and remotely across Mexico, Latin America and beyond. We quote in MXN or USD.',
+    pIdxK: 'Dreamfolio', pIdxH: 'Dreams made brands', pIdxP: 'Branding, packaging, illustration, product design, ceramics and 3D. Open each project to see the full case study.', nProjects: n => `${n} projects`,
+    pIdxCtaT: 'Shall we work on your brand?', pIdxCtaP: 'Write to us and we’ll reply with a proposal for your project.',
+    pIdxTitle: 'Branding, illustration, packaging and 3D projects | MEXCY STUDIO',
+    pIdxDesc: 'Portfolio of MEXCY STUDIO, a creative studio in Chihuahua, Mexico: brand identities, packaging, illustration, product design, ceramics, 3D modeling and 3D printing.',
+    svcK: 'Service · Chihuahua, Mexico and remote', inc: 'Includes', where: 'Where we work', whereT: 'In person in Chihuahua and remotely across Mexico, Latin America and beyond.', quoteH: 'Quotes', quoteT: 'In MXN or USD.',
+    projOf: t => `${t} projects`, faqH: 'Frequently asked questions', otherSvc: 'Other services', svcCtaT: t => `Get a quote for ${t.toLowerCase()}`,
+    svcCtaP: 'Tell us what you need and we’ll send you a written quote with scope, deliverables and timeline.', svcTitle: t => `${t} studio in Chihuahua, Mexico | MEXCY STUDIO`,
+    svcDesc: (t, d) => `${t} from Chihuahua, Mexico, in person or remote: ${d}`,
+    sIdxK: 'MEXCY Services', sIdxH: 'Services', sIdxP: 'The studio’s professional services for companies, brands and businesses that want to stand out and evolve. In person in Chihuahua and remotely across Mexico, Latin America and beyond. We quote in MXN or USD.',
+    nSvcs: n => `${n} disciplines`, sIdxCtaT: 'Not sure where to start?', sIdxCtaP: 'Tell us your idea and we’ll recommend the service that best fits your project.',
+    sIdxTitle: 'Branding, design, illustration and 3D services in Chihuahua, Mexico | MEXCY STUDIO',
+    sIdxDesc: 'Branding, brand strategy, graphic and editorial design, illustration, packaging, product design, ceramics, 3D modeling, animation and printing, content, photography and naming. Chihuahua, Mexico and remote.',
+    crumbHome: 'Home', and: ' and ',
+    faq: s => [['Do you only work in Chihuahua?', 'No. We work in person in Chihuahua and remotely across Mexico and Latin America, with video calls and digital delivery.'],
+      ['What currency do you quote in?', 'We quote in Mexican pesos (MXN) or US dollars (USD). The currency is stated on each quote.'],
+      ['How do payments work?', 'With a deposit of 30% to 40% of the total, depending on the type and scope of the project, and the rest according to the schedule on the quote. Payment is by bank transfer.'],
+      ...(s.t === 'Branding e identidad visual' ? [['How long does a branding project take?', 'As a guide, a full branding project takes 3 to 6 weeks, counted from the deposit and from receiving the project information.']] : [])] }
+};
 
 const CSS = `
 @font-face{font-family:Sora;font-weight:400;font-display:swap;src:url(/assets/fonts/sora-latin-400-normal.woff2) format("woff2")}
@@ -72,16 +119,19 @@ footer{padding:40px var(--g) 56px;border-top:1px solid rgba(242,231,231,.2);font
 @media (max-width:820px){.grid{grid-template-columns:1fr}.gal{columns:1}.top nav a:not(.btn){display:none}}
 `;
 
-const page = ({ ruta, title, desc, ogImg, body, ld }) => `<!doctype html>
-<html lang="es-MX">
+const page = (L, { ruta, alt, title, desc, ogImg, body, ld }) => `<!doctype html>
+<html lang="${L.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${SITE}${ruta}">
+<link rel="alternate" hreflang="${L === T.es ? 'es-MX' : 'en'}" href="${SITE}${ruta}">
+<link rel="alternate" hreflang="${L === T.es ? 'en' : 'es-MX'}" href="${SITE}${alt}">
+<link rel="alternate" hreflang="x-default" href="${SITE}${L === T.es ? ruta : alt}">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:type" content="website"><meta property="og:site_name" content="MEXCY STUDIO"><meta property="og:locale" content="es_MX">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MEXCY STUDIO"><meta property="og:locale" content="${L.locale}">
 <meta property="og:url" content="${SITE}${ruta}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}${ogImg}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0c0b">
@@ -91,100 +141,96 @@ const page = ({ ruta, title, desc, ogImg, body, ld }) => `<!doctype html>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
-<header class="top"><a href="/" aria-label="MEXCY STUDIO, inicio">${LOGO}</a><nav aria-label="Principal"><a href="/proyectos/">Proyectos</a><a href="/servicios/">Servicios</a><a href="/#nosotros">Nosotros</a><a class="btn" href="/#contacto">Cotiza</a></nav></header>
+<header class="top"><a href="${L.home}" aria-label="${esc(L.homeLabel)}">${LOGO}</a><nav aria-label="Main"><a href="${L.pre}/proyectos/">${L.nProj}</a><a href="${L.pre}/servicios/">${L.nSvc}</a><a href="${L.about}">${L.nAbout}</a><a href="${alt}" hreflang="${L.otherLang}" lang="${L.otherLang}">${L.other}</a><a class="btn" href="${L.contact}">${L.quote}</a></nav></header>
 <main>
 ${body}
 </main>
-<footer><span>© ${new Date().getFullYear()} <span class="nw">MEXCY</span> STUDIO · Estudio creativo en Delicias, Chihuahua, México</span><span><a href="mailto:mexcystudio@gmail.com">mexcystudio@gmail.com</a> · <a href="${WA}">+52 639 190 6547</a> · <a href="https://www.instagram.com/mexcystudio/">Instagram</a> · <a href="https://www.behance.net/mexcy_studio">Behance</a></span></footer>
+<footer><span>© ${new Date().getFullYear()} <span class="nw">MEXCY</span> STUDIO · ${L.foot}</span><span><a href="mailto:mexcystudio@gmail.com">mexcystudio@gmail.com</a> · <a href="${WA}">+52 639 190 6547</a> · <a href="https://www.instagram.com/mexcystudio/">Instagram</a> · <a href="https://www.behance.net/mexcy_studio">Behance</a> · <a href="${alt}" hreflang="${L.otherLang}">${L.other}</a></span></footer>
 </body>
 </html>
 `;
 
 const ORG = { '@id': `${SITE}/#estudio` };
 const migas = items => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) });
-const cta = (titulo, texto) => `<section class="cta"><h2>${titulo}</h2><p>${texto}</p><div class="row"><a class="btn" href="/#contacto">Cotiza tu proyecto</a><a class="btn l" href="${WA}">Escríbenos por WhatsApp</a></div></section>`;
-const tarjeta = p => `<a class="card" href="/proyectos/${p.id}/"><img src="${img(p.cover)}" alt="${esc((p.gallery.find(g => g[0] === p.cover) || p.gallery[0])[1])}" loading="lazy" decoding="async" width="820" height="1025"><span>${esc(p.t)}<small>${esc(p.cats.join(' · '))}</small></span></a>`;
-
 const escribir = (ruta, contenido) => { const dir = path.join(PUB, ruta); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'index.html'), contenido); };
 const urls = [['/', '1.0', 'weekly']];
+for (const dir of ['proyectos', 'servicios', 'en']) fs.rmSync(path.join(PUB, dir), { recursive: true, force: true });
 
-// —— fichas de proyecto ——
-PROJECTS.forEach((p, i) => {
-  const ruta = `/proyectos/${p.id}/`;
-  const cv = p.gallery.find(g => g[0] === p.cover) || p.gallery[0];
-  const otros = PROJECTS.filter(q => q.id !== p.id && q.cats.some(c => p.cats.includes(c))).slice(0, 4);
-  const servs = SVC.filter(s => (REL[s.t] || []).some(c => p.cats.includes(c))).slice(0, 4);
-  const body = `<p class="k">${esc(p.cats.join(' · '))}</p>
-<h1>${esc(p.t)}</h1>
-<div class="grid"><p class="lead">${esc(p.desc)}</p>
-<div class="facts"><div><b>Cliente</b>${esc(p.client)}</div><div><b>Disciplinas</b>${esc(p.cats.join(' · '))}</div><div><b>Entregables</b>${p.deliver.map(esc).join('<br>')}</div>${servs.length ? `<div><b>Servicios relacionados</b>${servs.map(s => `<a href="/servicios/${s.slug}/">${esc(s.t)}</a>`).join('<br>')}</div>` : ''}</div></div>
-<figure class="cover"><img src="${img(cv[0], 'l')}" alt="${esc(cv[1])}" decoding="async"></figure>
-${p.quote ? `<blockquote class="lead" style="margin:0 0 40px">“${esc(p.quote.text)}”<br><small class="k">${esc(p.quote.by)} — ${esc(p.quote.brand)}</small></blockquote>` : ''}
-<section class="gal">${p.gallery.filter(g => g[0] !== cv[0]).map(([k, alt]) => `<figure><img src="${img(k)}" srcset="${img(k)} 820w, ${img(k, 'l')} 1600w" sizes="(max-width:820px) 100vw, 50vw" alt="${esc(alt)}" loading="lazy" decoding="async"><figcaption>${esc(alt)}</figcaption></figure>`).join('\n')}</section>
-${otros.length ? `<h2>Más proyectos</h2><div class="cards">${otros.map(tarjeta).join('')}</div>` : ''}
-${cta('¿Tienes un proyecto así?', 'Cuéntanos tu idea y la convertimos en una marca sólida, estratégica y memorable. Trabajamos en persona en Delicias, Chihuahua, y a distancia en todo México y Latinoamérica. Cotizamos en MXN o USD.')}`;
-  const desc = corto(`${p.t}: ${p.desc}`);
-  escribir(ruta, page({
-    ruta, title: `${p.t} · ${p.cats.slice(0, 2).join(' y ')} | MEXCY STUDIO`, desc, ogImg: img(cv[0], 'l'), body,
-    ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CreativeWork', name: p.t, description: p.desc, url: SITE + ruta, image: p.gallery.slice(0, 6).map(g => SITE + img(g[0], 'l')), creator: ORG, genre: p.cats, inLanguage: 'es-MX' }, migas([['Inicio', '/'], ['Proyectos', '/proyectos/'], [p.t, ruta]])] }
+for (const key of ['es', 'en']) {
+  const L = T[key], O = key === 'es' ? T.en : T.es, X = key === 'es' ? (s => s) : trEN;
+  const sSlug = (s, l = L) => l === T.es ? s.slug : s.slugEn;
+  const cta = (titulo, texto) => `<section class="cta"><h2>${titulo}</h2><p>${texto}</p><div class="row"><a class="btn" href="${L.contact}">${L.ctaQuote}</a><a class="btn l" href="${WA}">${L.ctaWa}</a></div></section>`;
+  const tarjeta = p => `<a class="card" href="${L.pre}/proyectos/${p.id}/"><img src="${img(p.cover)}" alt="${esc(X((p.gallery.find(g => g[0] === p.cover) || p.gallery[0])[1]))}" loading="lazy" decoding="async" width="820" height="1025"><span>${esc(X(p.t))}<small>${esc(p.cats.map(X).join(' · '))}</small></span></a>`;
+
+  // —— fichas de proyecto ——
+  PROJECTS.forEach(p => {
+    const ruta = `${L.pre}/proyectos/${p.id}/`, alt = `${O.pre}/proyectos/${p.id}/`;
+    const t = X(p.t), cats = p.cats.map(X), dsc = X(p.desc);
+    const cv = p.gallery.find(g => g[0] === p.cover) || p.gallery[0];
+    const otros = PROJECTS.filter(q => q.id !== p.id && q.cats.some(c => p.cats.includes(c))).slice(0, 4);
+    const servs = SVC.filter(s => (REL[s.t] || []).some(c => p.cats.includes(c))).slice(0, 4);
+    const body = `<p class="k">${esc(cats.join(' · '))}</p>
+<h1>${esc(t)}</h1>
+<div class="grid"><p class="lead">${esc(dsc)}</p>
+<div class="facts"><div><b>${L.client}</b>${esc(X(p.client))}</div><div><b>${L.disc}</b>${esc(cats.join(' · '))}</div><div><b>${L.deliv}</b>${p.deliver.map(d => esc(X(d))).join('<br>')}</div>${servs.length ? `<div><b>${L.relSvc}</b>${servs.map(s => `<a href="${L.pre}/servicios/${sSlug(s)}/">${esc(X(s.t))}</a>`).join('<br>')}</div>` : ''}</div></div>
+<figure class="cover"><img src="${img(cv[0], 'l')}" alt="${esc(X(cv[1]))}" decoding="async"></figure>
+${p.quote ? `<blockquote class="lead" style="margin:0 0 40px">“${esc(X(p.quote.text))}”<br><small class="k">${esc(X(p.quote.by))} — ${esc(p.quote.brand)}</small></blockquote>` : ''}
+<section class="gal">${p.gallery.filter(g => g[0] !== cv[0]).map(([k, a]) => `<figure><img src="${img(k)}" srcset="${img(k)} 820w, ${img(k, 'l')} 1600w" sizes="(max-width:820px) 100vw, 50vw" alt="${esc(X(a))}" loading="lazy" decoding="async"><figcaption>${esc(X(a))}</figcaption></figure>`).join('\n')}</section>
+${otros.length ? `<h2>${L.more}</h2><div class="cards">${otros.map(tarjeta).join('')}</div>` : ''}
+${cta(L.projCtaT, L.projCtaP)}`;
+    escribir(ruta, page(L, {
+      ruta, alt, title: `${t} · ${cats.slice(0, 2).join(L.and)} | MEXCY STUDIO`, desc: corto(`${t}: ${dsc}`), ogImg: img(cv[0], 'l'), body,
+      ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CreativeWork', name: t, description: dsc, url: SITE + ruta, image: p.gallery.slice(0, 6).map(g => SITE + img(g[0], 'l')), creator: ORG, genre: cats, inLanguage: L.lang }, migas([[L.crumbHome, L.home], [L.nProj, `${L.pre}/proyectos/`], [t, ruta]])] }
+    }));
+    urls.push([ruta, '0.7', 'monthly']);
+  });
+
+  // —— índice de proyectos ——
+  escribir(`${L.pre}/proyectos/`, page(L, {
+    ruta: `${L.pre}/proyectos/`, alt: `${O.pre}/proyectos/`, title: L.pIdxTitle, desc: L.pIdxDesc, ogImg: '/assets/brand/og-mexcy.jpg',
+    body: `<p class="k">${L.pIdxK}</p><h1>${L.pIdxH}</h1><p class="lead">${L.pIdxP}</p>
+<h2>${L.nProjects(PROJECTS.length)}</h2><div class="cards">${PROJECTS.map(tarjeta).join('')}</div>${cta(L.pIdxCtaT, L.pIdxCtaP)}`,
+    ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: L.pIdxTitle, url: `${SITE}${L.pre}/proyectos/`, publisher: ORG, inLanguage: L.lang, hasPart: PROJECTS.map(p => ({ '@type': 'CreativeWork', name: X(p.t), url: `${SITE}${L.pre}/proyectos/${p.id}/` })) }, migas([[L.crumbHome, L.home], [L.nProj, `${L.pre}/proyectos/`]])] }
   }));
-  urls.push([ruta, '0.7', 'monthly']);
-});
+  urls.push([`${L.pre}/proyectos/`, '0.9', 'weekly']);
 
-// —— índice de proyectos ——
-escribir('/proyectos/', page({
-  ruta: '/proyectos/', title: 'Proyectos de branding, ilustración, packaging y 3D | MEXCY STUDIO',
-  desc: 'Portafolio de MEXCY STUDIO: identidades de marca, packaging, ilustración, diseño de producto, cerámica, modelado e impresión 3D para marcas de Chihuahua, México y Latinoamérica.',
-  ogImg: '/assets/brand/og-mexcy.jpg',
-  body: `<p class="k">Portasueños</p><h1>Sueños hechos marca</h1><p class="lead">Branding, packaging, ilustración, diseño de producto, cerámica y 3D. Abre cada proyecto para ver la ficha completa.</p>
-<h2>${PROJECTS.length} proyectos</h2><div class="cards">${PROJECTS.map(tarjeta).join('')}</div>${cta('¿Seguimos con tu marca?', 'Escríbenos y te respondemos con una propuesta para tu proyecto.')}`,
-  ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Proyectos de MEXCY STUDIO', url: `${SITE}/proyectos/`, publisher: ORG, hasPart: PROJECTS.map(p => ({ '@type': 'CreativeWork', name: p.t, url: `${SITE}/proyectos/${p.id}/` })) }, migas([['Inicio', '/'], ['Proyectos', '/proyectos/']])] }
-}));
-urls.push(['/proyectos/', '0.9', 'weekly']);
+  // —— páginas de servicio ——
+  SVC.forEach(s => {
+    const ruta = `${L.pre}/servicios/${sSlug(s)}/`, alt = `${O.pre}/servicios/${sSlug(s, O)}/`;
+    const t = X(s.t), d = X(s.d);
+    const rel = PROJECTS.filter(p => (REL[s.t] || []).some(c => p.cats.includes(c))).slice(0, 8);
+    const faq = L.faq(s);
+    const body = `<p class="k">${L.svcK}</p>
+<h1>${esc(t)}</h1>
+<div class="grid"><p class="lead">${esc(d)}</p><div class="facts"><div><b>${L.inc}</b><div class="tags" style="margin-top:8px">${s.tags.map(x => `<span>${esc(X(x))}</span>`).join('')}</div></div><div><b>${L.where}</b>${L.whereT}</div><div><b>${L.quoteH}</b>${L.quoteT}</div></div></div>
+${rel.length ? `<h2>${esc(L.projOf(t))}</h2><div class="cards">${rel.map(tarjeta).join('')}</div>` : ''}
+<h2>${L.faqH}</h2><dl>${faq.map(([q, r]) => `<dt>${esc(q)}</dt><dd>${esc(r)}</dd>`).join('')}</dl>
+<h2>${L.otherSvc}</h2><nav class="svc" aria-label="${L.nSvc}">${SVC.filter(x => x !== s).map(x => `<a href="${L.pre}/servicios/${sSlug(x)}/">${esc(X(x.t))}<span aria-hidden="true">→</span></a>`).join('')}</nav>
+${cta(esc(L.svcCtaT(t)), L.svcCtaP)}`;
+    const ogImg = s.media && s.media[0] ? img(s.media[0][0], 'l') : (rel[0] ? img(rel[0].cover, 'l') : '/assets/brand/og-mexcy.jpg');
+    escribir(ruta, page(L, {
+      ruta, alt, title: L.svcTitle(t), desc: corto(L.svcDesc(t, d)), ogImg, body,
+      ld: { '@context': 'https://schema.org', '@graph': [
+        { '@type': 'Service', name: t, serviceType: t, description: d, url: SITE + ruta, provider: ORG, inLanguage: L.lang, areaServed: [{ '@type': 'State', name: 'Chihuahua' }, { '@type': 'Country', name: key === 'es' ? 'México' : 'Mexico' }] },
+        { '@type': 'FAQPage', mainEntity: faq.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) },
+        migas([[L.crumbHome, L.home], [L.nSvc, `${L.pre}/servicios/`], [t, ruta]])] }
+    }));
+    urls.push([ruta, '0.8', 'monthly']);
+  });
 
-// —— páginas de servicio ——
-const FAQ = s => [
-  ['¿Trabajan solo en Delicias?', 'No. Atendemos en persona en Delicias, Chihuahua, y a distancia en todo México y Latinoamérica, con reuniones por videollamada y entregas digitales.'],
-  ['¿En qué moneda cotizan?', 'Cotizamos en pesos mexicanos (MXN) o en dólares estadounidenses (USD). La moneda se indica en cada cotización.'],
-  ['¿Cómo se paga?', 'Con un anticipo del 30 % al 40 % del total, según el tipo y alcance del proyecto, y el resto según el calendario de la cotización. La forma de pago es transferencia bancaria.'],
-  ...(s.t === 'Branding e identidad visual' ? [['¿Cuánto tarda un proyecto de branding?', 'Como referencia, un branding completo toma de 3 a 6 semanas, contadas a partir del anticipo y de recibir la información del proyecto.']] : [])
-];
-SVC.forEach(s => {
-  const ruta = `/servicios/${s.slug}/`;
-  const rel = PROJECTS.filter(p => (REL[s.t] || []).some(c => p.cats.includes(c))).slice(0, 8);
-  const faq = FAQ(s);
-  const body = `<p class="k">Servicio · Delicias, Chihuahua y a distancia</p>
-<h1>${esc(s.t)}</h1>
-<div class="grid"><p class="lead">${esc(s.d)}</p><div class="facts"><div><b>Incluye</b><div class="tags" style="margin-top:8px">${s.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div></div><div><b>Dónde trabajamos</b>En persona en Delicias, Chihuahua, y a distancia en todo México y Latinoamérica.</div><div><b>Cotización</b>En MXN o USD.</div></div></div>
-${rel.length ? `<h2>Proyectos de ${esc(s.t.toLowerCase())}</h2><div class="cards">${rel.map(tarjeta).join('')}</div>` : ''}
-<h2>Preguntas frecuentes</h2><dl>${faq.map(([q, r]) => `<dt>${esc(q)}</dt><dd>${esc(r)}</dd>`).join('')}</dl>
-<h2>Otros servicios</h2><nav class="svc" aria-label="Servicios">${SVC.filter(x => x !== s).map(x => `<a href="/servicios/${x.slug}/">${esc(x.t)}<span aria-hidden="true">→</span></a>`).join('')}</nav>
-${cta(`Cotiza ${esc(s.t.toLowerCase())}`, 'Cuéntanos qué necesitas y te enviamos una cotización por escrito con alcance, entregables y calendario.')}`;
-  const ogImg = s.media && s.media[0] ? img(s.media[0][0], 'l') : (rel[0] ? img(rel[0].cover, 'l') : '/assets/brand/og-mexcy.jpg');
-  escribir(ruta, page({
-    ruta, title: `${s.t} en Delicias, Chihuahua | MEXCY STUDIO`, desc: corto(`${s.t} en Delicias, Chihuahua y a distancia: ${s.d}`), ogImg, body,
-    ld: { '@context': 'https://schema.org', '@graph': [
-      { '@type': 'Service', name: s.t, serviceType: s.t, description: s.d, url: SITE + ruta, provider: ORG, areaServed: [{ '@type': 'City', name: 'Delicias' }, { '@type': 'State', name: 'Chihuahua' }, { '@type': 'Country', name: 'México' }] },
-      { '@type': 'FAQPage', mainEntity: faq.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) },
-      migas([['Inicio', '/'], ['Servicios', '/servicios/'], [s.t, ruta]])] }
+  // —— índice de servicios ——
+  escribir(`${L.pre}/servicios/`, page(L, {
+    ruta: `${L.pre}/servicios/`, alt: `${O.pre}/servicios/`, title: L.sIdxTitle, desc: L.sIdxDesc, ogImg: '/assets/brand/og-mexcy.jpg',
+    body: `<p class="k">${L.sIdxK}</p><h1>${L.sIdxH}</h1><p class="lead">${L.sIdxP}</p>
+<h2>${L.nSvcs(SVC.length)}</h2><nav class="svc" aria-label="${L.nSvc}">${SVC.map(x => `<a href="${L.pre}/servicios/${sSlug(x)}/">${esc(X(x.t))}<span aria-hidden="true">→</span></a>`).join('')}</nav>${cta(L.sIdxCtaT, L.sIdxCtaP)}`,
+    ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: L.sIdxTitle, url: `${SITE}${L.pre}/servicios/`, publisher: ORG, inLanguage: L.lang }, migas([[L.crumbHome, L.home], [L.nSvc, `${L.pre}/servicios/`]])] }
   }));
-  urls.push([ruta, '0.8', 'monthly']);
-});
-
-// —— índice de servicios ——
-escribir('/servicios/', page({
-  ruta: '/servicios/', title: 'Servicios de branding, diseño, ilustración y 3D en Delicias, Chihuahua | MEXCY STUDIO',
-  desc: 'Branding, estrategia de marca, diseño gráfico y editorial, ilustración, packaging, diseño de producto, cerámica, modelado, animación e impresión 3D, contenido, fotografía y naming. Delicias, Chihuahua y a distancia.',
-  ogImg: '/assets/brand/og-mexcy.jpg',
-  body: `<p class="k">Servicios <span class="nw">MEXCY</span></p><h1>Servicios</h1><p class="lead">Catálogo de servicios profesionales del estudio para empresas, marcas y negocios que buscan destacar y evolucionar. En persona en Delicias, Chihuahua, y a distancia en todo México y Latinoamérica. Cotizamos en MXN o USD.</p>
-<h2>${SVC.length} disciplinas</h2><nav class="svc" aria-label="Servicios">${SVC.map(x => `<a href="/servicios/${x.slug}/">${esc(x.t)}<span aria-hidden="true">→</span></a>`).join('')}</nav>${cta('¿No sabes por dónde empezar?', 'Cuéntanos tu idea y te recomendamos el servicio que mejor le queda a tu proyecto.')}`,
-  ld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Servicios de MEXCY STUDIO', url: `${SITE}/servicios/`, publisher: ORG }, migas([['Inicio', '/'], ['Servicios', '/servicios/']])] }
-}));
-urls.push(['/servicios/', '0.9', 'monthly']);
+  urls.push([`${L.pre}/servicios/`, '0.9', 'monthly']);
+}
 
 fs.writeFileSync(path.join(PUB, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, pr, cf]) => `  <url><loc>${SITE}${u}</loc><lastmod>${HOY}</lastmod><changefreq>${cf}</changefreq><priority>${pr}</priority></url>`).join('\n')}
 </urlset>
 `);
-console.log('páginas:', urls.length - 1, '· proyectos', PROJECTS.length, '· servicios', SVC.length);
+console.log('páginas:', urls.length - 1);

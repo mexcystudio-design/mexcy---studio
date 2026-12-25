@@ -26,6 +26,9 @@
 <link rel="icon" type="image/png" sizes="48x48" href="assets/brand/favicon-48.png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="alternate" hreflang="es-MX" href="https://mexcy.com.mx/">
+<link rel="alternate" hreflang="en" href="https://mexcy.com.mx/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://mexcy.com.mx/">
 <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
 <link rel="preload" href="assets/fonts/sora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -1493,6 +1496,7 @@ if(LANG==='en'){
    ['.f-bottom','<span>© <span class="yr">2026</span> <span class="nw">MEXCY</span> STUDIO. All rights reserved.</span><span>Made in Chihuahua, Mexico</span>'],
   ];
   H.forEach(([sel,html])=>{ const el=document.querySelector(sel); if(el) el.innerHTML=html; });
+  document.querySelectorAll('a[href="/proyectos/"],a[href="/servicios/"]').forEach(a=>a.setAttribute('href','/en'+a.getAttribute('href')));
   const hh=document.getElementById('heroH'); if(hh) hh.setAttribute('aria-label','Let’s dream big');
   const cb=document.querySelector('.contact-big'); if(cb) cb.setAttribute('aria-label','Dream now');
   /* las opciones de los selectores conservan su valor original (es el que valida el servidor) y solo cambia lo que se lee */
