@@ -141,7 +141,7 @@ const page = (L, { ruta, alt, title, desc, ogImg, body, ld }) => `<!doctype html
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head>
 <body>
-<header class="top"><a href="${L.home}" aria-label="${esc(L.homeLabel)}">${LOGO}</a><nav aria-label="Main"><a href="${L.pre}/proyectos/">${L.nProj}</a><a href="${L.pre}/servicios/">${L.nSvc}</a><a href="${L.about}">${L.nAbout}</a><a href="${alt}" hreflang="${L.otherLang}" lang="${L.otherLang}">${L.other}</a><a class="btn" href="${L.contact}">${L.quote}</a></nav></header>
+<header class="top"><a href="${L.home}" aria-label="${esc(L.homeLabel)}">${LOGO}</a><nav aria-label="Main"><a href="${L.home}">${L.crumbHome}</a><a href="${L.pre}/proyectos/">${L.nProj}</a><a href="${L.pre}/servicios/">${L.nSvc}</a><a href="${L.about}">${L.nAbout}</a><a href="${alt}" hreflang="${L.otherLang}" lang="${L.otherLang}">${L.other}</a><a class="btn" href="${L.contact}">${L.quote}</a></nav></header>
 <main>
 ${body}
 </main>
