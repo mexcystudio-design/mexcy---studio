@@ -15,13 +15,13 @@
 <meta property="og:image" content="https://mexcy.com.mx/assets/img/vc-01-l.webp"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0c0b">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/sora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/kaluk-sans-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Sora;font-weight:400;font-display:swap;src:url(/assets/fonts/sora-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Sora;font-weight:600;font-display:swap;src:url(/assets/fonts/sora-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:Sora;font-weight:700;font-display:swap;src:url(/assets/fonts/sora-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Kaluk Sans";font-weight:100 500;font-display:swap;src:url(/assets/fonts/kaluk-sans-400.woff2) format("woff2")}
+@font-face{font-family:"Kaluk Sans";font-weight:600 700;font-display:swap;src:url(/assets/fonts/kaluk-sans-700.woff2) format("woff2")}
+@font-face{font-family:"Kaluk Sans";font-weight:800 900;font-display:swap;src:url(/assets/fonts/kaluk-sans-800.woff2) format("woff2")}
 :root{--negro:#0c0c0b;--blanco:#f2e7e7;--verde:#5eff00;--rojo:#ef001d;--g:max(20px,4vw)}
-*{box-sizing:border-box}html{background:var(--negro)}body{margin:0;background:var(--negro);color:var(--blanco);font:400 17px/1.55 Sora,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}html{background:var(--negro)}body{margin:0;background:var(--negro);color:var(--blanco);font:400 17px/1.55 "Kaluk Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}img{max-width:100%;display:block;height:auto}
 .top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--g);background:var(--negro);border-bottom:1px solid rgba(242,231,231,.2)}
 .logo{height:16px;width:auto;fill:var(--blanco)}.top nav{display:flex;gap:18px;align-items:center;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
@@ -30,8 +30,8 @@ a{color:inherit}img{max-width:100%;display:block;height:auto}
 .btn.l{background:transparent;color:var(--blanco);box-shadow:inset 0 0 0 1.5px var(--blanco)}
 main{max-width:1240px;margin:0 auto;padding:clamp(40px,7vw,96px) var(--g)}
 .k{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rojo)}
-h1{font-size:clamp(38px,7vw,96px);line-height:.95;letter-spacing:-.035em;text-transform:uppercase;margin:14px 0 28px}
-h2{font-size:clamp(24px,3vw,38px);letter-spacing:-.02em;text-transform:uppercase;margin:64px 0 20px;line-height:1.05}
+h1{font-weight:800;font-size:clamp(38px,7vw,96px);line-height:.95;letter-spacing:-.035em;text-transform:uppercase;margin:14px 0 28px}
+h2{font-weight:800;font-size:clamp(24px,3vw,38px);letter-spacing:-.02em;text-transform:uppercase;margin:64px 0 20px;line-height:1.05}
 .lead{font-size:clamp(18px,1.6vw,22px);line-height:1.4;max-width:46ch}
 .grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
 .facts{display:grid;gap:14px}.facts div{border-top:1px solid rgba(242,231,231,.35);padding-top:10px}.facts b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rojo);margin-bottom:4px}
@@ -40,7 +40,7 @@ h2{font-size:clamp(24px,3vw,38px);letter-spacing:-.02em;text-transform:uppercase
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
 .card{display:block;text-decoration:none;border-radius:4px;overflow:hidden;background:#000}.card img{aspect-ratio:4/5;object-fit:cover;width:100%;transition:transform .6s cubic-bezier(.23,1,.32,1)}
 .card:hover img{transform:scale(1.04)}.card span{display:block;padding:12px 14px;font-weight:700;text-transform:uppercase;letter-spacing:-.01em}.card small{display:block;font-weight:400;font-size:12px;letter-spacing:.06em;opacity:.7;margin-top:4px}
-.svc{display:grid;gap:0;border-top:1px solid rgba(242,231,231,.35)}.svc a{display:flex;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid rgba(242,231,231,.35);text-decoration:none;font-size:clamp(20px,2.4vw,32px);font-weight:700;text-transform:uppercase;letter-spacing:-.02em}
+.svc{display:grid;gap:0;border-top:1px solid rgba(242,231,231,.35)}.svc a{display:flex;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid rgba(242,231,231,.35);text-decoration:none;font-size:clamp(20px,2.4vw,32px);font-weight:800;text-transform:uppercase;letter-spacing:-.02em}
 .svc a:hover{color:var(--verde)}
 .tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{border-radius:999px;padding:8px 12px;box-shadow:inset 0 0 0 1px rgba(242,231,231,.5);font-size:13px}
 .cta{margin-top:72px;padding:clamp(24px,4vw,48px);border-radius:4px;background:var(--blanco);color:var(--negro);display:grid;gap:18px}
@@ -77,6 +77,6 @@ footer{padding:40px var(--g) 56px;border-top:1px solid rgba(242,231,231,.2);font
 <h2>More projects</h2><div class="cards"><a class="card" href="/en/proyectos/mashaka/"><img src="/assets/img/mk-01-s.webp" alt="Mashaka “Cultura” seal with photography" loading="lazy" decoding="async" width="820" height="1025"><span>Mashaka<small>Branding · Illustration</small></span></a><a class="card" href="/en/proyectos/beltran/"><img src="/assets/img/be-mosaico-s.webp" alt="Beltrán packages on colored backgrounds" loading="lazy" decoding="async" width="820" height="1025"><span>Beltrán<small>Packaging · Branding · Illustration</small></span></a><a class="card" href="/en/proyectos/real-maestre/"><img src="/assets/img/rm-poster-s.webp" alt="Real Maestre posters on a tiled wall" loading="lazy" decoding="async" width="820" height="1025"><span>Real Maestre<small>Branding · Packaging · Illustration</small></span></a><a class="card" href="/en/proyectos/ilustraciones-digital/"><img src="/assets/img/il-03-s.webp" alt="Portrait in blue ink" loading="lazy" decoding="async" width="820" height="1025"><span>Digital content illustrations<small>Illustration · Digital content</small></span></a></div>
 <section class="cta"><h2>Have a project like this?</h2><p>Tell us your idea and we’ll turn it into a solid, strategic and memorable brand. We work in person in Chihuahua and remotely across Mexico, Latin America and beyond. We quote in MXN or USD.</p><div class="row"><a class="btn" href="/?lang=en#contacto">Get a quote</a><a class="btn l" href="https://wa.me/526391906547">Message us on WhatsApp</a></div></section>
 </main>
-<footer><span>© 2026 <span class="nw">MEXCY</span> STUDIO · Creative studio in Chihuahua, Mexico</span><span><a href="mailto:mexcystudio@gmail.com">mexcystudio@gmail.com</a> · <a href="https://wa.me/526391906547">+52 639 190 6547</a> · <a href="https://www.instagram.com/mexcystudio/">Instagram</a> · <a href="https://www.behance.net/mexcy_studio">Behance</a> · <a href="/proyectos/vasos-chinos/" hreflang="es">Español</a></span></footer>
+<footer><span>© 2027 <span class="nw">MEXCY</span> STUDIO · Creative studio in Chihuahua, Mexico</span><span><a href="mailto:mexcystudio@gmail.com">mexcystudio@gmail.com</a> · <a href="https://wa.me/526391906547">+52 639 190 6547</a> · <a href="https://www.instagram.com/mexcystudio/">Instagram</a> · <a href="https://www.behance.net/mexcy_studio">Behance</a> · <a href="/proyectos/vasos-chinos/" hreflang="es">Español</a></span></footer>
 </body>
 </html>

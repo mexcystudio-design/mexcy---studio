@@ -30,7 +30,8 @@
 <link rel="alternate" hreflang="en" href="https://mexcy.com.mx/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://mexcy.com.mx/">
 <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
-<link rel="preload" href="assets/fonts/sora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/kaluk-sans-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/kaluk-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="canonical" href="https://mexcy.com.mx/">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://mexcy.com.mx/#estudio","name":"MEXCY STUDIO","alternateName":["Mexcy Studio","MEXCY"],"description":"Estudio creativo de branding, estrategia de marca, ilustración, packaging, diseño de producto, modelado, animación e impresión 3D en Chihuahua, México.","url":"https://mexcy.com.mx/","logo":"https://mexcy.com.mx/assets/brand/icon-512.png","image":"https://mexcy.com.mx/assets/brand/og-mexcy.jpg","email":"mexcystudio@gmail.com","telephone":"+52 639 190 6547","address":{"@type":"PostalAddress","addressLocality":"Chihuahua","addressRegion":"Chihuahua","addressCountry":"MX"},"areaServed":["Chihuahua","México","Latinoamérica"],"knowsAbout":["Branding","Estrategia de marca","Diseño gráfico","Diseño editorial","Ilustración","Packaging","Diseño de producto","Cerámica","Modelado 3D","Animación 3D","Impresión 3D","Fotografía","Naming"],"sameAs":["https://www.instagram.com/mexcystudio/","https://www.behance.net/mexcy_studio"]},{"@type":"WebSite","@id":"https://mexcy.com.mx/#sitio","name":"MEXCY STUDIO","alternateName":"Mexcy Studio","url":"https://mexcy.com.mx/","inLanguage":"es-MX","publisher":{"@id":"https://mexcy.com.mx/#estudio"}}]}</script>
@@ -43,15 +44,14 @@
    Contraste (WCAG): texto pequeño = negro/blanco, rojo sobre negro, verde sobre blanco,
    blanco sobre verde, negro sobre rojo. Verde sobre negro y rojo sobre blanco solo en tamaño grande.
    ===================================================================== */
-/* BC Novatica CYR 400 (tipografía oficial): al recibir los archivos .woff2, declara aquí su @font-face y pon "BC Novatica CYR" al inicio de --f. */
-/* BC Novatica CYR 700 (tipografía oficial): al recibir los archivos .woff2, declara aquí su @font-face y pon "BC Novatica CYR" al inicio de --f. */
+/* Tipografía oficial: Kaluk Sans · ExtraBold (800) títulos · Bold (700) subtítulos · Regular (400) textos */
 :root{
   color-scheme: dark;
   --negro:#0c0c0b;
   --blanco:#f2e7e7;
   --verde:#5eff00;
   --rojo:#ef001d;
-  --f:"Sora",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --f:"Kaluk Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --f-mono:var(--f);
   --t-mega:clamp(64px,13vw,236px);
   --t-display:clamp(48px,8.4vw,150px);
@@ -79,7 +79,7 @@ html{background:var(--negro);scroll-behavior:smooth}
 body{margin:0;background:var(--negro);color:var(--blanco);font-family:var(--f);font-size:var(--t-body);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:90;background:var(--negro)}
 h1,h2,h3,p,figure,blockquote,ul{margin:0}
-h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1;text-wrap:balance}
 a{color:inherit;text-decoration:none}
 button,input,textarea{font:inherit;color:inherit}
 img{max-width:100%;display:block}
@@ -220,7 +220,7 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 @media (prefers-reduced-motion:reduce){.marquee{animation:none}}
 .marquee .track{display:flex;flex-direction:row;flex-wrap:nowrap;width:max-content;will-change:transform}
 @media (max-width:820px){.marquee span{font-size:clamp(17px,5vw,24px);padding:12px 8px;gap:14px}}
-.marquee span{display:flex;align-items:center;gap:clamp(18px,2vw,32px);padding:clamp(14px,1.3vw,20px) clamp(9px,1vw,16px);font-weight:700;font-size:clamp(22px,2.5vw,40px);text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap}
+.marquee span{display:flex;align-items:center;gap:clamp(18px,2vw,32px);padding:clamp(14px,1.3vw,20px) clamp(9px,1vw,16px);font-weight:800;font-size:clamp(22px,2.5vw,40px);text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap}
 .marquee span::after{content:"/";font-weight:400;opacity:1}
 
 /* NOSOTROS */
@@ -281,7 +281,7 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .prow[hidden]{display:none!important}
 .prow-btn{width:100%;display:grid;grid-template-columns:64px minmax(0,1fr) auto 40px;align-items:center;gap:var(--gap);padding:clamp(16px,1.8vw,28px) 0;background:none;border:0;cursor:pointer;text-align:left;color:var(--blanco)}
 .prow-btn .n{font-family:var(--f);font-size:var(--t-label);align-self:start;padding-top:.6em}
-.prow-btn .t{font-size:clamp(30px,4.4vw,80px);font-weight:700;text-transform:uppercase;letter-spacing:-.04em;line-height:.96;text-wrap:balance;position:relative;display:block;padding-top:.12em}
+.prow-btn .t{font-size:clamp(30px,4.4vw,80px);font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:.96;text-wrap:balance;position:relative;display:block;padding-top:.12em}
 .prow-btn .t .fill{position:absolute;inset:0;padding-top:.12em;color:var(--verde);clip-path:inset(-.4em 100% -.4em 0);transition:clip-path 600ms var(--ease-io)}
 .prow-btn .c{font-family:var(--f);font-size:var(--t-label);letter-spacing:.08em;text-transform:uppercase;text-align:right;max-width:22ch}
 .prow-btn .pl{width:22px;height:22px;position:relative;justify-self:end}
@@ -327,7 +327,7 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .svc:first-child{border-top:1px solid var(--negro)}
 .svc-btn{width:100%;background:none;border:0;padding:0;text-align:left;cursor:pointer;align-items:center;min-height:clamp(64px,5.4vw,88px);color:var(--negro)}
 .svc-btn .n{grid-column:1;font-family:var(--f);font-size:var(--t-label)}
-.svc-btn .t{grid-column:2 / span 8;font-size:clamp(23px,2.6vw,42px);font-weight:700;letter-spacing:-.035em;text-transform:uppercase;line-height:1;transition:transform 400ms var(--ease-out),color 200ms ease}
+.svc-btn .t{grid-column:2 / span 8;font-size:clamp(23px,2.6vw,42px);font-weight:800;letter-spacing:-.035em;text-transform:uppercase;line-height:1;transition:transform 400ms var(--ease-out),color 200ms ease}
 .svc.open .svc-btn .t{color:var(--verde)}
 @media (hover:hover) and (pointer:fine){.svc-btn:hover .t{transform:translateX(12px)}}
 .svc-btn .new{grid-column:10 / span 2;justify-self:end}
@@ -374,7 +374,7 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 /* TESTIMONIOS */
 .quotes{padding-block:var(--sec);overflow:hidden}
 .q-stage{row-gap:var(--s5);align-items:start}
-.q-mark{grid-column:1 / span 2;font-size:clamp(120px,14vw,260px);line-height:.7;color:var(--rojo);font-weight:700;user-select:none}
+.q-mark{grid-column:1 / span 2;font-size:clamp(120px,14vw,260px);line-height:.7;color:var(--rojo);font-weight:800;user-select:none}
 .q-wrap{grid-column:3 / span 10;position:relative;display:grid}
 .q{grid-area:1 / 1;display:grid;gap:var(--s5);align-content:start;visibility:hidden}
 .q.on{visibility:visible}
@@ -558,7 +558,7 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 .case-gallery img{width:100%;height:auto}
 .case-next{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding-block:var(--s6) calc(env(safe-area-inset-bottom,0px) + 48px);border-top:1px solid var(--blanco)}
 .case-next .label{color:var(--rojo)}
-.case-next button{all:unset;cursor:pointer;font-size:var(--t-h1);font-weight:700;text-transform:uppercase;letter-spacing:-.035em;line-height:1;text-align:right;transition:color 200ms ease}
+.case-next button{all:unset;cursor:pointer;font-size:var(--t-h1);font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:1;text-align:right;transition:color 200ms ease}
 .case-next button:focus-visible{outline:2px solid var(--rojo);outline-offset:6px}
 @media (hover:hover) and (pointer:fine){.case-next button:hover{color:var(--verde)}}
 
@@ -623,10 +623,9 @@ html.loading main,html.loading .nav,html.loading .cta-top,html.loading footer{op
 /* =====================================================================
    v2.3 · Tecnología, legal y consentimiento
    ===================================================================== */
-@font-face{font-family:"Sora";font-weight:400;font-display:swap;src:url("assets/fonts/sora-latin-400-normal.woff2") format("woff2")}
-@font-face{font-family:"Sora";font-weight:500;font-display:swap;src:url("assets/fonts/sora-latin-500-normal.woff2") format("woff2")}
-@font-face{font-family:"Sora";font-weight:600;font-display:swap;src:url("assets/fonts/sora-latin-600-normal.woff2") format("woff2")}
-@font-face{font-family:"Sora";font-weight:700;font-display:swap;src:url("assets/fonts/sora-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Kaluk Sans";font-weight:100 500;font-display:swap;src:url("assets/fonts/kaluk-sans-400.woff2") format("woff2")}
+@font-face{font-family:"Kaluk Sans";font-weight:600 700;font-display:swap;src:url("assets/fonts/kaluk-sans-700.woff2") format("woff2")}
+@font-face{font-family:"Kaluk Sans";font-weight:800 900;font-display:swap;src:url("assets/fonts/kaluk-sans-800.woff2") format("woff2")}
 @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
 
 /* Botones: entrada discreta al aparecer (el COTIZA conserva su posición fija) */
@@ -826,7 +825,7 @@ mark.pend,.pend-s{background:var(--rojo);color:var(--negro);font-family:var(--f)
 .rv-m.in img{transform:none}
 /* Palabra gigante: cada letra sube y se asienta según el desplazamiento (sin máscara, la Ñ nunca se corta) */
 .gw{display:block;container-type:inline-size;padding-top:.06em}
-.gw-in{display:flex;align-items:flex-end;justify-content:flex-start;font-weight:700;text-transform:uppercase;letter-spacing:-.05em;line-height:.9;font-size:min(8.6cqi,190px);white-space:nowrap;padding-top:.22em}
+.gw-in{display:flex;align-items:flex-end;justify-content:flex-start;font-weight:800;text-transform:uppercase;letter-spacing:-.05em;line-height:.9;font-size:min(8.6cqi,190px);white-space:nowrap;padding-top:.22em}
 .gl{display:inline-block;transform-origin:50% 100%;will-change:transform,opacity}
 .gw-wrap{margin:calc(var(--head-gap) * -.4) 0 var(--head-gap)}
 /* Menú: entradas escalonadas */
@@ -974,9 +973,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .loader,#ldIso,.ld-bar{background:#000}
 
 /* apóstrofo de LET’S con aire a los lados (el título usa letter-spacing negativo) */
-.hero h1 .ap{margin:0 .1em 0 .11em}
+.hero h1 .ap{margin:0 .03em 0 .04em}
 html[lang=en] .hero h1{letter-spacing:-.01em}
-html[lang=en] .hero h1 .ap{margin:0 .06em 0 .07em}
+html[lang=en] .hero h1 .ap{margin:0 .02em 0 .03em}
 /* v4.1 · selector de idioma ES / EN */
 .lang-top{position:fixed;z-index:121;top:calc(env(safe-area-inset-top,0px) + 22px);right:calc(var(--gutr) + 250px);height:40px;display:flex;align-items:center;gap:0;padding:3px;border:0;border-radius:999px;background:var(--negro);box-shadow:inset 0 0 0 1px rgba(242,231,231,.55);cursor:pointer;color:var(--blanco);font:600 12px/1 var(--f);letter-spacing:.08em;transition:box-shadow 200ms ease,opacity 900ms ease}
 .lang-top span{display:grid;place-items:center;height:34px;min-width:38px;padding:0 10px;border-radius:999px;transition:background-color 200ms ease,color 200ms ease}
